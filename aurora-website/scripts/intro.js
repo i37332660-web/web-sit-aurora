@@ -8,7 +8,7 @@
   if (!dialog.showModal) { unlock(); return; }
   dialog.showModal();
   if (!reduced.matches) video.play().catch(() => {});
-  video.addEventListener('error', () => { video.style.visibility = 'hidden'; button.style.background = 'url("assets/maj-logo.svg") center / contain no-repeat'; }, {once:true});
+  video.addEventListener('error', () => { video.style.visibility = 'hidden'; button.style.background = 'url("pics/aurora-logo.svg") center / contain no-repeat'; }, {once:true});
 
   function finish() {
     unlock();
