@@ -1,26 +1,26 @@
-# Aurora RP — сайт и закрытая админ-панель
+# Aurora RP — сервер сайта и панели управления
 
-## Запуск
-Требуется Node.js 18+.
+## Локальный запуск
 
-1. Перейдите в `aurora-website/admin-server`.
-2. Выполните `npm install`.
-3. Скопируйте `.env.example` в `.env`.
-4. Сгенерируйте bcrypt-хеш пароля:
-   ```bash
-   node -e "const b=require('bcryptjs');const p=process.argv[1];console.log(b.hashSync(p,12))" "ВАШ_СЛОЖНЫЙ_ПАРОЛЬ"
-   ```
-5. Впишите хеш в `ADMIN_PASSWORD_HASH`, задайте свой `ADMIN_USERNAME` и длинный случайный `SESSION_SECRET`. Не публикуйте .env.
-6. Запустите `npm start`.
+Из корня репозитория:
 
-Сайт откроется на порту 3000, панель — по адресу `/aurora-control`.
+```powershell
+npm install
+npm start
+```
 
-## Безопасность
-- Панель не имеет ссылки в публичной навигации и помечена noindex.
-- Вход проверяет bcrypt-хеш на сервере; пароль не хранится в браузере или репозитории.
-- Сессия в HttpOnly/SameSite=Strict cookie, попытки входа ограничены.
-- Используйте HTTPS и постоянное хранилище сессий (например Redis) в production; встроенное хранилище Express MemoryStore подходит только для тестового запуска.
-- Не размещайте `.env` в публичной папке и не используйте статический хостинг для API.
-- Если хостинг — только GitHub Pages, админ API работать не будет: нужен Node-хостинг/VPS.
+Сайт откроется на http://localhost:3000, панель — http://localhost:3000/aurora-control.
 
-Настройки сайта сохраняются в `data/site-config.json`.
+При первом старте генерируется случайный пароль администратора. Логин и пароль выводятся один раз в консоль. Данные для входа сохраняются в .aurora-private/server-credentials.json вне публичной папки сайта.
+
+## Настройка production
+
+Создайте файл aurora-website/admin-server/.env на сервере и задайте:
+
+- NODE_ENV=production
+- PORT=3000
+- SESSION_SECRET — длинный случайный секрет
+- ADMIN_USERNAME
+- ADMIN_PASSWORD_HASH — bcrypt-хеш пароля
+
+Не публикуйте файл .env и не добавляйте его в Git. Перед production также замените стандартное хранилище сессий Express на постоянное (например Redis), включите HTTPS и настройте доверенный reverse proxy.
