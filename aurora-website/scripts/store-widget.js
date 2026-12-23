@@ -197,11 +197,11 @@ class AuroraStore extends HTMLElement {
             <div class="order-summary-row"><span>Способ оплаты</span><strong id="summaryMethod">СБП</strong></div>
             <div class="order-summary-row total"><span>Итого к оплате</span><strong id="summaryPrice">1 000 ₽</strong></div>
           </div>
-          <label class="checkout-consent"><input type="checkbox" id="payConsent"><span>Я ознакомился(-ась) с <a href="docs/majdm-user-agreement.pdf?v=20261127" target="_blank" rel="noopener noreferrer">пользовательским соглашением</a> и <a href="docs/majdm-privacy-policy.pdf?v=20261127" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и принимаю условия покупки.</span></label>
+          <label class="checkout-consent"><input type="checkbox" id="payConsent"><span>Я ознакомился(-ась) с <a href="#buyers/agreements" target="_blank" rel="noopener noreferrer">пользовательским соглашением</a> и <a href="#buyers/agreements" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и принимаю условия покупки.</span></label>
           <button type="button" class="topup-action" id="topupAction">ОПЛАТИТЬ 1 000 ₽</button>
           <a class="topup-action funpay-action" id="funpayAction" href="#" target="_blank" rel="noopener noreferrer" title="Открыть профиль продавца на FunPay и выбрать предложение" hidden>ПЕРЕЙТИ НА FUNPAY ↗</a>
           <p class="status" id="amountStatus" role="status" aria-live="polite"></p>
-          <p class="topup-notice">Зачисление обычно за несколько минут, не позднее 24 часов. Оплачивая, вы принимаете <a href="docs/majdm-user-agreement.pdf?v=20261127" target="_blank" rel="noopener noreferrer">оферту</a> и <a href="docs/majdm-privacy-policy.pdf?v=20261127" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a>. Условия <a href="#buyers/delivery">доставки</a> и <a href="#buyers/returns">возврата</a>.</p>
+          <p class="topup-notice">Зачисление обычно за несколько минут, не позднее 24 часов. Оплачивая, вы принимаете <a href="#buyers/agreements" target="_blank" rel="noopener noreferrer">оферту</a> и <a href="#buyers/agreements" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a>. Условия <a href="#buyers/delivery">доставки</a> и <a href="#buyers/returns">возврата</a>.</p>
         </section>
         <section class="history-card security" hidden><h2>Безопасность</h2>
           <div class="security-row"><b aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="3"/><path d="M13 7v5q1 3 4 0a7 7 0 1 0-4 5"/></svg></b><div><strong>Почта</strong><small id="mailInfo"></small></div><button data-security="email">Сменить</button></div>
@@ -601,5 +601,5 @@ function renderStoreCoin(canvas) {
   texture.onload = refresh;
   texture.src = 'assets/aurora-coin.svg';
 }
-if (!customElements.get('maj-dm-store')) customElements.define('maj-dm-store', AuroraStore);
+if (!customElements.get('aurora-store')) customElements.define('aurora-store', AuroraStore);
 
