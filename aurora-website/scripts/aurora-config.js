@@ -18,6 +18,14 @@
       banner.style.cssText="max-width:1180px;margin:18px auto;padding:14px 22px;border:1px solid #6c8cff55;border-radius:14px;background:#111b2bd9;color:#eef5ff;text-align:center;backdrop-filter:blur(14px)";
       document.querySelector(".home-content")?.prepend(banner);
     }
+    if (Array.isArray(cfg.news) && cfg.news.length) {
+      const section=document.createElement("section"); section.className="aurora-news";
+      section.style.cssText="max-width:1180px;margin:28px auto;padding:0 20px;color:#eef5ff";
+      const heading=document.createElement("h2"); heading.textContent="Новости Aurora RP"; section.append(heading);
+      const grid=document.createElement("div"); grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px";
+      cfg.news.forEach(item=>{const card=document.createElement("article");card.style.cssText="padding:18px;border:1px solid #6c8cff55;border-radius:14px;background:#111b2bd9";const title=document.createElement("h3");title.textContent=item.title||"";const body=document.createElement("p");body.textContent=item.text||"";card.append(title,body);grid.append(card)});
+      section.append(grid); document.querySelector(".home-content")?.append(section);
+    }
     if (cfg.maintenance) {
       const notice=document.createElement("div"); notice.textContent="Сайт временно находится на техническом обслуживании.";
       notice.style.cssText="position:fixed;z-index:99999;inset:0;display:grid;place-items:center;background:#080b13;color:white;font:600 22px Arial;text-align:center;padding:30px";
