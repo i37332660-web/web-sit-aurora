@@ -1,5 +1,5 @@
-/* Maj DM store: static premium 3D coin, no user rotation, compact top-up calculator. */
-class MajDMStore extends HTMLElement {
+/* Aurora RP store: static premium 3D coin, no user rotation, compact top-up calculator. */
+class AuroraStore extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
     const root = this.attachShadow({ mode: 'open' });
@@ -24,7 +24,7 @@ class MajDMStore extends HTMLElement {
         @keyframes coin-glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.82;transform:scale(1.02)}}
         .topup-panel{scroll-margin-top:100px;width:min(930px,100%);margin:10px auto 0;padding:27px 29px;background:#120f12;border:1px solid #ffffff1a;border-radius:24px;box-shadow:var(--object-shadow)}
         .panel-heading{display:flex;gap:16px;align-items:center;margin-bottom:21px}
-        .panel-coin{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:block;background:url('assets/maj-coin-face.png') center/cover;box-shadow:0 0 0 1px #fa2a7373}
+        .panel-coin{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:block;background:url('assets/aurora-coin.svg') center/cover;box-shadow:0 0 0 1px #fa2a7373}
         .panel-heading h2{font-size:24px;letter-spacing:-.045em;font-weight:950;margin:0 0 8px}
         .panel-heading p{margin:0;color:#a6a4a8;font-size:15px}
         label{display:block;color:#aaa7ab;font-size:14px;font-weight:900;letter-spacing:.06em;margin:18px 0 10px;text-transform:uppercase}
@@ -57,7 +57,7 @@ class MajDMStore extends HTMLElement {
         .coin-stage::after{width:226px;height:28px;bottom:40px;opacity:.62;animation:none;transform:translateX(-50%);background:radial-gradient(ellipse at center,#c11357a0 0%,#7c07353b 50%,transparent 80%);filter:blur(19px)}
         .coin-hero-wrap{width:min(100%,344px);animation:none}
         .coin-hero-wrap::before{opacity:.24;animation:none;filter:blur(30px)}
-        .store-coin{display:block;width:100%;aspect-ratio:1;background:url('assets/maj-coin-face.png') center/contain no-repeat}
+        .store-coin{display:block;width:100%;aspect-ratio:1;background:url('assets/aurora-coin.svg') center/contain no-repeat}
         @media(prefers-reduced-motion:no-preference){.card-reveal-pending:not(:focus-within){opacity:.15}}
         @media(max-width:850px){.coin-stage{height:280px;align-items:center}.coin-hero-wrap{width:min(100%,260px)}.coin-stage::after{bottom:19px}}
         @media(max-width:530px){.coin-stage{height:246px}.coin-hero-wrap{width:min(100%,225px)}.coin-stage::after{bottom:18px}}
@@ -146,7 +146,7 @@ class MajDMStore extends HTMLElement {
         </section>
         <section class="store-hero" aria-labelledby="store-title">
           <div class="store-copy">
-            <h1 class="store-heading" id="store-title">Пополнить<br><span>Maj Coin</span></h1>
+            <h1 class="store-heading" id="store-title">Пополнить<br><span>Aurora Coin</span></h1>
             <p class="store-subcopy">Зачисления на аккаунт поступают обычно за несколько минут. Потратить донатную валюту вы можете в игре в F2.</p>
           </div>
           <div class="coin-stage" aria-hidden="true">
@@ -156,9 +156,9 @@ class MajDMStore extends HTMLElement {
           </div>
         </section>
         <section class="topup-panel" aria-labelledby="topup-title">
-          <div class="panel-heading"><span class="panel-coin" aria-hidden="true"></span><div><h2 id="topup-title">Пополнение баланса</h2><p>Курс 1 ₽ = 2 Maj Coin · от 50 до 150 000 ₽</p></div></div>
+          <div class="panel-heading"><span class="panel-coin" aria-hidden="true"></span><div><h2 id="topup-title">Пополнение баланса</h2><p>Курс 1 ₽ = 2 Aurora Coin · от 50 до 150 000 ₽</p></div></div>
           <p id="selectedPack" role="status" hidden></p>
-          <p class="checkout-help"><strong>Что покупаете:</strong> Maj Coin — цифровая валюта сервера Maj DM. Её можно использовать только внутри Maj DM для приобретения игровых товаров и возможностей через <strong>F2 → Магазин</strong>. Это не реальные деньги; вывести или обменять их на рубли нельзя.</p>
+          <p class="checkout-help"><strong>Что покупаете:</strong> Aurora Coin — цифровая валюта сервера Aurora RP. Её можно использовать только внутри Aurora RP для приобретения игровых товаров и возможностей через <strong>F2 → Магазин</strong>. Это не реальные деньги; вывести или обменять их на рубли нельзя.</p>
           <label class="checkout-label" for="checkoutLogin">ЛОГИН ИГРОВОГО АККАУНТА</label>
           <input class="amount-input" id="checkoutLogin" type="text" autocomplete="off" maxlength="32" placeholder="Войдите в аккаунт" readonly required>
           <a class="checkout-account-link" id="loginGate" href="#account">ВОЙТИ ↗</a>
@@ -175,7 +175,7 @@ class MajDMStore extends HTMLElement {
             <button type="button" data-value="20000">20 000 ₽</button>
             <button type="button" data-value="50000">50 000 ₽</button>
           </div>
-          <div class="calculated"><div class="calculated-info"><span class="calculated-label">Вы получите</span><p class="bonus-result" id="bonusResult">Без бонуса при текущей сумме.</p></div><strong class="calculated-amount"><span id="coinResult">2 000</span><img src="assets/maj-coin-face.png" alt="Maj Coin"></strong></div>
+          <div class="calculated"><div class="calculated-info"><span class="calculated-label">Вы получите</span><p class="bonus-result" id="bonusResult">Без бонуса при текущей сумме.</p></div><strong class="calculated-amount"><span id="coinResult">2 000</span><img src="assets/aurora-coin.svg" alt="Aurora Coin"></strong></div>
           <div id="plategaMethods" class="checkout-methods">
             <fieldset class="pay-methods"><legend>Способы оплаты</legend><div class="methods-grid">
               <label><input type="radio" name="method" value="СБП" checked><span class="method-icon sbp" aria-hidden="true">СБП</span>СБП</label>
@@ -191,21 +191,21 @@ class MajDMStore extends HTMLElement {
           </div>
           <div class="order-summary" aria-live="polite">
             <h3>Ваш заказ</h3>
-            <div class="order-summary-row"><span>Товар</span><strong>Пополнение Maj Coin</strong></div>
+            <div class="order-summary-row"><span>Товар</span><strong>Пополнение Aurora Coin</strong></div>
             <div class="order-summary-row"><span>На аккаунт</span><strong id="summaryAccount">Войдите в аккаунт</strong></div>
-            <div class="order-summary-row"><span>К зачислению</span><strong class="summary-coins"><span id="summaryCoins">2 000</span><img src="assets/maj-coin-face.png" alt="Maj Coin" width="27" height="27"></strong></div>
+            <div class="order-summary-row"><span>К зачислению</span><strong class="summary-coins"><span id="summaryCoins">2 000</span><img src="assets/aurora-coin.svg" alt="Aurora Coin" width="27" height="27"></strong></div>
             <div class="order-summary-row"><span>Способ оплаты</span><strong id="summaryMethod">СБП</strong></div>
             <div class="order-summary-row total"><span>Итого к оплате</span><strong id="summaryPrice">1 000 ₽</strong></div>
           </div>
           <label class="checkout-consent"><input type="checkbox" id="payConsent"><span>Я ознакомился(-ась) с <a href="docs/majdm-user-agreement.pdf?v=20261127" target="_blank" rel="noopener noreferrer">пользовательским соглашением</a> и <a href="docs/majdm-privacy-policy.pdf?v=20261127" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и принимаю условия покупки.</span></label>
           <button type="button" class="topup-action" id="topupAction">ОПЛАТИТЬ 1 000 ₽</button>
-          <a class="topup-action funpay-action" id="funpayAction" href="https://funpay.com/users/8528474/" target="_blank" rel="noopener noreferrer" title="Открыть профиль продавца на FunPay и выбрать предложение" hidden>ПЕРЕЙТИ НА FUNPAY ↗</a>
+          <a class="topup-action funpay-action" id="funpayAction" href="#" target="_blank" rel="noopener noreferrer" title="Открыть профиль продавца на FunPay и выбрать предложение" hidden>ПЕРЕЙТИ НА FUNPAY ↗</a>
           <p class="status" id="amountStatus" role="status" aria-live="polite"></p>
           <p class="topup-notice">Зачисление обычно за несколько минут, не позднее 24 часов. Оплачивая, вы принимаете <a href="docs/majdm-user-agreement.pdf?v=20261127" target="_blank" rel="noopener noreferrer">оферту</a> и <a href="docs/majdm-privacy-policy.pdf?v=20261127" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a>. Условия <a href="#buyers/delivery">доставки</a> и <a href="#buyers/returns">возврата</a>.</p>
         </section>
         <section class="history-card security" hidden><h2>Безопасность</h2>
           <div class="security-row"><b aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="3"/><path d="M13 7v5q1 3 4 0a7 7 0 1 0-4 5"/></svg></b><div><strong>Почта</strong><small id="mailInfo"></small></div><button data-security="email">Сменить</button></div>
-          <div class="security-row"><b aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M3 14l14-8"/></svg></b><div><strong>Пароль</strong><small>Вход в кабинет Maj DM</small></div><button data-security="password">Сменить</button></div>
+          <div class="security-row"><b aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M3 14l14-8"/></svg></b><div><strong>Пароль</strong><small>Вход в кабинет Aurora RP</small></div><button data-security="password">Сменить</button></div>
           <div class="security-row"><b aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 6a7 7 0 1 0 1 5h-7"/></svg></b><div><strong>Google Authenticator</strong><small id="otpInfo"></small></div><button data-security="totp"></button></div>
           <div class="security-row"><b aria-hidden="true">↪</b><div><strong>Активные сессии</strong><small>Завершить вход на сайте и в игре</small></div><button data-security="revoke">Завершить все</button></div>
           <form class="security-form" hidden><h3></h3><label>Текущий пароль<input name="current" type="password" required autocomplete="current-password"></label>
@@ -262,7 +262,7 @@ class MajDMStore extends HTMLElement {
     const selectedPack = root.getElementById('selectedPack');
     this.addEventListener('select-premium-pack', event => {
       const {name, price} = event.detail;
-      selectedPack.textContent = name + ' набор · ' + format.format(price) + ' Maj Coin. Для покупки набора сначала пополните баланс, а затем оформите его в игре (F2 → Магазин).';
+      selectedPack.textContent = name + ' набор · ' + format.format(price) + ' Aurora Coin. Для покупки набора сначала пополните баланс, а затем оформите его в игре (F2 → Магазин).';
       selectedPack.hidden = false;
       amount.value = price / 2;
       syncAmount();
@@ -330,7 +330,7 @@ class MajDMStore extends HTMLElement {
       const grand = base + bonus;
       if (target !== grand) { target = grand; animateTotal(); }
       bonusResult.textContent = tier
-        ? `Бонус за пополнение: +${bonus.toLocaleString('ru-RU')} Maj Coin (${tier.label}).`
+        ? `Бонус за пополнение: +${bonus.toLocaleString('ru-RU')} Aurora Coin (${tier.label}).`
         : 'Без бонуса при текущей сумме.';
       syncCheckoutSummary(value, grand);
       status.textContent = '';
@@ -599,7 +599,7 @@ function renderStoreCoin(canvas) {
   motion.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
   texture.onload = refresh;
-  texture.src = 'assets/maj-coin-face.png';
+  texture.src = 'assets/aurora-coin.svg';
 }
-if (!customElements.get('maj-dm-store')) customElements.define('maj-dm-store', MajDMStore);
+if (!customElements.get('maj-dm-store')) customElements.define('maj-dm-store', AuroraStore);
 
