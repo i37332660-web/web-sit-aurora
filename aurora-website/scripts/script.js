@@ -1,4 +1,4 @@
-/* Maj DM — existing public-site navigation with unified server accounts. */
+/* Aurora RP — original public-site navigation and account interface. */
 (function(){
   const pages = [...document.querySelectorAll('[data-page]')];
   const navLinks = [...document.querySelectorAll('[data-nav]')];
@@ -201,7 +201,7 @@
     const page=['home','rules','store','download','buyers','account'].includes(key)?key:'home';
     pages.forEach(el=>el.hidden=el.dataset.page!==page);
     navLinks.forEach(el=>{if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
-    document.title=({home:'Главная',rules:'Правила',store:'Магазин',download:'Скачать',buyers:'Покупателям',account:'Личный кабинет'})[page]+' — Maj DM';
+    document.title=({home:'Главная',rules:'Правила',store:'Магазин',download:'Скачать',buyers:'Покупателям',account:'Личный кабинет'})[page]+' — Aurora RP';
     setHero(false);
     if(page==='rules') window.MajRules?.navigate();
     else if(section&&page==='buyers') requestAnimationFrame(()=>document.getElementById(section)?.scrollIntoView({behavior:'smooth',block:'start'}));
