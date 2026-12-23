@@ -174,7 +174,7 @@
 .account-heading{margin-top:0!important}
 
 
-/* Maj DM — original buyer-information layout, shared dark burgundy background */
+/* Aurora RP — original buyer-information layout, shared dark burgundy background */
 .buyers-page{padding:66px 0 100px}
 .buyers-head{max-width:840px;margin:0 0 42px}
 .buyers-kicker,.buyer-label,.buyers-nav-caption{font-size:12px;letter-spacing:.19em;font-weight:900;color:#fa4f92}
@@ -218,7 +218,7 @@
 @media(max-width:850px){.buyers-layout{grid-template-columns:1fr}.buyers-nav{position:relative;top:auto;display:flex;gap:8px;overflow-x:auto;padding:10px;scrollbar-width:thin;white-space:nowrap}.buyers-nav-caption{display:none}.buyers-nav a{flex:none;padding:12px}.buyers-nav a>span:last-child{display:none}.buyers-page{padding-top:44px}}
 @media(max-width:540px){.buyers-head h1{font-size:43px}.buyers-intro{font-size:15px}.buyer-contact-grid,.buyer-facts{grid-template-columns:1fr}.buyers-sections .buyer-panel{padding:23px}.buyer-facts strong{font-size:19px}}
 
-/* MAJ DM customer contact details */
+/* Aurora RP customer contact details */
 .buyer-contact-lines{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
 .buyer-contact-line{background:#121115;border:1px solid #ffffff1a;border-radius:16px;padding:24px 25px;min-width:0}
 .buyer-contact-line h3{font-size:16px;letter-spacing:.01em;color:#b4aeb3;margin:0 0 12px}
@@ -232,7 +232,7 @@
 .logo-pulse-svg,.logo-pulse,.logo-pulse-ring{display:none!important;animation:none!important;opacity:0!important}
 
 
-/* Maj DM / Download 2026 — independent cinematic section, common header/footer remain. */
+/* Aurora RP / Download 2026 — independent cinematic section, common header/footer remain. */
 .dm-download-page{position:relative;min-height:1080px;padding:0 0 100px!important;overflow:visible;background:transparent}
 .dm-download-body{position:relative;z-index:1;}
 .dm-download-hero{padding:88px 0 93px;min-height:600px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
@@ -300,7 +300,7 @@
 @media(prefers-reduced-motion:reduce){.dust{display:none}}
 
 
-/* MAJ DM / unique player-account styling. Overrides older account-only rules. */
+/* Aurora RP / unique player-account styling. Overrides older account-only rules. */
 .account-page{padding:46px 0 94px}
 .account-container{width:min(750px,calc(100% - 36px));max-width:750px;margin-inline:auto}
 .account-intro{text-align:center;margin:0 0 28px}
@@ -340,7 +340,7 @@
 @media(prefers-reduced-motion:reduce){.account-submit,.account-submit span{transition:none}}
 
 
-/* Maj DM account polish: restored person avatar, moving pink perimeter highlight.
+/* Aurora RP account polish: restored person avatar, moving pink perimeter highlight.
    The moving light is purely decorative and never blocks form controls. */
 @property --maj-border-angle {
   syntax: "<angle>";
