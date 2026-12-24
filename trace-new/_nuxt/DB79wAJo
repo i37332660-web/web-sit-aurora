@@ -1,0 +1,2000 @@
+import {g as ve, m as Ge, i as qe, c as se, b as G, k as Xe, l as Je, F as Qe, D as Ze, n as Be, u as W, d as me, P as et, a as Oe, o as tt, T as ot} from "./CuqEKd6w.js";
+import {A as R, a2 as at, aF as ye, E as lt, l as w, a5 as nt, d as x, H as oe, bj as rt, s as Ie, a9 as Pe, J as X, p as st, o as b, c as q, w as g, r as C, f as o, P as V, S as it, T as ge, N as Te, k as U, B as L, F as Me, C as ut, K as O, e as Re, b as A, Q as te, R as dt, i as J, M as ee, bk as ct, L as pt, W as he, X as _e, b0 as ft, g as $e, j as vt, a7 as mt, aa as ae, n as yt, m as Y, h as ie} from "./016ZUYne.js";
+import {P as gt, a as ht, u as _t, b as St} from "./xMx_Mu5S.js";
+import {u as bt} from "./Cmp6_Qo1.js";
+function Ee(a, t=Number.NEGATIVE_INFINITY, e=Number.POSITIVE_INFINITY) {
+    return Math.min(e, Math.max(t, a))
+}
+function wt(a) {
+    return R( () => at(a) ? !!ye(a)?.closest("form") : !0)
+}
+function De(a) {
+    const t = lt("", 1e3);
+    return {
+        search: t,
+        handleTypeaheadSearch: (l, n) => {
+            t.value = t.value + l;
+            {
+                const r = ve()
+                  , u = n.map(f => ({
+                    ...f,
+                    textValue: f.value?.textValue ?? f.ref.textContent?.trim() ?? ""
+                }))
+                  , s = u.find(f => f.ref === r)
+                  , d = u.map(f => f.textValue)
+                  , v = Ct(d, t.value, s?.textValue)
+                  , m = u.find(f => f.textValue === v);
+                return m && m.ref.focus(),
+                m?.ref
+            }
+        }
+        ,
+        resetTypeahead: () => {
+            t.value = ""
+        }
+    }
+}
+function xt(a, t) {
+    return a.map( (e, c) => a[(t + c) % a.length])
+}
+function Ct(a, t, e) {
+    const l = t.length > 1 && Array.from(t).every(d => d === t[0]) ? t[0] : t
+      , n = e ? a.indexOf(e) : -1;
+    let r = xt(a, Math.max(n, 0));
+    l.length === 1 && (r = r.filter(d => d !== e));
+    const s = r.find(d => d.toLowerCase().startsWith(l.toLowerCase()));
+    return s !== e ? s : void 0
+}
+function ke() {
+    const a = w()
+      , t = R( () => ["#text", "#comment"].includes(a.value?.$el.nodeName) ? a.value?.$el.nextElementSibling : ye(a));
+    return {
+        primitiveElement: a,
+        currentElement: t
+    }
+}
+const Ae = "data-reka-collection-item";
+function Q(a={}) {
+    const {key: t="", isProvider: e=!1} = a
+      , c = `${t}CollectionProvider`;
+    let l;
+    if (e) {
+        const v = w(new Map);
+        l = {
+            collectionRef: w(),
+            itemMap: v
+        },
+        st(c, l)
+    } else
+        l = nt(c);
+    const n = (v=!1) => {
+        const m = l.collectionRef.value;
+        if (!m)
+            return [];
+        const f = Array.from(m.querySelectorAll(`[${Ae}]`))
+          , p = Array.from(l.itemMap.value.values()).sort( (I, B) => f.indexOf(I.ref) - f.indexOf(B.ref));
+        return v ? p : p.filter(I => I.ref.dataset.disabled !== "")
+    }
+      , r = x({
+        name: "CollectionSlot",
+        inheritAttrs: !1,
+        setup(v, {slots: m, attrs: f}) {
+            const {primitiveElement: h, currentElement: p} = ke();
+            return X(p, () => {
+                l.collectionRef.value = p.value
+            }
+            ),
+            () => Ie(Pe, {
+                ref: h,
+                ...f
+            }, m)
+        }
+    })
+      , u = x({
+        name: "CollectionItem",
+        inheritAttrs: !1,
+        props: {
+            value: {
+                validator: () => !0
+            }
+        },
+        setup(v, {slots: m, attrs: f}) {
+            const {primitiveElement: h, currentElement: p} = ke();
+            return oe(I => {
+                if (p.value) {
+                    const B = rt(p.value);
+                    l.itemMap.value.set(B, {
+                        ref: p.value,
+                        value: v.value
+                    }),
+                    I( () => l.itemMap.value.delete(B))
+                }
+            }
+            ),
+            () => Ie(Pe, {
+                ...f,
+                [Ae]: "",
+                ref: h
+            }, m)
+        }
+    })
+      , s = R( () => Array.from(l.itemMap.value.values()))
+      , d = R( () => l.itemMap.value.size);
+    return {
+        getItems: n,
+        reactiveItems: s,
+        itemMapSize: d,
+        CollectionSlot: r,
+        CollectionItem: u
+    }
+}
+var qt = x({
+    __name: "VisuallyHidden",
+    props: {
+        feature: {
+            type: String,
+            required: !1,
+            default: "focusable"
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1,
+            default: "span"
+        }
+    },
+    setup(a) {
+        return (t, e) => (b(),
+        q(o(V), {
+            as: t.as,
+            "as-child": t.asChild,
+            "aria-hidden": t.feature === "focusable" ? "true" : void 0,
+            "data-hidden": t.feature === "fully-hidden" ? "" : void 0,
+            tabindex: t.feature === "fully-hidden" ? "-1" : void 0,
+            style: {
+                position: "absolute",
+                border: 0,
+                width: "1px",
+                height: "1px",
+                padding: 0,
+                margin: "-1px",
+                overflow: "hidden",
+                clip: "rect(0, 0, 0, 0)",
+                clipPath: "inset(50%)",
+                whiteSpace: "nowrap",
+                wordWrap: "normal",
+                top: "-1px",
+                left: "-1px"
+            }
+        }, {
+            default: g( () => [C(t.$slots, "default")]),
+            _: 3
+        }, 8, ["as", "as-child", "aria-hidden", "data-hidden", "tabindex"]))
+    }
+})
+  , Bt = qt;
+function It(a) {
+    const t = Ge({
+        nonce: w()
+    });
+    return R( () => a?.value || t.nonce?.value)
+}
+const Pt = [" ", "Enter", "ArrowUp", "ArrowDown"]
+  , Tt = [" ", "Enter"]
+  , $ = 10;
+function re(a, t, e) {
+    return a === void 0 ? !1 : Array.isArray(a) ? a.some(c => fe(c, t, e)) : fe(a, t, e)
+}
+function fe(a, t, e) {
+    return a === void 0 || t === void 0 ? !1 : typeof a == "string" ? a === t : typeof e == "function" ? e(a, t) : typeof e == "string" ? a?.[e] === t?.[e] : it(a, t)
+}
+function Et(a) {
+    return a == null || a === "" || Array.isArray(a) && a.length === 0
+}
+const kt = {
+    key: 0,
+    value: ""
+}
+  , [K,Ve] = se("SelectRoot");
+var At = x({
+    inheritAttrs: !1,
+    __name: "SelectRoot",
+    props: {
+        open: {
+            type: Boolean,
+            required: !1,
+            default: void 0
+        },
+        defaultOpen: {
+            type: Boolean,
+            required: !1
+        },
+        defaultValue: {
+            type: null,
+            required: !1
+        },
+        modelValue: {
+            type: null,
+            required: !1,
+            default: void 0
+        },
+        by: {
+            type: [String, Function],
+            required: !1
+        },
+        dir: {
+            type: String,
+            required: !1
+        },
+        multiple: {
+            type: Boolean,
+            required: !1
+        },
+        autocomplete: {
+            type: String,
+            required: !1
+        },
+        disabled: {
+            type: Boolean,
+            required: !1
+        },
+        name: {
+            type: String,
+            required: !1
+        },
+        required: {
+            type: Boolean,
+            required: !1
+        }
+    },
+    emits: ["update:modelValue", "update:open"],
+    setup(a, {emit: t}) {
+        const e = a
+          , c = t
+          , {required: l, disabled: n, multiple: r, dir: u} = ge(e)
+          , s = Te(e, "modelValue", c, {
+            defaultValue: e.defaultValue ?? (r.value ? [] : void 0),
+            passive: e.modelValue === void 0,
+            deep: !0
+        })
+          , d = Te(e, "open", c, {
+            defaultValue: e.defaultOpen,
+            passive: e.open === void 0
+        })
+          , v = w()
+          , m = w()
+          , f = w({
+            x: 0,
+            y: 0
+        })
+          , h = R( () => r.value && Array.isArray(s.value) ? s.value?.length === 0 : qe(s.value));
+        Q({
+            isProvider: !0
+        });
+        const p = bt(u)
+          , I = wt(v)
+          , B = w(new Set)
+          , D = R( () => Array.from(B.value).map(i => i.value).join(";"));
+        function M(i) {
+            if (r.value) {
+                const _ = Array.isArray(s.value) ? [...s.value] : []
+                  , y = _.findIndex(S => fe(S, i, e.by));
+                y === -1 ? _.push(i) : _.splice(y, 1),
+                s.value = [..._]
+            } else
+                s.value = i
+        }
+        function T(i) {
+            return Array.from(B.value).find(_ => re(i, _.value, e.by))
+        }
+        return Ve({
+            triggerElement: v,
+            onTriggerChange: i => {
+                v.value = i
+            }
+            ,
+            valueElement: m,
+            onValueElementChange: i => {
+                m.value = i
+            }
+            ,
+            contentId: "",
+            modelValue: s,
+            onValueChange: M,
+            by: e.by,
+            open: d,
+            multiple: r,
+            required: l,
+            onOpenChange: i => {
+                d.value = i
+            }
+            ,
+            dir: p,
+            triggerPointerDownPosRef: f,
+            disabled: n,
+            isEmptyModelValue: h,
+            optionsSet: B,
+            onOptionAdd: i => {
+                const _ = T(i.value);
+                _ && B.value.delete(_),
+                B.value.add(i)
+            }
+            ,
+            onOptionRemove: i => {
+                const _ = T(i.value);
+                _ && B.value.delete(_)
+            }
+        }),
+        (i, _) => (b(),
+        q(o(gt), null, {
+            default: g( () => [C(i.$slots, "default", {
+                modelValue: o(s),
+                open: o(d)
+            }), o(I) ? (b(),
+            q(Rt, {
+                key: D.value,
+                "aria-hidden": "true",
+                tabindex: "-1",
+                multiple: o(r),
+                required: o(l),
+                name: i.name,
+                autocomplete: i.autocomplete,
+                disabled: o(n),
+                value: o(s)
+            }, {
+                default: g( () => [o(qe)(o(s)) ? (b(),
+                U("option", kt)) : L("v-if", !0), (b(!0),
+                U(Me, null, ut(Array.from(B.value), y => (b(),
+                U("option", O({
+                    key: y.value ?? ""
+                }, {
+                    ref_for: !0
+                }, y), null, 16))), 128))]),
+                _: 1
+            }, 8, ["multiple", "required", "name", "autocomplete", "disabled", "value"])) : L("v-if", !0)]),
+            _: 3
+        }))
+    }
+})
+  , Ot = At
+  , Mt = x({
+    __name: "BubbleSelect",
+    props: {
+        autocomplete: {
+            type: String,
+            required: !1
+        },
+        autofocus: {
+            type: Boolean,
+            required: !1
+        },
+        disabled: {
+            type: Boolean,
+            required: !1
+        },
+        form: {
+            type: String,
+            required: !1
+        },
+        multiple: {
+            type: Boolean,
+            required: !1
+        },
+        name: {
+            type: String,
+            required: !1
+        },
+        required: {
+            type: Boolean,
+            required: !1
+        },
+        size: {
+            type: Number,
+            required: !1
+        },
+        value: {
+            type: null,
+            required: !1
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = w()
+          , c = K();
+        X( () => t.value, (n, r) => {
+            const u = window.HTMLSelectElement.prototype
+              , d = Object.getOwnPropertyDescriptor(u, "value").set;
+            if (n !== r && d && e.value) {
+                const v = new Event("change",{
+                    bubbles: !0
+                });
+                d.call(e.value, n),
+                e.value.dispatchEvent(v)
+            }
+        }
+        );
+        function l(n) {
+            c.onValueChange(n.target.value)
+        }
+        return (n, r) => (b(),
+        q(o(Bt), {
+            "as-child": ""
+        }, {
+            default: g( () => [Re("select", O({
+                ref_key: "selectElement",
+                ref: e
+            }, t, {
+                onInput: l
+            }), [C(n.$slots, "default")], 16)]),
+            _: 3
+        }))
+    }
+})
+  , Rt = Mt
+  , $t = x({
+    __name: "SelectPopperPosition",
+    props: {
+        side: {
+            type: null,
+            required: !1
+        },
+        sideOffset: {
+            type: Number,
+            required: !1
+        },
+        sideFlip: {
+            type: Boolean,
+            required: !1
+        },
+        align: {
+            type: null,
+            required: !1,
+            default: "start"
+        },
+        alignOffset: {
+            type: Number,
+            required: !1
+        },
+        alignFlip: {
+            type: Boolean,
+            required: !1
+        },
+        avoidCollisions: {
+            type: Boolean,
+            required: !1
+        },
+        collisionBoundary: {
+            type: null,
+            required: !1
+        },
+        collisionPadding: {
+            type: [Number, Object],
+            required: !1,
+            default: $
+        },
+        arrowPadding: {
+            type: Number,
+            required: !1
+        },
+        hideShiftedArrow: {
+            type: Boolean,
+            required: !1
+        },
+        sticky: {
+            type: String,
+            required: !1
+        },
+        hideWhenDetached: {
+            type: Boolean,
+            required: !1
+        },
+        positionStrategy: {
+            type: String,
+            required: !1
+        },
+        updatePositionStrategy: {
+            type: String,
+            required: !1
+        },
+        disableUpdateOnLayoutShift: {
+            type: Boolean,
+            required: !1
+        },
+        prioritizePosition: {
+            type: Boolean,
+            required: !1
+        },
+        reference: {
+            type: null,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    setup(a) {
+        const e = G(a);
+        return (c, l) => (b(),
+        q(o(ht), O(o(e), {
+            style: {
+                boxSizing: "border-box",
+                "--reka-select-content-transform-origin": "var(--reka-popper-transform-origin)",
+                "--reka-select-content-available-width": "var(--reka-popper-available-width)",
+                "--reka-select-content-available-height": "var(--reka-popper-available-height)",
+                "--reka-select-trigger-width": "var(--reka-popper-anchor-width)",
+                "--reka-select-trigger-height": "var(--reka-popper-anchor-height)"
+            }
+        }), {
+            default: g( () => [C(c.$slots, "default")]),
+            _: 3
+        }, 16))
+    }
+})
+  , Dt = $t;
+const Vt = {
+    onViewportChange: () => {}
+    ,
+    itemTextRefCallback: () => {}
+    ,
+    itemRefCallback: () => {}
+}
+  , [j,Ne] = se("SelectContent");
+var Nt = x({
+    __name: "SelectContentImpl",
+    props: {
+        position: {
+            type: String,
+            required: !1,
+            default: "item-aligned"
+        },
+        bodyLock: {
+            type: Boolean,
+            required: !1,
+            default: !0
+        },
+        side: {
+            type: null,
+            required: !1
+        },
+        sideOffset: {
+            type: Number,
+            required: !1
+        },
+        sideFlip: {
+            type: Boolean,
+            required: !1
+        },
+        align: {
+            type: null,
+            required: !1,
+            default: "start"
+        },
+        alignOffset: {
+            type: Number,
+            required: !1
+        },
+        alignFlip: {
+            type: Boolean,
+            required: !1
+        },
+        avoidCollisions: {
+            type: Boolean,
+            required: !1
+        },
+        collisionBoundary: {
+            type: null,
+            required: !1
+        },
+        collisionPadding: {
+            type: [Number, Object],
+            required: !1
+        },
+        arrowPadding: {
+            type: Number,
+            required: !1
+        },
+        hideShiftedArrow: {
+            type: Boolean,
+            required: !1
+        },
+        sticky: {
+            type: String,
+            required: !1
+        },
+        hideWhenDetached: {
+            type: Boolean,
+            required: !1
+        },
+        positionStrategy: {
+            type: String,
+            required: !1
+        },
+        updatePositionStrategy: {
+            type: String,
+            required: !1
+        },
+        disableUpdateOnLayoutShift: {
+            type: Boolean,
+            required: !1
+        },
+        prioritizePosition: {
+            type: Boolean,
+            required: !1
+        },
+        reference: {
+            type: null,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        },
+        disableOutsidePointerEvents: {
+            type: Boolean,
+            required: !1,
+            default: !0
+        }
+    },
+    emits: ["closeAutoFocus", "escapeKeyDown", "pointerDownOutside"],
+    setup(a, {emit: t}) {
+        const e = a
+          , c = t
+          , l = K();
+        _t(),
+        Xe(e.bodyLock);
+        const {CollectionSlot: n, getItems: r} = Q()
+          , u = w();
+        Je(u);
+        const {search: s, handleTypeaheadSearch: d} = De()
+          , v = w()
+          , m = w()
+          , f = w()
+          , h = w(!1)
+          , p = w(!1)
+          , I = w(!1);
+        function B() {
+            m.value && u.value && Be([m.value, u.value])
+        }
+        X(h, () => {
+            B()
+        }
+        );
+        const {onOpenChange: D, triggerPointerDownPosRef: M} = l;
+        oe(y => {
+            if (!u.value)
+                return;
+            let S = {
+                x: 0,
+                y: 0
+            };
+            const P = k => {
+                S = {
+                    x: Math.abs(Math.round(k.pageX) - (M.value?.x ?? 0)),
+                    y: Math.abs(Math.round(k.pageY) - (M.value?.y ?? 0))
+                }
+            }
+              , E = k => {
+                k.pointerType !== "touch" && (S.x <= 10 && S.y <= 10 ? k.preventDefault() : u.value?.contains(k.target) || D(!1),
+                document.removeEventListener("pointermove", P),
+                M.value = null)
+            }
+            ;
+            M.value !== null && (document.addEventListener("pointermove", P),
+            document.addEventListener("pointerup", E, {
+                capture: !0,
+                once: !0
+            })),
+            y( () => {
+                document.removeEventListener("pointermove", P),
+                document.removeEventListener("pointerup", E, {
+                    capture: !0
+                })
+            }
+            )
+        }
+        );
+        function T(y) {
+            const S = y.ctrlKey || y.altKey || y.metaKey;
+            if (y.key === "Tab" && y.preventDefault(),
+            !S && y.key.length === 1 && d(y.key, r()),
+            ["ArrowUp", "ArrowDown", "Home", "End"].includes(y.key)) {
+                let E = [...r().map(k => k.ref)];
+                if (["ArrowUp", "End"].includes(y.key) && (E = E.slice().reverse()),
+                ["ArrowUp", "ArrowDown"].includes(y.key)) {
+                    const k = y.target
+                      , Z = E.indexOf(k);
+                    E = E.slice(Z + 1)
+                }
+                setTimeout( () => Be(E)),
+                y.preventDefault()
+            }
+        }
+        const i = R( () => e.position === "popper" ? e : {})
+          , _ = G(i.value);
+        return Ne({
+            content: u,
+            viewport: v,
+            onViewportChange: y => {
+                v.value = y
+            }
+            ,
+            itemRefCallback: (y, S, P) => {
+                const E = !p.value && !P
+                  , k = re(l.modelValue.value, S, l.by);
+                if (l.multiple.value) {
+                    if (I.value)
+                        return;
+                    (k || E) && (m.value = y,
+                    k && (I.value = !0))
+                } else
+                    (k || E) && (m.value = y);
+                E && (p.value = !0)
+            }
+            ,
+            selectedItem: m,
+            selectedItemText: f,
+            onItemLeave: () => {
+                u.value?.focus()
+            }
+            ,
+            itemTextRefCallback: (y, S, P) => {
+                const E = !p.value && !P;
+                (re(l.modelValue.value, S, l.by) || E) && (f.value = y)
+            }
+            ,
+            focusSelectedItem: B,
+            position: e.position,
+            isPositioned: h,
+            searchRef: s
+        }),
+        (y, S) => (b(),
+        q(o(n), null, {
+            default: g( () => [A(o(Qe), {
+                "as-child": "",
+                onMountAutoFocus: S[6] || (S[6] = te( () => {}
+                , ["prevent"])),
+                onUnmountAutoFocus: S[7] || (S[7] = P => {
+                    c("closeAutoFocus", P),
+                    !P.defaultPrevented && (o(l).triggerElement.value?.focus({
+                        preventScroll: !0
+                    }),
+                    P.preventDefault())
+                }
+                )
+            }, {
+                default: g( () => [A(o(Ze), {
+                    "as-child": "",
+                    "disable-outside-pointer-events": y.disableOutsidePointerEvents,
+                    onFocusOutside: S[2] || (S[2] = te( () => {}
+                    , ["prevent"])),
+                    onDismiss: S[3] || (S[3] = P => o(l).onOpenChange(!1)),
+                    onEscapeKeyDown: S[4] || (S[4] = P => c("escapeKeyDown", P)),
+                    onPointerDownOutside: S[5] || (S[5] = P => c("pointerDownOutside", P))
+                }, {
+                    default: g( () => [(b(),
+                    q(dt(y.position === "popper" ? Dt : Lt), O({
+                        ...y.$attrs,
+                        ...o(_)
+                    }, {
+                        id: o(l).contentId,
+                        ref: P => {
+                            const E = o(ye)(P);
+                            E?.hasAttribute("data-reka-popper-content-wrapper") ? u.value = E.firstElementChild : u.value = E
+                        }
+                        ,
+                        role: "listbox",
+                        "data-state": o(l).open.value ? "open" : "closed",
+                        dir: o(l).dir.value,
+                        style: {
+                            display: "flex",
+                            flexDirection: "column",
+                            outline: "none"
+                        },
+                        onContextmenu: S[0] || (S[0] = te( () => {}
+                        , ["prevent"])),
+                        onPlaced: S[1] || (S[1] = P => h.value = !0),
+                        onKeydown: T
+                    }), {
+                        default: g( () => [C(y.$slots, "default")]),
+                        _: 3
+                    }, 16, ["id", "data-state", "dir", "onKeydown"]))]),
+                    _: 3
+                }, 8, ["disable-outside-pointer-events"])]),
+                _: 3
+            })]),
+            _: 3
+        }))
+    }
+})
+  , Ft = Nt;
+const [Se,zt] = se("SelectItemAlignedPosition");
+var Ht = x({
+    inheritAttrs: !1,
+    __name: "SelectItemAlignedPosition",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    emits: ["placed"],
+    setup(a, {emit: t}) {
+        const e = a
+          , c = t
+          , {getItems: l} = Q()
+          , n = K()
+          , r = j()
+          , u = w(!1)
+          , s = w(!0)
+          , d = w()
+          , {forwardRef: v, currentElement: m} = W()
+          , {viewport: f, selectedItem: h, selectedItemText: p, focusSelectedItem: I} = r;
+        function B() {
+            if (n.triggerElement.value && n.valueElement.value && d.value && m.value && f?.value && h?.value && p?.value) {
+                const T = n.triggerElement.value.getBoundingClientRect()
+                  , i = m.value.getBoundingClientRect()
+                  , _ = n.valueElement.value.getBoundingClientRect()
+                  , y = p.value.getBoundingClientRect();
+                if (n.dir.value !== "rtl") {
+                    const N = y.left - i.left
+                      , F = _.left - N
+                      , z = T.left - F
+                      , H = T.width + z
+                      , de = Math.max(H, i.width)
+                      , ce = window.innerWidth - $
+                      , pe = Ee(F, $, Math.max($, ce - de));
+                    d.value.style.minWidth = `${H}px`,
+                    d.value.style.left = `${pe}px`
+                } else {
+                    const N = i.right - y.right
+                      , F = window.innerWidth - _.right - N
+                      , z = window.innerWidth - T.right - F
+                      , H = T.width + z
+                      , de = Math.max(H, i.width)
+                      , ce = window.innerWidth - $
+                      , pe = Ee(F, $, Math.max($, ce - de));
+                    d.value.style.minWidth = `${H}px`,
+                    d.value.style.right = `${pe}px`
+                }
+                const S = l().map(N => N.ref)
+                  , P = window.innerHeight - $ * 2
+                  , E = f.value.scrollHeight
+                  , k = window.getComputedStyle(m.value)
+                  , Z = Number.parseInt(k.borderTopWidth, 10)
+                  , be = Number.parseInt(k.paddingTop, 10)
+                  , we = Number.parseInt(k.borderBottomWidth, 10)
+                  , He = Number.parseInt(k.paddingBottom, 10)
+                  , xe = Z + be + E + He + we
+                  , Le = Math.min(h.value.offsetHeight * 5, xe)
+                  , Ce = window.getComputedStyle(f.value)
+                  , We = Number.parseInt(Ce.paddingTop, 10)
+                  , Ke = Number.parseInt(Ce.paddingBottom, 10)
+                  , le = T.top + T.height / 2 - $
+                  , je = P - le
+                  , ue = h.value.offsetHeight / 2
+                  , Ue = h.value.offsetTop + ue
+                  , ne = Z + be + Ue
+                  , Ye = xe - ne;
+                if (ne <= le) {
+                    const N = h.value === S[S.length - 1];
+                    d.value.style.bottom = "0px";
+                    const F = m.value.clientHeight - f.value.offsetTop - f.value.offsetHeight
+                      , z = Math.max(je, ue + (N ? Ke : 0) + F + we)
+                      , H = ne + z;
+                    d.value.style.height = `${H}px`
+                } else {
+                    const N = h.value === S[0];
+                    d.value.style.top = "0px";
+                    const z = Math.max(le, Z + f.value.offsetTop + (N ? We : 0) + ue) + Ye;
+                    d.value.style.height = `${z}px`,
+                    f.value.scrollTop = ne - le + f.value.offsetTop
+                }
+                d.value.style.margin = `${$}px 0`,
+                d.value.style.minHeight = `${Le}px`,
+                d.value.style.maxHeight = `${P}px`,
+                c("placed"),
+                requestAnimationFrame( () => u.value = !0)
+            }
+        }
+        const D = w("");
+        J(async () => {
+            await ee(),
+            B(),
+            m.value && (D.value = window.getComputedStyle(m.value).zIndex)
+        }
+        );
+        function M(T) {
+            T && s.value === !0 && (B(),
+            I?.(),
+            s.value = !1)
+        }
+        return ct(n.triggerElement, () => {
+            B()
+        }
+        ),
+        zt({
+            contentWrapper: d,
+            shouldExpandOnScrollRef: u,
+            onScrollButtonChange: M
+        }),
+        (T, i) => (b(),
+        U("div", {
+            ref_key: "contentWrapperElement",
+            ref: d,
+            style: pt({
+                display: "flex",
+                flexDirection: "column",
+                position: "fixed",
+                zIndex: D.value
+            })
+        }, [A(o(V), O({
+            ref: o(v),
+            style: {
+                boxSizing: "border-box",
+                maxHeight: "100%"
+            }
+        }, {
+            ...T.$attrs,
+            ...e
+        }), {
+            default: g( () => [C(T.$slots, "default")]),
+            _: 3
+        }, 16)], 4))
+    }
+})
+  , Lt = Ht
+  , Wt = x({
+    inheritAttrs: !1,
+    __name: "SelectProvider",
+    props: {
+        context: {
+            type: Object,
+            required: !0
+        }
+    },
+    setup(a) {
+        return Ve(a.context),
+        Ne(Vt),
+        (e, c) => C(e.$slots, "default")
+    }
+})
+  , Kt = Wt;
+const jt = {
+    key: 1
+};
+var Ut = x({
+    inheritAttrs: !1,
+    __name: "SelectContent",
+    props: {
+        forceMount: {
+            type: Boolean,
+            required: !1
+        },
+        position: {
+            type: String,
+            required: !1
+        },
+        bodyLock: {
+            type: Boolean,
+            required: !1
+        },
+        side: {
+            type: null,
+            required: !1
+        },
+        sideOffset: {
+            type: Number,
+            required: !1
+        },
+        sideFlip: {
+            type: Boolean,
+            required: !1
+        },
+        align: {
+            type: null,
+            required: !1
+        },
+        alignOffset: {
+            type: Number,
+            required: !1
+        },
+        alignFlip: {
+            type: Boolean,
+            required: !1
+        },
+        avoidCollisions: {
+            type: Boolean,
+            required: !1
+        },
+        collisionBoundary: {
+            type: null,
+            required: !1
+        },
+        collisionPadding: {
+            type: [Number, Object],
+            required: !1
+        },
+        arrowPadding: {
+            type: Number,
+            required: !1
+        },
+        hideShiftedArrow: {
+            type: Boolean,
+            required: !1
+        },
+        sticky: {
+            type: String,
+            required: !1
+        },
+        hideWhenDetached: {
+            type: Boolean,
+            required: !1
+        },
+        positionStrategy: {
+            type: String,
+            required: !1
+        },
+        updatePositionStrategy: {
+            type: String,
+            required: !1
+        },
+        disableUpdateOnLayoutShift: {
+            type: Boolean,
+            required: !1
+        },
+        prioritizePosition: {
+            type: Boolean,
+            required: !1
+        },
+        reference: {
+            type: null,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        },
+        disableOutsidePointerEvents: {
+            type: Boolean,
+            required: !1
+        }
+    },
+    emits: ["closeAutoFocus", "escapeKeyDown", "pointerDownOutside"],
+    setup(a, {emit: t}) {
+        const e = a
+          , l = me(e, t)
+          , n = K()
+          , r = w();
+        J( () => {
+            r.value = new DocumentFragment
+        }
+        );
+        const u = w()
+          , s = R( () => e.forceMount || n.open.value)
+          , d = w(s.value);
+        return X(s, () => {
+            setTimeout( () => d.value = s.value)
+        }
+        ),
+        (v, m) => s.value || d.value || u.value?.present ? (b(),
+        q(o(et), {
+            key: 0,
+            ref_key: "presenceRef",
+            ref: u,
+            present: s.value
+        }, {
+            default: g( () => [A(Ft, he(_e({
+                ...o(l),
+                ...v.$attrs
+            })), {
+                default: g( () => [C(v.$slots, "default")]),
+                _: 3
+            }, 16)]),
+            _: 3
+        }, 8, ["present"])) : r.value ? (b(),
+        U("div", jt, [(b(),
+        q(ft, {
+            to: r.value
+        }, [A(Kt, {
+            context: o(n)
+        }, {
+            default: g( () => [C(v.$slots, "default")]),
+            _: 3
+        }, 8, ["context"])], 8, ["to"]))])) : L("v-if", !0)
+    }
+})
+  , Yt = Ut
+  , Gt = x({
+    __name: "SelectIcon",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1,
+            default: "span"
+        }
+    },
+    setup(a) {
+        return (t, e) => (b(),
+        q(o(V), {
+            "aria-hidden": "true",
+            as: t.as,
+            "as-child": t.asChild
+        }, {
+            default: g( () => [C(t.$slots, "default", {}, () => [e[0] || (e[0] = $e("▼"))])]),
+            _: 3
+        }, 8, ["as", "as-child"]))
+    }
+})
+  , Xt = Gt;
+const [Fe,Jt] = se("SelectItem");
+var Qt = x({
+    __name: "SelectItem",
+    props: {
+        value: {
+            type: null,
+            required: !0
+        },
+        disabled: {
+            type: Boolean,
+            required: !1
+        },
+        textValue: {
+            type: String,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    emits: ["select"],
+    setup(a, {emit: t}) {
+        const e = a
+          , c = t
+          , {disabled: l} = ge(e)
+          , n = K()
+          , r = j()
+          , {forwardRef: u, currentElement: s} = W()
+          , {CollectionItem: d} = Q()
+          , v = R( () => re(n.modelValue?.value, e.value, n.by))
+          , m = w(!1)
+          , f = w(e.textValue ?? "")
+          , h = Oe(void 0, "reka-select-item-text")
+          , p = "select.select";
+        async function I(i) {
+            if (i.defaultPrevented)
+                return;
+            const _ = {
+                originalEvent: i,
+                value: e.value
+            };
+            tt(p, B, _)
+        }
+        async function B(i) {
+            await ee(),
+            c("select", i),
+            !i.defaultPrevented && (l.value || (n.onValueChange(e.value),
+            n.multiple.value || n.onOpenChange(!1)))
+        }
+        async function D(i) {
+            await ee(),
+            !i.defaultPrevented && (l.value ? r.onItemLeave?.() : i.currentTarget?.focus({
+                preventScroll: !0
+            }))
+        }
+        async function M(i) {
+            await ee(),
+            !i.defaultPrevented && i.currentTarget === ve() && r.onItemLeave?.()
+        }
+        async function T(i) {
+            await ee(),
+            !(i.defaultPrevented || r.searchRef?.value !== "" && i.key === " ") && (Tt.includes(i.key) && I(i),
+            i.key === " " && i.preventDefault())
+        }
+        if (e.value === "")
+            throw new Error("A <SelectItem /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.");
+        return J( () => {
+            s.value && r.itemRefCallback(s.value, e.value, e.disabled)
+        }
+        ),
+        Jt({
+            value: e.value,
+            disabled: l,
+            textId: h,
+            isSelected: v,
+            onItemTextChange: i => {
+                f.value = ((f.value || i?.textContent) ?? "").trim()
+            }
+        }),
+        (i, _) => (b(),
+        q(o(d), {
+            value: {
+                textValue: f.value
+            }
+        }, {
+            default: g( () => [A(o(V), {
+                ref: o(u),
+                role: "option",
+                "aria-labelledby": o(h),
+                "data-highlighted": m.value ? "" : void 0,
+                "aria-selected": v.value,
+                "data-state": v.value ? "checked" : "unchecked",
+                "aria-disabled": o(l) || void 0,
+                "data-disabled": o(l) ? "" : void 0,
+                tabindex: o(l) ? void 0 : -1,
+                as: i.as,
+                "as-child": i.asChild,
+                onFocus: _[0] || (_[0] = y => m.value = !0),
+                onBlur: _[1] || (_[1] = y => m.value = !1),
+                onPointerup: I,
+                onPointerdown: _[2] || (_[2] = y => {
+                    y.currentTarget.focus({
+                        preventScroll: !0
+                    })
+                }
+                ),
+                onTouchend: _[3] || (_[3] = te( () => {}
+                , ["prevent", "stop"])),
+                onPointermove: D,
+                onPointerleave: M,
+                onKeydown: T
+            }, {
+                default: g( () => [C(i.$slots, "default")]),
+                _: 3
+            }, 8, ["aria-labelledby", "data-highlighted", "aria-selected", "data-state", "aria-disabled", "data-disabled", "tabindex", "as", "as-child"])]),
+            _: 3
+        }, 8, ["value"]))
+    }
+})
+  , Zt = Qt
+  , eo = x({
+    __name: "SelectItemIndicator",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1,
+            default: "span"
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = Fe();
+        return (c, l) => o(e).isSelected.value ? (b(),
+        q(o(V), O({
+            key: 0,
+            "aria-hidden": "true"
+        }, t), {
+            default: g( () => [C(c.$slots, "default")]),
+            _: 3
+        }, 16)) : L("v-if", !0)
+    }
+})
+  , to = eo
+  , oo = x({
+    inheritAttrs: !1,
+    __name: "SelectItemText",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1,
+            default: "span"
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = K()
+          , c = j()
+          , l = Fe()
+          , {forwardRef: n, currentElement: r} = W()
+          , u = R( () => ({
+            value: l.value,
+            disabled: l.disabled.value,
+            textContent: r.value?.textContent ?? l.value?.toString() ?? ""
+        }));
+        return J( () => {
+            r.value && (l.onItemTextChange(r.value),
+            c.itemTextRefCallback(r.value, l.value, l.disabled.value),
+            e.onOptionAdd(u.value))
+        }
+        ),
+        vt( () => {
+            e.onOptionRemove(u.value)
+        }
+        ),
+        (s, d) => (b(),
+        q(o(V), O({
+            id: o(l).textId,
+            ref: o(n)
+        }, {
+            ...t,
+            ...s.$attrs
+        }), {
+            default: g( () => [C(s.$slots, "default")]),
+            _: 3
+        }, 16, ["id"]))
+    }
+})
+  , ao = oo
+  , lo = x({
+    __name: "SelectPortal",
+    props: {
+        to: {
+            type: null,
+            required: !1
+        },
+        disabled: {
+            type: Boolean,
+            required: !1
+        },
+        defer: {
+            type: Boolean,
+            required: !1
+        },
+        forceMount: {
+            type: Boolean,
+            required: !1
+        }
+    },
+    setup(a) {
+        const t = a;
+        return (e, c) => (b(),
+        q(o(ot), he(_e(t)), {
+            default: g( () => [C(e.$slots, "default")]),
+            _: 3
+        }, 16))
+    }
+})
+  , no = lo
+  , ro = x({
+    __name: "SelectScrollButtonImpl",
+    emits: ["autoScroll"],
+    setup(a, {emit: t}) {
+        const e = t
+          , {getItems: c} = Q()
+          , l = j()
+          , n = w(null);
+        function r() {
+            n.value !== null && (window.clearInterval(n.value),
+            n.value = null)
+        }
+        oe( () => {
+            c().map(v => v.ref).find(v => v === ve())?.scrollIntoView({
+                block: "nearest"
+            })
+        }
+        );
+        function u() {
+            n.value === null && (n.value = window.setInterval( () => {
+                e("autoScroll")
+            }
+            , 50))
+        }
+        function s() {
+            l.onItemLeave?.(),
+            n.value === null && (n.value = window.setInterval( () => {
+                e("autoScroll")
+            }
+            , 50))
+        }
+        return mt( () => r()),
+        (d, v) => (b(),
+        q(o(V), O({
+            "aria-hidden": "true",
+            style: {
+                flexShrink: 0
+            }
+        }, d.$parent?.$props, {
+            onPointerdown: u,
+            onPointermove: s,
+            onPointerleave: v[0] || (v[0] = () => {
+                r()
+            }
+            )
+        }), {
+            default: g( () => [C(d.$slots, "default")]),
+            _: 3
+        }, 16))
+    }
+})
+  , ze = ro
+  , so = x({
+    __name: "SelectScrollDownButton",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    setup(a) {
+        const t = j()
+          , e = t.position === "item-aligned" ? Se() : void 0
+          , {forwardRef: c, currentElement: l} = W()
+          , n = w(!1);
+        return oe(r => {
+            if (t.viewport?.value && t.isPositioned?.value) {
+                let s = function() {
+                    const d = u.scrollHeight - u.clientHeight;
+                    n.value = Math.ceil(u.scrollTop) < d
+                };
+                const u = t.viewport.value;
+                s(),
+                u.addEventListener("scroll", s),
+                r( () => u.removeEventListener("scroll", s))
+            }
+        }
+        ),
+        X(l, () => {
+            l.value && e?.onScrollButtonChange(l.value)
+        }
+        ),
+        (r, u) => n.value ? (b(),
+        q(ze, {
+            key: 0,
+            ref: o(c),
+            onAutoScroll: u[0] || (u[0] = () => {
+                const {viewport: s, selectedItem: d} = o(t);
+                s?.value && d?.value && (s.value.scrollTop = s.value.scrollTop + d.value.offsetHeight)
+            }
+            )
+        }, {
+            default: g( () => [C(r.$slots, "default")]),
+            _: 3
+        }, 512)) : L("v-if", !0)
+    }
+})
+  , io = so
+  , uo = x({
+    __name: "SelectScrollUpButton",
+    props: {
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    setup(a) {
+        const t = j()
+          , e = t.position === "item-aligned" ? Se() : void 0
+          , {forwardRef: c, currentElement: l} = W()
+          , n = w(!1);
+        return oe(r => {
+            if (t.viewport?.value && t.isPositioned?.value) {
+                let s = function() {
+                    n.value = u.scrollTop > 0
+                };
+                const u = t.viewport.value;
+                s(),
+                u.addEventListener("scroll", s),
+                r( () => u.removeEventListener("scroll", s))
+            }
+        }
+        ),
+        X(l, () => {
+            l.value && e?.onScrollButtonChange(l.value)
+        }
+        ),
+        (r, u) => n.value ? (b(),
+        q(ze, {
+            key: 0,
+            ref: o(c),
+            onAutoScroll: u[0] || (u[0] = () => {
+                const {viewport: s, selectedItem: d} = o(t);
+                s?.value && d?.value && (s.value.scrollTop = s.value.scrollTop - d.value.offsetHeight)
+            }
+            )
+        }, {
+            default: g( () => [C(r.$slots, "default")]),
+            _: 3
+        }, 512)) : L("v-if", !0)
+    }
+})
+  , co = uo
+  , po = x({
+    __name: "SelectTrigger",
+    props: {
+        disabled: {
+            type: Boolean,
+            required: !1
+        },
+        reference: {
+            type: null,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1,
+            default: "button"
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = K()
+          , {forwardRef: c, currentElement: l} = W()
+          , n = R( () => e.disabled?.value || t.disabled);
+        e.contentId ||= Oe(void 0, "reka-select-content"),
+        J( () => {
+            e.onTriggerChange(l.value)
+        }
+        );
+        const {getItems: r} = Q()
+          , {search: u, handleTypeaheadSearch: s, resetTypeahead: d} = De();
+        function v() {
+            n.value || (e.onOpenChange(!0),
+            d())
+        }
+        function m(f) {
+            v(),
+            e.triggerPointerDownPosRef.value = {
+                x: Math.round(f.pageX),
+                y: Math.round(f.pageY)
+            }
+        }
+        return (f, h) => (b(),
+        q(o(St), {
+            "as-child": "",
+            reference: f.reference
+        }, {
+            default: g( () => [A(o(V), {
+                ref: o(c),
+                role: "combobox",
+                type: f.as === "button" ? "button" : void 0,
+                "aria-controls": o(e).contentId,
+                "aria-expanded": o(e).open.value || !1,
+                "aria-required": o(e).required?.value,
+                "aria-autocomplete": "none",
+                disabled: n.value,
+                dir: o(e)?.dir.value,
+                "data-state": o(e)?.open.value ? "open" : "closed",
+                "data-disabled": n.value ? "" : void 0,
+                "data-placeholder": o(Et)(o(e).modelValue?.value) ? "" : void 0,
+                "as-child": f.asChild,
+                as: f.as,
+                onClick: h[0] || (h[0] = p => {
+                    p?.currentTarget?.focus()
+                }
+                ),
+                onPointerdown: h[1] || (h[1] = p => {
+                    if (p.pointerType === "touch")
+                        return p.preventDefault();
+                    const I = p.target;
+                    I.hasPointerCapture(p.pointerId) && I.releasePointerCapture(p.pointerId),
+                    p.button === 0 && p.ctrlKey === !1 && (m(p),
+                    p.preventDefault())
+                }
+                ),
+                onPointerup: h[2] || (h[2] = te(p => {
+                    p.pointerType === "touch" && m(p)
+                }
+                , ["prevent"])),
+                onKeydown: h[3] || (h[3] = p => {
+                    const I = o(u) !== "";
+                    !(p.ctrlKey || p.altKey || p.metaKey) && p.key.length === 1 && I && p.key === " " || (o(s)(p.key, o(r)()),
+                    o(Pt).includes(p.key) && (v(),
+                    p.preventDefault()))
+                }
+                )
+            }, {
+                default: g( () => [C(f.$slots, "default")]),
+                _: 3
+            }, 8, ["type", "aria-controls", "aria-expanded", "aria-required", "disabled", "dir", "data-state", "data-disabled", "data-placeholder", "as-child", "as"])]),
+            _: 3
+        }, 8, ["reference"]))
+    }
+})
+  , fo = po
+  , vo = x({
+    __name: "SelectViewport",
+    props: {
+        nonce: {
+            type: String,
+            required: !1
+        },
+        asChild: {
+            type: Boolean,
+            required: !1
+        },
+        as: {
+            type: null,
+            required: !1
+        }
+    },
+    setup(a) {
+        const t = a
+          , {nonce: e} = ge(t)
+          , c = It(e)
+          , l = j()
+          , n = l.position === "item-aligned" ? Se() : void 0
+          , {forwardRef: r, currentElement: u} = W();
+        J( () => {
+            l?.onViewportChange(u.value)
+        }
+        );
+        const s = w(0);
+        function d(v) {
+            const m = v.currentTarget
+              , {shouldExpandOnScrollRef: f, contentWrapper: h} = n ?? {};
+            if (f?.value && h?.value) {
+                const p = Math.abs(s.value - m.scrollTop);
+                if (p > 0) {
+                    const I = window.innerHeight - $ * 2
+                      , B = Number.parseFloat(h.value.style.minHeight)
+                      , D = Number.parseFloat(h.value.style.height)
+                      , M = Math.max(B, D);
+                    if (M < I) {
+                        const T = M + p
+                          , i = Math.min(I, T)
+                          , _ = T - i;
+                        h.value.style.height = `${i}px`,
+                        h.value.style.bottom === "0px" && (m.scrollTop = _ > 0 ? _ : 0,
+                        h.value.style.justifyContent = "flex-end")
+                    }
+                }
+            }
+            s.value = m.scrollTop
+        }
+        return (v, m) => (b(),
+        U(Me, null, [A(o(V), O({
+            ref: o(r),
+            "data-reka-select-viewport": "",
+            role: "presentation"
+        }, {
+            ...v.$attrs,
+            ...t
+        }, {
+            style: {
+                position: "relative",
+                flex: 1,
+                overflow: "hidden auto"
+            },
+            onScroll: d
+        }), {
+            default: g( () => [C(v.$slots, "default")]),
+            _: 3
+        }, 16), A(o(V), {
+            as: "style",
+            nonce: o(c)
+        }, {
+            default: g( () => m[0] || (m[0] = [$e(" /* Hide scrollbars cross-browser and enable momentum scroll for touch devices */ [data-reka-select-viewport] { scrollbar-width:none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; } [data-reka-select-viewport]::-webkit-scrollbar { display: none; } ")])),
+            _: 1,
+            __: [0]
+        }, 8, ["nonce"])], 64))
+    }
+})
+  , mo = vo;
+const Co = x({
+    __name: "Select",
+    props: {
+        open: {
+            type: Boolean
+        },
+        defaultOpen: {
+            type: Boolean
+        },
+        defaultValue: {},
+        modelValue: {},
+        by: {
+            type: [String, Function]
+        },
+        dir: {},
+        multiple: {
+            type: Boolean
+        },
+        autocomplete: {},
+        disabled: {
+            type: Boolean
+        },
+        name: {},
+        required: {
+            type: Boolean
+        }
+    },
+    emits: ["update:modelValue", "update:open"],
+    setup(a, {emit: t}) {
+        const l = me(a, t);
+        return (n, r) => (b(),
+        q(o(Ot), O({
+            "data-slot": "select"
+        }, o(l)), {
+            default: g(u => [C(n.$slots, "default", he(_e(u)))]),
+            _: 3
+        }, 16))
+    }
+})
+  , qo = x({
+    inheritAttrs: !1,
+    __name: "SelectContent",
+    props: {
+        forceMount: {
+            type: Boolean
+        },
+        position: {
+            default: "popper"
+        },
+        bodyLock: {
+            type: Boolean
+        },
+        side: {
+            default: "bottom"
+        },
+        sideOffset: {},
+        sideFlip: {
+            type: Boolean
+        },
+        align: {},
+        alignOffset: {},
+        alignFlip: {
+            type: Boolean
+        },
+        avoidCollisions: {
+            type: Boolean
+        },
+        collisionBoundary: {},
+        collisionPadding: {},
+        arrowPadding: {},
+        hideShiftedArrow: {
+            type: Boolean
+        },
+        sticky: {},
+        hideWhenDetached: {
+            type: Boolean
+        },
+        positionStrategy: {},
+        updatePositionStrategy: {},
+        disableUpdateOnLayoutShift: {
+            type: Boolean
+        },
+        prioritizePosition: {
+            type: Boolean
+        },
+        reference: {},
+        asChild: {
+            type: Boolean
+        },
+        as: {},
+        disableOutsidePointerEvents: {
+            type: Boolean
+        },
+        class: {
+            type: [Boolean, null, String, Object, Array],
+            default: void 0
+        }
+    },
+    emits: ["closeAutoFocus", "escapeKeyDown", "pointerDownOutside"],
+    setup(a, {emit: t}) {
+        const e = a
+          , c = t
+          , l = ae(e, "class")
+          , n = me(l, c);
+        return (r, u) => (b(),
+        q(o(no), null, {
+            default: g( () => [A(o(Yt), O({
+                "data-slot": "select-content"
+            }, {
+                ...r.$attrs,
+                ...o(n)
+            }, {
+                class: o(Y)("relative z-50 max-h-(--reka-select-content-available-height) min-w-32 overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95", a.position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", e.class)
+            }), {
+                default: g( () => [A(o(ho)), A(o(mo), {
+                    class: yt(o(Y)("p-1", a.position === "popper" && "h-(--reka-select-trigger-height) w-full min-w-(--reka-select-trigger-width) scroll-my-1"))
+                }, {
+                    default: g( () => [C(r.$slots, "default")]),
+                    _: 3
+                }, 8, ["class"]), A(o(go))]),
+                _: 3
+            }, 16, ["class"])]),
+            _: 3
+        }))
+    }
+})
+  , yo = {
+    class: "absolute right-2 flex size-3.5 items-center justify-center"
+}
+  , Bo = x({
+    __name: "SelectItem",
+    props: {
+        value: {},
+        disabled: {
+            type: Boolean
+        },
+        textValue: {},
+        asChild: {
+            type: Boolean
+        },
+        as: {},
+        class: {
+            type: [Boolean, null, String, Object, Array]
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = ae(t, "class")
+          , c = G(e);
+        return (l, n) => {
+            const r = ie;
+            return b(),
+            q(o(Zt), O({
+                "data-slot": "select-item"
+            }, o(c), {
+                class: o(Y)("relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2", t.class)
+            }), {
+                default: g( () => [Re("span", yo, [A(o(to), null, {
+                    default: g( () => [C(l.$slots, "indicator-icon", {}, () => [A(r, {
+                        name: "lucide:check",
+                        size: "16"
+                    })])]),
+                    _: 3
+                })]), A(o(ao), null, {
+                    default: g( () => [C(l.$slots, "default")]),
+                    _: 3
+                })]),
+                _: 3
+            }, 16, ["class"])
+        }
+    }
+})
+  , go = x({
+    __name: "SelectScrollDownButton",
+    props: {
+        asChild: {
+            type: Boolean
+        },
+        as: {},
+        class: {
+            type: [Boolean, null, String, Object, Array]
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = ae(t, "class")
+          , c = G(e);
+        return (l, n) => {
+            const r = ie;
+            return b(),
+            q(o(io), O({
+                "data-slot": "select-scroll-down-button"
+            }, o(c), {
+                class: o(Y)("flex cursor-default items-center justify-center py-1", t.class)
+            }), {
+                default: g( () => [C(l.$slots, "default", {}, () => [A(r, {
+                    name: "lucide:chevron-down",
+                    size: "16"
+                })])]),
+                _: 3
+            }, 16, ["class"])
+        }
+    }
+})
+  , ho = x({
+    __name: "SelectScrollUpButton",
+    props: {
+        asChild: {
+            type: Boolean
+        },
+        as: {},
+        class: {
+            type: [Boolean, null, String, Object, Array]
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = ae(t, "class")
+          , c = G(e);
+        return (l, n) => {
+            const r = ie;
+            return b(),
+            q(o(co), O({
+                "data-slot": "select-scroll-up-button"
+            }, o(c), {
+                class: o(Y)("flex cursor-default items-center justify-center py-1", t.class)
+            }), {
+                default: g( () => [C(l.$slots, "default", {}, () => [A(r, {
+                    name: "lucide:chevron-up",
+                    size: "16"
+                })])]),
+                _: 3
+            }, 16, ["class"])
+        }
+    }
+})
+  , Io = x({
+    __name: "SelectTrigger",
+    props: {
+        disabled: {
+            type: Boolean
+        },
+        reference: {},
+        asChild: {
+            type: Boolean
+        },
+        as: {},
+        class: {
+            type: [Boolean, null, String, Object, Array],
+            default: void 0
+        },
+        size: {
+            default: "default"
+        },
+        raw: {
+            type: Boolean,
+            default: !1
+        }
+    },
+    setup(a) {
+        const t = a
+          , e = ae(t, "class", "size", "raw")
+          , c = G(e);
+        return (l, n) => {
+            const r = ie;
+            return b(),
+            q(o(fo), O({
+                "data-slot": "select-trigger",
+                "data-size": a.size
+            }, o(c), {
+                class: o(Y)(a.raw ? "" : "flex w-fit cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground", t.class)
+            }), {
+                default: g( () => [C(l.$slots, "default"), a.raw ? L("", !0) : (b(),
+                q(o(Xt), {
+                    key: 0,
+                    "as-child": ""
+                }, {
+                    default: g( () => [A(r, {
+                        name: "lucide:chevron-down",
+                        size: "16",
+                        class: "opacity-50"
+                    })]),
+                    _: 1
+                }))]),
+                _: 3
+            }, 16, ["data-size", "class"])
+        }
+    }
+});
+export {Bt as V, Co as _, Q as a, wt as b, Io as c, qo as d, Bo as e, K as i, ke as u, re as v};

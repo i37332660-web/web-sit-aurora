@@ -1,0 +1,1 @@
+import{an as r,ap as s,V as a,l as u,M as t,A as o}from"./016ZUYne.js";const f=r(function(){const n=s("print"),e=u(!1);async function i(){e.value=!0,await t(),window.print(),await t(),e.value=!1}return a("beforeprint",()=>{e.value=!0}),a("afterprint",()=>{e.value=!1}),{isPrinting:o(()=>n.value||e.value),print:i}});export{f as u};

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://www.schemastore.org/web-manifest-combined.json",
+  "lang": "ru",
+  "name": "Trace Project",
+  "short_name": "Trace",
+  "display": "standalone",
+  "start_url": "/",
+  "theme_color": "#7478ff",
+  "background_color": "#fcfcfc",
+  "icons": [
+    {
+      "src": "./app-icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./app-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./app-icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./app-icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-desktop.jpg",
+      "type": "image/jpeg",
+      "sizes": "1280x720",
+      "form_factor": "wide"
+    },
+    {
+      "src": "./screenshot-mobile.jpg",
+      "type": "image/jpeg",
+      "sizes": "720x1280",
+      "form_factor": "narrow"
+    }
+  ]
+}
