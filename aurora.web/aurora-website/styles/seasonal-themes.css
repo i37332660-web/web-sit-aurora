@@ -85,16 +85,10 @@ body[data-aurora-theme="halloween"] .nav-liquid i{background:linear-gradient(110
 /* Small seasonal mascot attached to the header logo itself. */
 .site-logo{position:relative;isolation:isolate}
 .site-logo .season-logo-mascot{position:absolute;z-index:4;top:-19px;right:-5px;display:block;pointer-events:none;user-select:none;line-height:1}
-.site-logo .season-logo-pumpkin{font-size:27px;filter:drop-shadow(0 3px 7px #ff8a36aa)}
-.site-logo .season-logo-legs{position:absolute;left:50%;top:20px;display:flex;gap:8px;transform:translateX(-50%)}
-.site-logo .season-logo-legs i{display:block;width:3px;height:17px;border-radius:4px;background:linear-gradient(#ffbd72,#8c4c36);position:relative;transform:rotate(12deg)}
-.site-logo .season-logo-legs i:last-child{transform:rotate(-12deg)}
-.site-logo .season-logo-legs i:after{content:"";position:absolute;bottom:-2px;left:-3px;width:8px;height:4px;border-radius:5px;background:#ffbd72}
+.site-logo .season-logo-pumpkin{font-size:30px;display:block;transform:rotate(0deg);filter:drop-shadow(0 3px 7px #ff8a36aa)}
 .site-logo .season-logo-tree{font-size:34px;top:-13px;right:-19px;filter:drop-shadow(0 3px 8px #61dfff88)}
 @media(max-width:690px){
  .site-logo .season-logo-mascot{top:-12px;right:-4px}
- .site-logo .season-logo-pumpkin{font-size:22px}
- .site-logo .season-logo-legs{top:17px;gap:6px}
- .site-logo .season-logo-legs i{height:13px;width:2px}
+ .site-logo .season-logo-pumpkin{font-size:25px}
  .site-logo .season-logo-tree{font-size:27px;right:-15px;top:-9px}
 }
