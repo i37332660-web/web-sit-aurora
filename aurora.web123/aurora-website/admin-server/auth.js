@@ -202,7 +202,7 @@ function requireCsrf(req, res, next) {
   next();
 }
 
-async async function getUserSession(req, db) {
+async function getUserSession(req, db) {
   const cookies = parseCookies(req);
   const token = cookies[USER_COOKIE_NAME];
   if (typeof token !== "string" || token.length !== 43) return null;
