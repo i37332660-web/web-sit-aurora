@@ -279,8 +279,8 @@ async function verifySecondFactor(db, userId, token) {
   if (/^\d{6}$/.test(value)) {
     const result = verifySync({secret:decryptTotpSecret(row.secret_ciphertext),token:value});
     if (!result.valid || (row.last_used_step !== null && BigInt(result.timeStep) <= BigInt(row.last_used_step))) return false;
-    await db.query("UPDATE user_totp SET last_used_step=$2,updated_at=NOW() WHERE user_id=$1", [userId,result.timeStep]);
-    return true;
+    const advanced = await db.query("UPDATE user_totp SET last_used_step=$2,updated_at=NOW() WHERE user_id=$1 AND enabled_at IS NOT NULL AND (last_used_step IS NULL OR last_used_step<$2) RETURNING user_id", [userId,result.timeStep]);
+    return advanced.rowCount === 1;
   }
   const recovery = value.toUpperCase().replace(/[^A-Z0-9]/g,"");
   if (!/^[A-F0-9]{20}$/.test(recovery)) return false;
