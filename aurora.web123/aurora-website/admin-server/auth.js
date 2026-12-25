@@ -478,6 +478,8 @@ function createAuth({ app, db, mailer, mailFrom }) {
         const client=await db.connect();
         try {
           await client.query("BEGIN");
+          const consumed=await client.query("UPDATE password_resets SET used_at=NOW() WHERE id=$1 AND used_at IS NULL RETURNING id",[v.id]);
+          if(!consumed.rowCount) { await client.query("ROLLBACK"); return res.status(400).json({message:"Код уже использован. Запроси новый."}); }
           await client.query("UPDATE users SET password_hash=$2,updated_at=NOW() WHERE id=$1",[v.user_id,await bcrypt.hash(body.password,12)]);
           await client.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[v.user_id]);
           await client.query("UPDATE sessions SET revoked_at=NOW() WHERE user_id=$1 AND revoked_at IS NULL",[v.user_id]);
@@ -502,9 +504,16 @@ function createAuth({ app, db, mailer, mailFrom }) {
           await db.query("UPDATE email_verifications SET attempts=attempts+1 WHERE id=$1",[v.id]);
           return res.status(400).json({message:"Неверный код подтверждения."});
         }
-        await db.query("UPDATE users SET email=$2,email_normalized=$3,updated_at=NOW() WHERE id=$1",[session.user_id,v.pending_email,normalize(v.pending_email)]);
-        await db.query("UPDATE email_verifications SET consumed_at=NOW() WHERE id=$1",[v.id]);
-        await db.query("UPDATE sessions SET revoked_at=NOW() WHERE user_id=$1 AND revoked_at IS NULL",[session.user_id]);
+        const client=await db.connect();
+        try {
+          await client.query("BEGIN");
+          const consumed=await client.query("UPDATE email_verifications SET consumed_at=NOW() WHERE id=$1 AND consumed_at IS NULL RETURNING id",[v.id]);
+          if(!consumed.rowCount) { await client.query("ROLLBACK"); return res.status(400).json({message:"Код уже использован. Запроси новый."}); }
+          await client.query("UPDATE users SET email=$2,email_normalized=$3,updated_at=NOW() WHERE id=$1",[session.user_id,v.pending_email,normalize(v.pending_email)]);
+          await client.query("UPDATE sessions SET revoked_at=NOW() WHERE user_id=$1 AND revoked_at IS NULL",[session.user_id]);
+          await client.query("COMMIT");
+        } catch(error) { await client.query("ROLLBACK"); throw error; }
+        finally { client.release(); }
         clearUserCookie(res); clearCsrfCookie(res);
         return res.json({ok:true,message:"Адрес электронной почты изменён."});
       }
@@ -522,9 +531,17 @@ function createAuth({ app, db, mailer, mailFrom }) {
       }
       if(!await verifySecondFactor(db,session.user_id,body.otp))
         return res.status(401).json({message:"Неверный код Authenticator или резервный код."});
-      await db.query("UPDATE users SET password_hash=$2,updated_at=NOW() WHERE id=$1",[session.user_id,await bcrypt.hash(body.password,12)]);
-      await db.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[session.user_id]);
-      await db.query("UPDATE sessions SET revoked_at=NOW() WHERE user_id=$1 AND revoked_at IS NULL",[session.user_id]);
+      const client=await db.connect();
+      try {
+        await client.query("BEGIN");
+        const consumed=await client.query("UPDATE password_resets SET used_at=NOW() WHERE id=$1 AND used_at IS NULL RETURNING id",[v.id]);
+        if(!consumed.rowCount) { await client.query("ROLLBACK"); return res.status(400).json({message:"Код уже использован. Запроси новый."}); }
+        await client.query("UPDATE users SET password_hash=$2,updated_at=NOW() WHERE id=$1",[session.user_id,await bcrypt.hash(body.password,12)]);
+        await client.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[session.user_id]);
+        await client.query("UPDATE sessions SET revoked_at=NOW() WHERE user_id=$1 AND revoked_at IS NULL",[session.user_id]);
+        await client.query("COMMIT");
+      } catch(error) { await client.query("ROLLBACK"); throw error; }
+      finally { client.release(); }
       clearUserCookie(res); clearCsrfCookie(res);
       res.json({ok:true,message:"Пароль изменён."});
     } catch(error) {
