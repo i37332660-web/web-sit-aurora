@@ -92,7 +92,7 @@ function establishAdminSession(req) {
   req.session.adminCsrf = csrfToken();
 }
 function verifyAdminOtp(token) {
-  if (typeof token !== "string" || !/^\\d{6}$/.test(token) || !privateData.adminTotpCiphertext) return null;
+  if (typeof token !== "string" || !/^\d{6}$/.test(token) || !privateData.adminTotpCiphertext) return null;
   const secret = decryptAdminSecret(privateData.adminTotpCiphertext);
   const result = verifySync({ secret, token });
   if (!result.valid || !Number.isInteger(result.timeStep)) return null;
@@ -274,6 +274,7 @@ app.get("/api/admin/totp/setup", async (req, res) => {
     return res.status(401).json({ error: "Сначала войдите по логину и паролю." });
   }
   try {
+    totpKey();
     const secret = req.session.adminSetupSecret;
     res.set("Cache-Control", "no-store");
     const url = generateURI({ issuer: "Aurora Control", label: adminUsername, secret });
@@ -290,7 +291,7 @@ app.post("/api/admin/totp/confirm", adminFactorLimit, (req, res) => {
   }
   try {
     const token = String(req.body?.code || "").trim();
-    if (!/^\\d{6}$/.test(token)) return res.status(400).json({ error: "Введите 6-значный код из приложения." });
+    if (!/^\d{6}$/.test(token)) return res.status(400).json({ error: "Введите 6-значный код из приложения." });
     const result = verifySync({ secret: req.session.adminSetupSecret, token });
     if (!result.valid) return res.status(400).json({ error: "Неверный код. Проверьте время на телефоне." });
     const recoveryCodes = Array.from({ length: 10 }, () => crypto.randomBytes(5).toString("hex").toUpperCase());
