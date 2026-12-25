@@ -114,3 +114,39 @@ body[data-aurora-theme="halloween"] .nav-liquid i{background:linear-gradient(110
 .seasonal-halloween .season-bat.b1{top:22vh!important;left:13vw!important;right:auto!important;bottom:auto!important}
 .seasonal-christmas .season-star.s1{top:18vh!important;left:8vw!important;right:auto!important;bottom:auto!important}
 .seasonal-christmas .season-star.s2{top:26vh!important;right:9vw!important;left:auto!important;bottom:auto!important}
+
+
+/* Viewport-pinned seasonal ornaments: the overlay itself is fixed, not the page content. */
+body > .seasonal-decor{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  z-index:9999!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  contain:none!important;
+  transform:none!important;
+}
+body > .seasonal-decor > span{
+  position:absolute!important;
+  animation:none!important;
+  transition:none!important;
+  will-change:auto!important;
+}
+body > .seasonal-decor .season-pumpkin.p3{
+  top:16vh!important;right:7vw!important;left:auto!important;bottom:auto!important;
+  transform:none!important;
+}
+body > .seasonal-decor .season-bat.b1{
+  top:22vh!important;left:13vw!important;right:auto!important;bottom:auto!important;
+  transform:none!important;
+}
+body > .seasonal-decor .season-star.s1{
+  top:18vh!important;left:8vw!important;right:auto!important;bottom:auto!important;
+  transform:none!important;opacity:1!important;
+}
+body > .seasonal-decor .season-star.s2{
+  top:26vh!important;right:9vw!important;left:auto!important;bottom:auto!important;
+  transform:none!important;opacity:1!important;
+}
