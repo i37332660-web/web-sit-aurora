@@ -115,7 +115,7 @@ app.post("/api/admin/login", loginLimit, async (req, res) => {
   });
 });
 
-app.get("/api/admin/session", auth, (req, res) => res.json({ ok: true }));
+app.get("/api/admin/session", auth, (req, res) => res.json({ ok: true }));\napp.get("/api/admin/health", auth, (req, res) => {\n  res.set("Cache-Control", "no-store");\n  res.json({ status: "online", uptime: process.uptime(), checkedAt: new Date().toISOString() });\n});
 app.post("/api/admin/logout", auth, (req, res) => {
   req.session.destroy(() => {
     res.clearCookie("aurora.sid");
