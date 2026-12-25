@@ -60,6 +60,7 @@ const defaults = {
   launcherUrl: "",
   announcement: "",
   maintenance: false,
+  serverOpenAt: "",
   news: []
 };
 
@@ -134,6 +135,7 @@ app.put("/api/admin/config", auth, (req, res) => {
     launcherUrl: cleanUrl(body.launcherUrl),
     announcement: String(body.announcement || "").slice(0, 1000),
     maintenance: body.maintenance === true,
+    serverOpenAt: typeof body.serverOpenAt === "string" && body.serverOpenAt && Number.isFinite(Date.parse(body.serverOpenAt)) ? new Date(body.serverOpenAt).toISOString() : "",
     news: Array.isArray(body.news)
       ? body.news.slice(0, 30).map(item => ({
           title: String(item.title || "").slice(0, 120),
