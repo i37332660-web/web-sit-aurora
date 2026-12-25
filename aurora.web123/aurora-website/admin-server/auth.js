@@ -455,7 +455,8 @@ function createAuth({ app, db, mailer, mailFrom }) {
           await db.query("UPDATE email_verifications SET attempts=attempts+1 WHERE id=$1",[v.id]);
           return res.status(400).json({message:"Неверный код подтверждения."});
         }
-        await db.query("UPDATE email_verifications SET consumed_at=NOW() WHERE id=$1",[v.id]);
+        const consumed = await db.query("UPDATE email_verifications SET consumed_at=NOW() WHERE id=$1 AND consumed_at IS NULL RETURNING id",[v.id]);
+        if(!consumed.rowCount) return res.status(400).json({message:"Код уже использован. Запроси новый."});
         await db.query("UPDATE users SET email_verified_at=NOW(),updated_at=NOW() WHERE id=$1",[v.user_id]);
         await createUserSession(req,res,db,v.user_id);
         return res.json({ok:true,message:"Электронная почта успешно подтверждена."});
