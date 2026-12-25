@@ -400,7 +400,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
         if(!pending.rowCount) {
           if(!mailer) return res.status(503).json({message:"Почта не подтверждена, отправка писем временно недоступна."});
           const code=generateCode();
-          await db.query("INSERT INTO email_verifications(user_id,code_hash,purpose,expires_at,attempts) VALUES($1,$2,'registration',NOW()+INTERVAL '10 minutes',0)",[u.id,hash(u.id + ":" + code)]);
+          await db.query("INSERT INTO email_verifications(user_id,code_hash,purpose,expires_at,attempts) VALUES($1,$2,'registration',NOW()+INTERVAL '10 minutes',0)",[u.id,hash(code)]);
           await sendAuthCode(mailer,mailFrom,u.email,"Aurora RP — подтверждение регистрации",code,"Подтверди адрес электронной почты.");
         }
         return res.json({pending:{challenge:u.id,purpose:"registration",email:u.email,message:"Подтверди адрес электронной почты.",resendAt:Date.now()+60000}});
@@ -588,7 +588,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
       if(!mailer) return res.status(503).json({message:"Отправка почты временно недоступна."});
       const u=found.rows[0],code=generateCode();
       await db.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[u.id]);
-      const row=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[u.id,hash(code)]);
+      const row=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[u.id,hash(u.id + ":" + code)]);
       try { await sendAuthCode(mailer,mailFrom,u.email,"Aurora RP — восстановление пароля",code,"Ты запросил восстановление пароля."); }
       catch(error) { await db.query("UPDATE password_resets SET used_at=NOW() WHERE id=$1",[row.rows[0].id]); throw error; }
       res.json({challenge:row.rows[0].id,purpose:"reset",email:u.email,message:"Если аккаунт с таким адресом существует, код отправлен.",resendAt:Date.now()+60000});
