@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /aurora-control
-Disallow: /admin/
-Disallow: /api/
