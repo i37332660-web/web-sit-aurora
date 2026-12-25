@@ -234,3 +234,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Center the two-step launcher instructions as one compact group. */
 .dm-connect-flow{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;position:relative;left:0;}
 @media(max-width:560px){.dm-connect-flow{width:100%;}}
+
+/* Configurable server-opening timer. */
+.countdown{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:26px auto;padding:22px 26px;border-radius:18px}
+.countdown h2{margin:0 0 7px;font-size:clamp(18px,2vw,24px)}
+.countdown time{color:#a9c8da;font-size:13px}
+.clock-roll{display:flex;align-items:center;justify-content:center;gap:10px}
+.clock-unit{min-width:66px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.clock-value{font-size:clamp(25px,3vw,38px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:#eafaff;text-shadow:0 0 18px #61dff044}
+.clock-unit small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9eb8ca}
+.clock-roll[hidden]{display:none!important}
+@media(max-width:680px){.countdown{align-items:flex-start;flex-direction:column;gap:16px}.clock-roll{width:100%;justify-content:space-between;gap:4px}.clock-unit{min-width:0;flex:1}.clock-value{font-size:27px}}
