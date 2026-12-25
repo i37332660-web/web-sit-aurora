@@ -1,0 +1,9 @@
+(()=>{'use strict';
+ const dialog=document.createElement('dialog');dialog.className='account-dialog verification-dialog factor-dialog';dialog.setAttribute('aria-labelledby','factor-title');
+ dialog.innerHTML='<form class="account-panel verify-panel"><button class="account-close" type="button" aria-label="Закрыть">×</button><h2 id="factor-title">Подтверждение входа</h2><p>Введи код Google Authenticator или одноразовый резервный код.</p><label>Код из приложения<input name="code" autocomplete="one-time-code" maxlength="32" required placeholder="Код подтверждения"></label><p class="factor-status" role="status" aria-live="polite"></p><button class="account-submit" type="submit">ПОДТВЕРДИТЬ ВХОД</button><button class="verify-resend factor-back" type="button">Назад ко входу</button></form>';document.body.append(dialog);
+ const form=dialog.querySelector('form'),status=dialog.querySelector('.factor-status');let active,done,back;
+ function close(cancel=false){dialog.close();form.reset();active=null;const fn=cancel?back:null;done=back=null;fn?.();}
+ dialog.querySelector('.account-close').onclick=()=>close(true);dialog.querySelector('.factor-back').onclick=()=>close(true);dialog.addEventListener('cancel',e=>{e.preventDefault();close(true);});
+ window.MajLoginFactor={open(challenge,onDone,onBack){active=challenge;done=onDone;back=onBack;form.reset();status.textContent='';if(!dialog.open)dialog.showModal();form.elements.code.focus();}};
+ form.onsubmit=async e=>{e.preventDefault();if(!active)return;const submit=form.querySelector('[type=submit]');if(submit.disabled)return;submit.disabled=true;try{if(Date.now()>=active.expiresAt)throw Error('Время подтверждения истекло. Вернись ко входу.');await MajLocalAccount.completeFactor(active.challenge,form.elements.code.value.trim());const onDone=done;close();onDone?.();}catch(err){status.textContent=err.message;form.elements.code.value='';form.elements.code.focus();}finally{submit.disabled=false;}};
+})();
