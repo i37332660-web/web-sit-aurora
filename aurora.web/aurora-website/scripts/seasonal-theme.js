@@ -21,8 +21,8 @@
     layer.className="seasonal-decor seasonal-"+theme;
     layer.setAttribute("aria-hidden","true");
     const items=theme==="halloween"
-      ? [["🎃","season-pumpkin p1"],["🎃","season-pumpkin p2"],["🎃","season-pumpkin p3"],["🦇","season-bat b1"],["🦇","season-bat b2"]]
-      : [["🎄","season-tree t1"],["🎄","season-tree t2"],["🎁","season-gift g1"],["🎁","season-gift g2"],["✦","season-star s1"],["✦","season-star s2"]];
+      ? [["🎃","season-pumpkin p3"],["🦇","season-bat b1"]]
+      : [["✦","season-star s1"],["✦","season-star s2"]];
     for(const [symbol,className] of items){
       const item=document.createElement("span");
       item.className=className;
