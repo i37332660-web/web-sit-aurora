@@ -2,7 +2,21 @@
 (function(){
   function decorate(theme){
     document.querySelector(".seasonal-decor")?.remove();
+    document.querySelector(".site-logo .season-logo-mascot")?.remove();
     if(theme==="aurora")return;
+    const logo=document.querySelector(".site-logo");
+    if(logo){
+      const mascot=document.createElement("span");
+      mascot.className="season-logo-mascot";
+      mascot.setAttribute("aria-hidden","true");
+      if(theme==="halloween"){
+        mascot.innerHTML='<span class="season-logo-pumpkin">🎃</span><span class="season-logo-legs"><i></i><i></i></span>';
+      }else{
+        mascot.classList.add("season-logo-tree");
+        mascot.textContent="🎄";
+      }
+      logo.append(mascot);
+    }
     const layer=document.createElement("div");
     layer.className="seasonal-decor seasonal-"+theme;
     layer.setAttribute("aria-hidden","true");
