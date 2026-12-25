@@ -308,6 +308,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
   const challenges = new Map();
 
   app.use("/api", async (req,res,next) => {
+    if (req.path.startsWith("/admin/") || req.path === "/public-config") return next();
     try { req.userSession = await getUserSession(req,db); next(); }
     catch (error) { next(error); }
   });
@@ -757,6 +758,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
   });
 
   app.use("/api",(error,req,res,next) => {
+    if (req.path.startsWith("/admin/") || req.path === "/public-config") return next(error);
     console.error("Auth API error:",error.message);
     if(res.headersSent) return next(error);
     if(error.code==="23505") return res.status(409).json({message:"Эти данные уже используются."});
