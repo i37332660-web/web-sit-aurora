@@ -149,3 +149,84 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .mosaic.is-active .hero-title{animation:none}
  .mosaic-tile::before{transition:none}
 }
+
+/* Follow-up polish: simple nav underline, unboxed rules, visible premium pack art. */
+
+/* The old liquid-nav filter created a second floating blob under the active item. */
+.nav-filter,.nav-liquid{display:none!important}
+.main-nav{isolation:auto}
+.main-nav a{position:relative}
+.main-nav a[aria-current=page]::after{
+  display:block!important;content:"";position:absolute;left:18%;right:18%;bottom:18px;
+  height:2px;border-radius:4px;background:linear-gradient(90deg,#61dff0,#8a9bff);
+  box-shadow:0 0 12px #61dff077;opacity:1;transform:none;
+}
+@media(max-width:690px){.main-nav a[aria-current=page]::after{bottom:5px;left:18%;right:18%}}
+
+/* Rules: plain floating text on a near-black canvas, no cards or frames. */
+.rules-page{
+  background:#05080e!important;
+  background-image:radial-gradient(ellipse at 50% 0%,#10202a28,transparent 58%)!important;
+}
+.rules-toolbar,.rules-tabs,.rules-toc,.rules-results,.rules-section,.rules-empty{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.rules-toolbar{padding:0!important}
+.rules-tabs{gap:clamp(16px,2.4vw,34px)!important}
+.rules-tab{
+  position:relative;background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;color:#a8b8c8!important;padding:12px 2px!important;
+  font-weight:650!important;transition:color .22s ease,transform .22s ease!important;
+}
+.rules-tab:hover{color:#f2fbff!important;transform:translateY(-3px)}
+.rules-tab[aria-selected=true],.rules-tab.active{
+  color:#86eaff!important;background:transparent!important;border:0!important;
+}
+.rules-tab[aria-selected=true]::after,.rules-tab.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:3px;
+  background:linear-gradient(90deg,#58d9ed,#8299ff);box-shadow:0 0 12px #59d9ed66;
+}
+.rules-toc{padding:8px 0!important;position:sticky}
+.rules-toc-heading{padding-left:0!important;padding-right:0!important;border:0!important}
+.rules-contents-link{border-radius:0!important;background:transparent!important}
+.rules-contents-link[aria-current=location]{border-left-color:#70dff1!important;color:#8cecff!important}
+.rules-toc-note{border:0!important}
+.rules-section{margin:0 0 30px!important;overflow:visible!important;scroll-margin-top:108px}
+.rules-section-header{
+  background:transparent!important;border:0!important;padding:18px 0 12px!important;
+}
+.rules-section-header h2{color:#f0f8ff!important}
+.rules-section-intro{padding:10px 0 14px!important}
+.rules-rule,.rules-rule.has-penalty{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding-left:0!important;padding-right:0!important;
+}
+.rules-rule:target,.rules-rule:focus,.rules-rule.is-linked{
+  background:transparent!important;box-shadow:inset 2px 0 #62dff1!important;padding-left:12px!important;
+}
+.rules-penalty{background:transparent!important;border-radius:0!important}
+.rules-empty{padding-left:0!important;padding-right:0!important}
+.rules-context{border-left-color:#65dff1!important}
+.rules-rule-body .rules-note{border-left-color:#4e8d9f!important}
+.rules-search{background:#0b1521!important;border-color:#263e50!important}
+.rules-search:focus-within{border-color:#65dff1!important}
+.rules-search-status{color:#83bdcc!important}
+
+/* Premium art is real artwork now, not a missing PNG placeholder. */
+.premium-art{
+  display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:cover;
+  border-radius:16px;background:#081321;
+  filter:saturate(.96);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s ease;
+}
+.premium-grid .pixel-card:hover .premium-art{transform:scale(1.025);filter:saturate(1.12)}
+.premium-grid .pixel-card{
+  overflow:hidden;border-radius:20px;
+  --pixel-card-surface:linear-gradient(145deg,#102338,#091523);
+  --pixel-card-edge:rgba(131,225,245,.13);
+  --pixel-card-edge-active:rgba(131,225,245,.38);
+  --pixel-card-highlight:rgba(221,250,255,.04);
+}
+.premium-price img{width:26px;height:26px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){
+  .rules-tab,.premium-art{transition:none!important}
+}
