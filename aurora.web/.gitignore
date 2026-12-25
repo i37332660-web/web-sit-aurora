@@ -1,0 +1,4 @@
+node_modules/
+.aurora-private/
+aurora-website/admin-server/.env
+aurora-website/data/*.tmp
