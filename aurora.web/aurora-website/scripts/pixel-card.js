@@ -439,9 +439,9 @@ for (const pack of premiumPacks) {
   const card = document.createElement('article');
   card.className = 'pixel-card';
   card.innerHTML = `<canvas class="pixel-card-canvas" aria-hidden="true"></canvas>
-    <img class="premium-art" src="assets/premium-${pack.id}.png" alt="${pack.original ? 'Скидка ' + Math.round(100*(1-pack.price/pack.original)) + '%' : ''}">
+    <img class="premium-art" src="assets/premium-${pack.id}.svg" alt="${pack.original ? 'Скидка ' + Math.round(100*(1-pack.price/pack.original)) + '%' : ''}">
     <div class="premium-body"><h3>${pack.name}</h3>
-    <div class="premium-price"><img src="assets/maj-coin-face.png" alt="Maj Coin">${pack.original ? '<del>'+pack.original.toLocaleString('ru-RU')+'</del>' : ''} ${pack.price.toLocaleString('ru-RU')}</div>
+    <div class="premium-price"><img src="assets/aurora-coin.svg" alt="Aurora Coin">${pack.original ? '<del>'+pack.original.toLocaleString('ru-RU')+'</del>' : ''} ${pack.price.toLocaleString('ru-RU')}</div>
     <button type="button" aria-label="Приобрести ${pack.name.toLowerCase()} набор">Приобрести</button>
     <div><strong>Подробнее</strong><ul><li>Срок действия — 30 дней</li>${pack.rewards.map(item=>'<li>'+item+'</li>').join('')}</ul></div></div>`;
   document.getElementById('premiumGrid').append(card);
