@@ -29,7 +29,7 @@
       item.textContent=symbol;
       layer.append(item);
     }
-    document.body.append(layer);
+    document.documentElement.append(layer);
   }
   async function apply(){
     try{
