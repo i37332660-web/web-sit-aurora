@@ -4,7 +4,7 @@
   <script defer="" src="scripts/intro.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#15030b">
+  <meta name="theme-color" content="#071321">
   <meta name="description" content="Погрузись в мир Aurora RP! Фракции, семьи, собственные дома, автосалон с более чем 50 автомобилями и широкий выбор тюнинга. Создавай свою историю и начни играть уже сегодня!">
   <title>Aurora RP — Твой сервер GTA V на лаунчер Aurora</title>
   <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles/styles.css">
   <link rel="stylesheet" href="styles/effects.css">
   <link rel="stylesheet" href="styles/clock.css">
-  <script defer="" src="scripts/clock.js"></script>
+  <script defer="" src="scripts/countdown.js"></script>
   <script src="scripts/dust.js" defer=""></script>
   <link rel="stylesheet" href="styles/unified-account.css"><script src="scripts/api-config.js" defer=""></script><script src="scripts/account-verification.js" defer=""></script><script src="scripts/local-account.js" defer=""></script>
   <link rel="stylesheet" href="styles/premium.css">
@@ -26,6 +26,7 @@
   <script src="scripts/brand.js" defer=""></script><script src="scripts/player-card.js" defer=""></script>
   <script src="scripts/store-widget.js" defer=""></script>
   <link rel="stylesheet" href="styles/rules.css">
+  <link rel="stylesheet" href="styles/aurora-theme.css">
   <script src="scripts/rules-data.js" defer=""></script>
   <script src="scripts/rules.js" defer=""></script>
   <script src="scripts/script.js" defer=""></script>
@@ -34,6 +35,8 @@
   <script src="scripts/account-factor.js" defer=""></script>
   <script src="scripts/promo-profile.js" defer=""></script>
   <script defer src="scripts/aurora-config.js"></script>
+  <link rel="stylesheet" href="styles/seasonal-themes.css">
+  <script defer src="scripts/seasonal-theme.js"></script>
 </head>
 <body>
   <dialog id="siteIntro" aria-label="Вход на сайт Aurora RP">
@@ -88,8 +91,9 @@
           <div class="steps-grid three">
             <article class="step-card"><span class="step-number">01</span><div><h3>Купи GTA V</h3><p>Установи лицензионную игру через Steam, Epic Games Store или Rockstar Games Launcher.</p></div></article>
             <article class="step-card"><span class="step-number">02</span><div><h3>Установи лаунчер Aurora</h3><p>Скачай клиент через лаунчер Aurora, ссылка появится здесь и укажи в нём папку с GTA V.</p></div></article>
-            <article class="step-card"><span class="step-number">03</span><div><h3>Подключись</h3><p>В лаунчер Aurora нажми «Direct Connect». IP сервера Aurora RP будет опубликован позже.</p></div></article>
+            <article class="step-card"><span class="step-number">03</span><div><h3>Подключись</h3><p>В лаунчере Aurora нажми «Подключиться».</p></div></article>
           </div>
+          <p class="steps-congratulations">Поздравляем, ты в игре!</p>
         </section>
         <section class="social-section" aria-labelledby="social-title">
           <div class="eyebrow">СООБЩЕСТВО AURORA RP</div>
@@ -203,9 +207,7 @@
 
           <div class="dm-connect-flow" aria-label="Краткая инструкция по подключению">
             <span><b>1</b> Запусти лаунчер Aurora</span><i aria-hidden="true">›</i>
-            <span><b>2</b> Открой Direct Connect</span><i aria-hidden="true">›</i>
-            <span><b>3</b> Введи IP и порт</span><i aria-hidden="true">›</i>
-            <span><b>4</b> Нажми Connect</span>
+            <span><b>2</b> Нажми «Подключиться»</span>
           </div>
 
           <a class="dm-download-main-cta" href="#download" data-aurora-launcher target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z" fill="currentColor"></path></svg> СКАЧАТЬ лаунчер Aurora</a>
@@ -218,7 +220,7 @@
           <div class="dm-install-grid">
             <article class="dm-install-card"><span class="dm-install-number is-first">1</span><h3>Купи GTA V</h3><p>Подойдёт лицензионная версия из Steam, Epic Games Store или Rockstar Games Launcher.</p></article>
             <article class="dm-install-card"><span class="dm-install-number">2</span><h3>Установи лаунчер Aurora</h3><p>Скачай клиент через лаунчер Aurora, ссылка появится здесь и укажи папку с GTA V.</p></article>
-            <article class="dm-install-card"><span class="dm-install-number">3</span><h3>Подключись</h3><p>В лаунчер Aurora выбери «Direct Connect» и введи адрес Aurora RP, как только мы его опубликуем.</p></article>
+            <article class="dm-install-card"><span class="dm-install-number">3</span><h3>Подключись</h3><p>В лаунчере Aurora выбери сервер и нажми «Подключиться».</p></article>
             <article class="dm-install-card"><span class="dm-install-number">4</span><h3>Начни играть</h3><p>После подключения следуй подсказкам на экране и создай своего персонажа.</p></article>
           </div>
           <p class="dm-install-note">IP и порт сообщим в нашем <a href="#" data-aurora-social="discord" target="_blank" rel="noopener noreferrer">Discord</a> и на этой странице.</p>
@@ -244,10 +246,7 @@
               <summary>Нужен ли отдельный пароль от аккаунта? <span aria-hidden="true" class="dm-faq-plus"></span></summary>
               <div class="dm-faq-answer">Инструкцию по созданию игрового аккаунта и входу опубликуем до запуска сервера. Никому не сообщай пароли от Rockstar, Steam или Epic Games.</div>
             </details>
-            <details name="dm-faq">
-              <summary>Когда появятся IP и порт? <span aria-hidden="true" class="dm-faq-plus"></span></summary>
-              <div class="dm-faq-answer">Как только подключение станет доступно, адрес и порт появятся здесь и в <a href="#" data-aurora-social="discord" target="_blank" rel="noopener noreferrer">Discord-сообществе Aurora RP</a>.</div>
-            </details>
+
           </div>
         </section>
       </div>

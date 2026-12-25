@@ -1,1 +1,0 @@
-import{u}from"./3hOv-NTe.js";import{an as o,ao as n,A as c,a2 as v}from"./016ZUYne.js";const f=o(function(){const e=u(),{data:a,refresh:r}=e.trace.getServers.useQuery(void 0,{server:!1,lazy:!0});return n(()=>r(),3e4),a});function p(s){const e=f();return c(()=>{if(!e.value)return;const r=v(s);return e.value.find(t=>t.ip===r)})}export{p as a,f as u};

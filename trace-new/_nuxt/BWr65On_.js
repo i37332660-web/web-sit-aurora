@@ -1,1 +1,0 @@
-import{d as t,o as n,k as o,r,n as c,f as l,m}from"./016ZUYne.js";const f=t({__name:"ItemActions",props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){const s=e;return(a,p)=>(n(),o("div",{"data-slot":"item-actions",class:c(l(m)("flex items-center gap-2",s.class))},[r(a.$slots,"default")],2))}});export{f as _};

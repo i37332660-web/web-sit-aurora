@@ -9,12 +9,48 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+const nodemailer = require("nodemailer");
+
+const { Pool } = require("pg");
+const { createAuth } = require("./auth");
+
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL не задана в .env");
+}
+
+const db = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: true },
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000
+});
+
+db.on("error", (error) => {
+  console.error("Ошибка соединения с Neon:", error.message);
+});
+
+const mailer = process.env.SMTP_USER && process.env.SMTP_PASS
+  ? nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: process.env.SMTP_SECURE === "true",
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS.replace(/\s/g, "")
+      }
+    })
+  : null;
+
 const app = express();
+
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = path.resolve(__dirname, "..");
 const PRIVATE_DIR = path.resolve(__dirname, "../../.aurora-private");
 const PRIVATE_FILE = path.join(PRIVATE_DIR, "server-credentials.json");
 const DATA = path.join(ROOT, "data", "site-config.json");
+
+
 
 fs.mkdirSync(PRIVATE_DIR, { recursive: true });
 let privateData = {};
@@ -51,6 +87,13 @@ app.use(session({
   }
 }));
 
+createAuth({
+  app,
+  db,
+  mailer,
+  mailFrom: process.env.MAIL_FROM || process.env.SMTP_USER
+});
+
 const defaults = {
   siteName: "Aurora RP",
   tagline: "Твоя история. Твой мир. Aurora RP.",
@@ -59,7 +102,9 @@ const defaults = {
   tiktokUrl: "",
   launcherUrl: "",
   announcement: "",
+  theme: "aurora",
   maintenance: false,
+  serverOpenAt: "",
   news: []
 };
 
@@ -114,6 +159,42 @@ app.post("/api/admin/login", loginLimit, async (req, res) => {
 });
 
 app.get("/api/admin/session", auth, (req, res) => res.json({ ok: true }));
+app.get("/api/admin/health", auth, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ status: "online", uptime: process.uptime(), checkedAt: new Date().toISOString() });
+});
+
+const mailTestLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 3,
+  standardHeaders: true,
+  legacyHeaders: false
+});
+
+app.post("/api/admin/test-email", auth, mailTestLimit, async (req, res) => {
+  if (!mailer) {
+    return res.status(503).json({
+      error: "SMTP не настроен. Проверьте .env"
+    });
+  }
+
+  try {
+    await mailer.sendMail({
+      from: process.env.MAIL_FROM || process.env.SMTP_USER,
+      to: process.env.SMTP_USER,
+      subject: "Aurora RP — проверка почты",
+      text: "Поздравляем! Почта Aurora RP успешно подключена."
+    });
+
+    res.json({ ok: true, message: "Тестовое письмо отправлено" });
+  } catch (error) {
+    console.error("SMTP error:", error.message);
+    res.status(500).json({
+      error: "Не удалось отправить письмо. Проверьте настройки SMTP."
+    });
+  }
+});
+
 app.post("/api/admin/logout", auth, (req, res) => {
   req.session.destroy(() => {
     res.clearCookie("aurora.sid");
@@ -133,7 +214,9 @@ app.put("/api/admin/config", auth, (req, res) => {
     tiktokUrl: cleanUrl(body.tiktokUrl),
     launcherUrl: cleanUrl(body.launcherUrl),
     announcement: String(body.announcement || "").slice(0, 1000),
+    theme: ["aurora", "christmas", "halloween"].includes(body.theme) ? body.theme : (readConfig().theme || "aurora"),
     maintenance: body.maintenance === true,
+    serverOpenAt: typeof body.serverOpenAt === "string" && body.serverOpenAt && Number.isFinite(Date.parse(body.serverOpenAt)) ? new Date(body.serverOpenAt).toISOString() : "",
     news: Array.isArray(body.news)
       ? body.news.slice(0, 30).map(item => ({
           title: String(item.title || "").slice(0, 120),
@@ -166,19 +249,25 @@ app.use(express.static(ROOT, {
   }
 }));
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log("\n==================================");
-  console.log("       AURORA RP WEBSITE");
-  console.log("==================================");
-  console.log("Сайт:  http://localhost:" + PORT);
-  console.log("Админ: http://localhost:" + PORT + "/aurora-control");
-  if (firstPassword) {
-    console.log("\nПервый вход в Aurora Control:");
-    console.log("Логин: " + adminUsername);
-    console.log("Пароль: " + firstPassword);
-    console.log("Сохраните пароль. Он больше не будет показан.\n");
+async function startServer() {
+  try {
+    const result = await db.query(
+      "SELECT current_database() AS database"
+    );
+
+    console.log("Neon подключён:", result.rows[0].database);
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log("AURORA RP WEBSITE");
+      console.log("Сайт: http://localhost:" + PORT);
+      console.log("Админ: http://localhost:" + PORT + "/aurora-control");
+      console.log("Сервер успешно запущен.");
+    });
+  } catch (error) {
+    console.error("Не удалось подключиться к Neon:", error.message);
+    await db.end();
+    process.exit(1);
   }
-  if (process.env.NODE_ENV !== "production") {
-    console.log("Локальный режим. Перед публикацией настройте HTTPS и постоянное хранилище сессий.\n");
-  }
-});
+}
+
+startServer();
