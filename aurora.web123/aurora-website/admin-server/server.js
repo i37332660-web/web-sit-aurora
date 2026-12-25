@@ -201,7 +201,10 @@ const loginLimit = rateLimit({
   limit: 8,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Слишком много попыток. Попробуйте позже." }
+  // Учитываем только неудачные входы. Успешная авторизация
+  // не должна расходовать лимит и блокировать дальнейшую работу.
+  skipSuccessfulRequests: true,
+  message: { error: "Слишком много неудачных попыток входа. Подождите 15 минут и попробуйте снова." }
 });
 
 app.get("/api/public-config", (req, res) => {
