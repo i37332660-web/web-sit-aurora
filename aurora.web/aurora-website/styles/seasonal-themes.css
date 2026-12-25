@@ -1,0 +1,44 @@
+/* Seasonal themes for Aurora RP — applied through body[data-aurora-theme]. */
+body[data-aurora-theme="christmas"]{
+  --season-accent:#7eeaff;--season-glow:#53c9f4;--season-gold:#e9c879;
+  background-color:#061522!important;
+}
+body[data-aurora-theme="christmas"]::after{
+  content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.62;
+  background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 34%,#dffaff 98%,transparent),radial-gradient(1.5px 1.5px at 42% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 88% 82%,#fff 98%,transparent),radial-gradient(1px 1px at 25% 52%,#dffaff 98%,transparent);
+  background-size:240px 240px,310px 310px,190px 190px,270px 270px,160px 160px;
+  animation:aurora-snow-drift 18s linear infinite;
+}
+body[data-aurora-theme="christmas"] .site-header{border-bottom-color:#b9eaff55;box-shadow:0 12px 40px #031b2c88}
+body[data-aurora-theme="christmas"] .site-header::after{background:linear-gradient(90deg,transparent,#d9f7ff,#e9c879,transparent)}
+body[data-aurora-theme="christmas"] .primary-button,
+body[data-aurora-theme="christmas"] .sign-in,
+body[data-aurora-theme="christmas"] .dm-download-main-cta,
+body[data-aurora-theme="christmas"] .account-dialog .account-submit,
+body[data-aurora-theme="christmas"] .premium-body button{background:linear-gradient(115deg,#126b80,#258db0 55%,#a78343);border-color:#bceeff88}
+body[data-aurora-theme="christmas"] .mosaic{border-color:#b5edff66;box-shadow:0 30px 90px #020711a8,0 0 55px #4bdcff35}
+body[data-aurora-theme="christmas"] .steps-congratulations{color:#f0d99c;text-shadow:0 0 24px #f4d48a80}
+body[data-aurora-theme="halloween"]{
+  --season-accent:#ff9b43;--season-glow:#ff6a2b;
+  background-color:#100b19!important;
+}
+body[data-aurora-theme="halloween"]::after{
+  content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.58;
+  background:radial-gradient(ellipse at 12% 88%,#ff6a2b20,transparent 36%),radial-gradient(ellipse at 86% 16%,#8b42d52b,transparent 38%),linear-gradient(180deg,transparent 55%,#160b1c22);
+}
+body[data-aurora-theme="halloween"]::before{
+  background:radial-gradient(ellipse 42% 30% at 18% 18%,#ff702b40,transparent 72%),radial-gradient(ellipse 38% 30% at 80% 34%,#7432a94a,transparent 72%),radial-gradient(ellipse 44% 24% at 55% 88%,#a13e242e,transparent 74%)!important;
+}
+body[data-aurora-theme="halloween"] .site-header{background:linear-gradient(180deg,#160d20f2,#160d20df);border-bottom-color:#ff9a4540}
+body[data-aurora-theme="halloween"] .site-header::after{background:linear-gradient(90deg,transparent,#ff8a36,#a65be9,transparent)}
+body[data-aurora-theme="halloween"] .primary-button,
+body[data-aurora-theme="halloween"] .sign-in,
+body[data-aurora-theme="halloween"] .dm-download-main-cta,
+body[data-aurora-theme="halloween"] .account-dialog .account-submit,
+body[data-aurora-theme="halloween"] .premium-body button{background:linear-gradient(115deg,#b84c1e,#e77b25 55%,#7442a8);border-color:#ffb36b80;box-shadow:0 8px 26px #a9432845,inset 0 1px #ffe0b535}
+body[data-aurora-theme="halloween"] .mosaic{background:linear-gradient(135deg,#2b1727dd,#1d1730dd 48%,#351c28dd);border-color:#ff9c4a55;box-shadow:0 30px 90px #09040ca8,0 0 55px #f2762b25}
+body[data-aurora-theme="halloween"] .mosaic::before{background:radial-gradient(ellipse 80% 55% at 15% 30%,#e86a2855,transparent 68%),radial-gradient(ellipse 70% 55% at 85% 22%,#8c48c655,transparent 70%),linear-gradient(135deg,#351b26,#21182e 55%,#321b28)}
+body[data-aurora-theme="halloween"] .steps-congratulations{color:#ffb56f;text-shadow:0 0 24px #ff762b85}
+body[data-aurora-theme="halloween"] .nav-liquid i{background:linear-gradient(110deg,#a94c27,#d56d2e 55%,#7448a6);box-shadow:0 0 22px #ff8b3e55}
+@keyframes aurora-snow-drift{from{background-position:0 -240px,0 -310px,0 -190px,0 -270px,0 -160px}to{background-position:0 900px,0 1100px,0 760px,0 980px,0 650px}}
+@media(prefers-reduced-motion:reduce){body[data-aurora-theme="christmas"]::after{animation:none}}
