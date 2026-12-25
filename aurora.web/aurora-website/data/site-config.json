@@ -8,5 +8,6 @@
   "announcement": "",
   "maintenance": false,
   "news": [],
-  "serverOpenAt": ""
+  "serverOpenAt": "",
+  "theme": "aurora"
 }
