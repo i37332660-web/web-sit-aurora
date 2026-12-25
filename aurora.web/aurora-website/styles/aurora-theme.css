@@ -231,9 +231,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .rules-tab,.premium-art{transition:none!important}
 }
 
-/* Center the two-step launcher instructions as one compact group. */
-.dm-connect-flow{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;position:relative;left:0;}
-@media(max-width:560px){.dm-connect-flow{width:100%;}}
+/* Visually align the two launcher steps with the center of the download hero. */
+.dm-connect-flow{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;position:relative;left:56px;}
+@media(max-width:560px){.dm-connect-flow{width:100%;left:0;}}
 
 /* Configurable server-opening timer. */
 .countdown{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:26px auto;padding:22px 26px;border-radius:18px}
