@@ -230,3 +230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .rules-tab,.premium-art{transition:none!important}
 }
+
+/* Center the two-step launcher instructions as one compact group. */
+.dm-connect-flow{width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;position:relative;left:0;}
+@media(max-width:560px){.dm-connect-flow{width:100%;}}
