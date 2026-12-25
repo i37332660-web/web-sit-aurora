@@ -590,7 +590,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
           return res.json({challenge:next.rows[0].id,purpose:"password",email:user.rows[0].email,message:"Новый код отправлен.",resendAt:Date.now()+60000});
         }
       }
-      res.status(400).json({message:"Запрос кода не найден или уже использован."});
+      res.json({challenge,purpose:"reset",email:"",message:"Если запрос действителен, новый код отправлен.",resendAt:Date.now()+60000});
     } catch(error) {
       console.error("Resend error:",error.message);
       res.status(500).json({message:"Не удалось отправить новый код."});
