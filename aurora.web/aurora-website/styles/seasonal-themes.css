@@ -105,3 +105,12 @@ body[data-aurora-theme="halloween"] .nav-liquid i{background:linear-gradient(110
 .seasonal-christmas .season-star{position:absolute;animation:none!important;opacity:1;transform:none}
 .seasonal-christmas .season-star.s1{left:8%;top:18%;right:auto;bottom:auto}
 .seasonal-christmas .season-star.s2{right:9%;top:26%;left:auto;bottom:auto}
+
+
+/* Anchor ornaments directly to the viewport, outside the scrolling page body. */
+.seasonal-decor{position:static!important;inset:auto!important;overflow:visible!important;contain:none!important}
+.seasonal-decor span{position:fixed!important;animation:none!important;will-change:auto!important}
+.seasonal-halloween .season-pumpkin.p3{top:16vh!important;right:7vw!important;left:auto!important;bottom:auto!important}
+.seasonal-halloween .season-bat.b1{top:22vh!important;left:13vw!important;right:auto!important;bottom:auto!important}
+.seasonal-christmas .season-star.s1{top:18vh!important;left:8vw!important;right:auto!important;bottom:auto!important}
+.seasonal-christmas .season-star.s2{top:26vh!important;right:9vw!important;left:auto!important;bottom:auto!important}
