@@ -143,15 +143,40 @@ function clearCsrfCookie(res) {
   });
 }
 
+function generateCsrfToken() {
+  return crypto.randomBytes(32).toString("hex");
+}
+
 async function createUserSession(req, res, db, userId) {
   const token = generateSessionToken();
   const tokenHash = hash(token);
 
-  async function getUserSession(req, db) {
-  const token = req.cookies?.[USER_COOKIE_NAME];
+  const expiresAt = new Date(
+    Date.now() + USER_SESSION_DAYS * 24 * 60 * 60 * 1000
+  );
 
-  function generateCsrfToken() {
-  return crypto.randomBytes(32).toString("hex");
+  await db.query(
+    `INSERT INTO sessions
+      (user_id, session_token_hash, user_agent, ip_address, expires_at)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [
+      userId,
+      tokenHash,
+      getUserAgent(req),
+      getClientIp(req),
+      expiresAt
+    ]
+  );
+
+  const csrfToken = generateCsrfToken();
+
+  setUserCookie(res, token);
+  setCsrfCookie(res, csrfToken);
+
+  return {
+    expiresAt,
+    csrfToken
+  };
 }
 
 function safeEqual(a, b) {
@@ -179,6 +204,9 @@ function requireCsrf(req, res, next) {
 
   next();
 }
+
+async function getUserSession(req, db) {
+  const token = req.cookies?.[USER_COOKIE_NAME];
 
   if (typeof token !== "string" || token.length !== 43) {
     return null;
@@ -221,29 +249,6 @@ function requireCsrf(req, res, next) {
 
   return user;
 }
-
-  const expiresAt = new Date(
-    Date.now() + USER_SESSION_DAYS * 24 * 60 * 60 * 1000
-  );
-
-  await db.query(
-    `INSERT INTO sessions
-      (user_id, session_token_hash, user_agent, ip_address, expires_at)
-     VALUES ($1, $2, $3, $4, $5)`,
-    [
-      userId,
-      tokenHash,
-      getUserAgent(req),
-      getClientIp(req),
-      expiresAt
-    ]
-  );
-
-  setUserCookie(res, token);
-
-  return expiresAt;
-}
-
 function normalize(value) {
   return String(value || "").trim().toLowerCase();
 }
