@@ -431,9 +431,9 @@ function mountPixelCard(container) {
 
 
 const premiumPacks = [
-  {id:'bronze', name:'Бронзовый', price:1500, rewards:['Префикс VIP-BRONZE в чате','+$10 000 за убийство игрока','$1 000 000 при покупке','Боевой пулемёт']},
-  {id:'silver', name:'Серебряный', price:5500, rewards:['Префикс VIP-SILVER в чате','+$20 000 за убийство игрока','$5 000 000 и 600 MDM при покупке','Тяжёлая снайперская винтовка','Самореанимация через 10 сек. Каждое применение добавляет 5 сек. до возрождения в больнице или на спавне.']},
-  {id:'gold', name:'Золотой', price:10000, rewards:['Префикс VIP-GOLD в чате','+$50 000 за убийство игрока','$10 000 000 и 1 000 MDM при покупке','Тяжёлая снайперская винтовка Mk II','Боевой пулемёт Mk II','5 эксклюзивных автомобильных кейсов','Самореанимация через 10 сек. после каждой смерти']}
+  {id:'bronze', name:'Бронзовый', price:1500, rewards:[]},
+  {id:'silver', name:'Серебряный', price:5500, rewards:[]},
+  {id:'gold', name:'Золотой', price:10000, rewards:[]}
 ];
 for (const pack of premiumPacks) {
   const card = document.createElement('article');
