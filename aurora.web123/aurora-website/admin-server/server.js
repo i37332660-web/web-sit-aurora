@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { generateSecret, generateURI, verifySync } = require("otplib");
+const QRCode = require("qrcode");
 
 const nodemailer = require("nodemailer");
 
@@ -268,14 +269,16 @@ app.get("/api/admin/session", (req, res) => {
   res.status(401).json({ error: "Требуется вход администратора" });
 });
 
-app.get("/api/admin/totp/setup", (req, res) => {
+app.get("/api/admin/totp/setup", async (req, res) => {
   if (req.session?.adminSetupRequired !== true || req.session.adminSetupExpires < Date.now() || !req.session.adminSetupSecret) {
     return res.status(401).json({ error: "Сначала войдите по логину и паролю." });
   }
   try {
     const secret = req.session.adminSetupSecret;
     res.set("Cache-Control", "no-store");
-    res.json({ secret, url: generateURI({ issuer: "Aurora Control", label: adminUsername, secret }) });
+    const url = generateURI({ issuer: "Aurora Control", label: adminUsername, secret });
+    const qrDataUrl = await QRCode.toDataURL(url, { errorCorrectionLevel: "M", margin: 2, width: 240 });
+    res.json({ secret, url, qrDataUrl });
   } catch (error) {
     res.status(503).json({ error: error.message || "Не удалось подготовить Authenticator." });
   }
