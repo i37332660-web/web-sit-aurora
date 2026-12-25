@@ -10,7 +10,7 @@
       mascot.className="season-logo-mascot";
       mascot.setAttribute("aria-hidden","true");
       if(theme==="halloween"){
-        mascot.innerHTML='<span class="season-logo-pumpkin">🎃</span><span class="season-logo-legs"><i></i><i></i></span>';
+        mascot.innerHTML='<span class="season-logo-pumpkin">🎃</span>';
       }else{
         mascot.classList.add("season-logo-tree");
         mascot.textContent="🎄";
