@@ -59,6 +59,7 @@ const defaults = {
   tiktokUrl: "",
   launcherUrl: "",
   announcement: "",
+  theme: "aurora",
   maintenance: false,
   serverOpenAt: "",
   news: []
@@ -134,6 +135,7 @@ app.put("/api/admin/config", auth, (req, res) => {
     tiktokUrl: cleanUrl(body.tiktokUrl),
     launcherUrl: cleanUrl(body.launcherUrl),
     announcement: String(body.announcement || "").slice(0, 1000),
+    theme: ["aurora", "christmas", "halloween"].includes(body.theme) ? body.theme : (readConfig().theme || "aurora"),
     maintenance: body.maintenance === true,
     serverOpenAt: typeof body.serverOpenAt === "string" && body.serverOpenAt && Number.isFinite(Date.parse(body.serverOpenAt)) ? new Date(body.serverOpenAt).toISOString() : "",
     news: Array.isArray(body.news)
