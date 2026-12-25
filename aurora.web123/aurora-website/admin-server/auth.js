@@ -598,7 +598,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
     }
   });
 
-  app.post("/api/email",requireCsrf,async (req,res) => {
+  app.post("/api/email",codeLimit,requireCsrf,async (req,res) => {
     try {
       const s=needUser(req,res); if(!s)return;
       const body=req.body||{}, email=typeof body.email==="string"?body.email.trim():"";
@@ -620,7 +620,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
     }
   });
 
-  app.post("/api/password",requireCsrf,async (req,res) => {
+  app.post("/api/password",codeLimit,requireCsrf,async (req,res) => {
     try {
       const s=needUser(req,res); if(!s)return;
       const b=req.body||{};
