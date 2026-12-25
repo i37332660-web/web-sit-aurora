@@ -403,7 +403,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
           await db.query("INSERT INTO email_verifications(user_id,code_hash,purpose,expires_at,attempts) VALUES($1,$2,'registration',NOW()+INTERVAL '10 minutes',0)",[u.id,hash(code)]);
           await sendAuthCode(mailer,mailFrom,u.email,"Aurora RP — подтверждение регистрации",code,"Подтверди адрес электронной почты.");
         }
-        return res.status(403).json({pending:{challenge:u.id,purpose:"registration",email:u.email,message:"Подтверди адрес электронной почты.",resendAt:Date.now()+60000}});
+        return res.json({pending:{challenge:u.id,purpose:"registration",email:u.email,message:"Подтверди адрес электронной почты.",resendAt:Date.now()+60000}});
       }
       const totp=await db.query("SELECT 1 FROM user_totp WHERE user_id=$1 AND enabled_at IS NOT NULL",[u.id]);
       if(totp.rowCount) {
