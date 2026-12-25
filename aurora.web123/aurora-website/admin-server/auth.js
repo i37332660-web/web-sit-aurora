@@ -400,7 +400,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
         if(!pending.rowCount) {
           if(!mailer) return res.status(503).json({message:"Почта не подтверждена, отправка писем временно недоступна."});
           const code=generateCode();
-          await db.query("INSERT INTO email_verifications(user_id,code_hash,purpose,expires_at,attempts) VALUES($1,$2,'registration',NOW()+INTERVAL '10 minutes',0)",[u.id,hash(code)]);
+          await db.query("INSERT INTO email_verifications(user_id,code_hash,purpose,expires_at,attempts) VALUES($1,$2,'registration',NOW()+INTERVAL '10 minutes',0)",[u.id,hash(u.id + ":" + code)]);
           await sendAuthCode(mailer,mailFrom,u.email,"Aurora RP — подтверждение регистрации",code,"Подтверди адрес электронной почты.");
         }
         return res.json({pending:{challenge:u.id,purpose:"registration",email:u.email,message:"Подтверди адрес электронной почты.",resendAt:Date.now()+60000}});
@@ -466,7 +466,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
         const v=reset.rows[0];
         if(new Date(v.expires_at)<=new Date()) return res.status(400).json({message:"Срок действия кода истёк. Запроси новый."});
         if(v.attempts>=MAX_CODE_ATTEMPTS) return res.status(429).json({message:"Слишком много попыток. Запроси новый код."});
-        if(!safeEqual(hash(code),v.token_hash)) {
+        if(!safeEqual(hash(v.user_id + ":" + code),v.token_hash)) {
           await db.query("UPDATE password_resets SET attempts=attempts+1 WHERE id=$1",[v.id]);
           return res.status(400).json({message:"Неверный код подтверждения."});
         }
@@ -515,7 +515,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
       const v=change.rows[0];
       if(new Date(v.expires_at)<=new Date()) return res.status(400).json({message:"Срок действия кода истёк. Запроси новый."});
       if(v.attempts>=MAX_CODE_ATTEMPTS) return res.status(429).json({message:"Слишком много попыток. Запроси новый код."});
-      if(!safeEqual(hash(code),v.token_hash)) {
+      if(!safeEqual(hash(session.user_id + ":" + code),v.token_hash)) {
         await db.query("UPDATE password_resets SET attempts=attempts+1 WHERE id=$1",[v.id]);
         return res.status(400).json({message:"Неверный код подтверждения."});
       }
@@ -550,7 +550,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
       if(reset.rowCount) {
         const v=reset.rows[0],code=generateCode();
         await db.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[v.user_id]);
-        const next=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[v.user_id,hash(code)]);
+        const next=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[v.user_id,hash(v.user_id + ":" + code)]);
         await sendAuthCode(mailer,mailFrom,v.email,"Aurora RP — новый код восстановления",code,"Ты запросил новый код восстановления пароля.");
         return res.json({challenge:next.rows[0].id,purpose:"reset",email:v.email,message:"Новый код отправлен.",resendAt:Date.now()+60000});
       }
@@ -567,7 +567,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
         if(pw.rowCount) {
           const user=await db.query("SELECT email FROM users WHERE id=$1",[req.userSession.user_id]),code=generateCode();
           await db.query("UPDATE password_resets SET used_at=NOW() WHERE user_id=$1 AND used_at IS NULL",[req.userSession.user_id]);
-          const next=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[req.userSession.user_id,hash(code)]);
+          const next=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[req.userSession.user_id,hash(req.userSession.user_id + ":" + code)]);
           await sendAuthCode(mailer,mailFrom,user.rows[0].email,"Aurora RP — подтверждение смены пароля",code,"Подтверди смену пароля.");
           return res.json({challenge:next.rows[0].id,purpose:"password",email:user.rows[0].email,message:"Новый код отправлен.",resendAt:Date.now()+60000});
         }
@@ -630,7 +630,7 @@ function createAuth({ app, db, mailer, mailFrom }) {
       if(!await verifySecondFactor(db,s.user_id,b.otp)) return res.status(401).json({message:"Неверный код Authenticator или резервный код."});
       if(!mailer) return res.status(503).json({message:"Отправка почты временно недоступна."});
       const code=generateCode();
-      const row=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[s.user_id,hash(code)]);
+      const row=await db.query("INSERT INTO password_resets(user_id,token_hash,expires_at,attempts) VALUES($1,$2,NOW()+INTERVAL '10 minutes',0) RETURNING id",[s.user_id,hash(s.user_id + ":" + code)]);
       await sendAuthCode(mailer,mailFrom,u.rows[0].email,"Aurora RP — подтверждение смены пароля",code,"Подтверди смену пароля.");
       res.json({challenge:row.rows[0].id,purpose:"password",email:u.rows[0].email,message:"Мы отправили код подтверждения на твою почту.",resendAt:Date.now()+60000});
     } catch(error) {
