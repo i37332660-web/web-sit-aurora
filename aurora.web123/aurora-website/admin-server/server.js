@@ -79,7 +79,7 @@ function safeEqual(a, b) {
 }
 function csrfToken() { return crypto.randomBytes(32).toString("hex"); }
 function requireAdminCsrf(req, res, next) {
-  if (!safeEqual(req.session?.adminCsrf, req.get("x-aurora-csrf"))) {
+  if (typeof req.session?.adminCsrf !== "string" || typeof req.get("x-aurora-csrf") !== "string" || !safeEqual(req.session.adminCsrf, req.get("x-aurora-csrf"))) {
     return res.status(403).json({ error: "Сессия устарела. Обновите страницу и войдите снова." });
   }
   next();
