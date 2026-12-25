@@ -97,6 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .social-card small,.step-card p,.hero-hint{color:#a9bfd0}
 .step-number{background:linear-gradient(135deg,#147f9c,#345fba 65%,#725dbb);border:1px solid #8deaff6b;box-shadow:0 0 24px #3dcbe52c}
 .step-card a,.download-note a{ text-decoration-color:#6ce4f6}
+.steps-congratulations{margin:24px 0 0;text-align:center;color:#8feaff;font-size:clamp(17px,2vw,21px);font-weight:700;letter-spacing:.02em;text-shadow:0 0 24px #42cbe54a}
 .rules-hero,.dm-download-hero,.buyers-hero{background:transparent}
 .rules-summary,.rules-search,.rules-tabs,.rules-toc-heading,.rules-search-status{color:#a9c8da}
 .rules-tabs button[aria-selected=true],.rules-tabs button.active{background:linear-gradient(110deg,#176f8b,#315db0);color:#f4fdff;border-color:#76e3f1}
