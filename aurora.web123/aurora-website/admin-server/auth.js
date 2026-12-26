@@ -1,5 +1,6 @@
 
 const crypto = require("crypto");
+const { createForum } = require("./forum");
 const bcrypt = require("bcryptjs");
 
 const {
@@ -320,6 +321,8 @@ function createAuth({ app, db, mailer, mailFrom }) {
     }
     return req.userSession;
   }
+
+  createForum({ app, db, needUser, requireCsrf });
 
   app.get("/api/session", async (req,res) => {
     try {
