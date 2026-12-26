@@ -1,26 +1,49 @@
-# Aurora RP — сервер сайта и панели управления
+# Aurora RP — сервер сайта, авторизации и форума
 
-## Локальный запуск
+## Локальный запуск на Windows
 
-Из корня репозитория:
+1. Открой PowerShell в папке `aurora.web123\aurora-website\admin-server`.
+2. Установи зависимости именно здесь:
 
-```powershell
-npm install
-npm start
-```
+   ```powershell
+   npm install
+   ```
 
-Сайт откроется на http://localhost:3000, панель — http://localhost:3000/aurora-control.
+3. Создай файл `.env` в этой же папке (рядом с `server.js`). Минимально нужны:
 
-При первом старте генерируется случайный пароль администратора. Логин и пароль выводятся один раз в консоль. Данные для входа сохраняются в .aurora-private/server-credentials.json вне публичной папки сайта.
+   ```dotenv
+   NODE_ENV=development
+   PORT=3000
+   DATABASE_URL=ВСТАВЬ_СВОЮ_NEON_CONNECTION_STRING
+   ```
 
-## Настройка production
+   Для регистрации с подтверждением почты также настрой SMTP:
 
-Создайте файл aurora-website/admin-server/.env на сервере и задайте:
+   ```dotenv
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=ТВОЙ_EMAIL
+   SMTP_PASS=ПАРОЛЬ_ПРИЛОЖЕНИЯ
+   MAIL_FROM=ТВОЙ_EMAIL
+   ```
 
-- NODE_ENV=production
-- PORT=3000
-- SESSION_SECRET — длинный случайный секрет
-- ADMIN_USERNAME
-- ADMIN_PASSWORD_HASH — bcrypt-хеш пароля
+   Не отправляй файл `.env`, строку подключения, SMTP-пароль или ключи в чат и не загружай их в GitHub.
 
-Не публикуйте файл .env и не добавляйте его в Git. Перед production также замените стандартное хранилище сессий Express на постоянное (например Redis), включите HTTPS и настройте доверенный reverse proxy.
+4. Запусти сервер:
+
+   ```powershell
+   node server.js
+   ```
+
+5. Открой сайт по адресу `http://localhost:3000`, форум — `http://localhost:3000/forum/`.
+
+На localhost фронтенд автоматически обращается к локальному API того же сервера. На обычном домене сайта адрес API остаётся `https://api.majdm.ru`. Это устраняет необходимость CORS между localhost и удалённым API при локальной проверке.
+
+Сервер подключается к указанной в `DATABASE_URL` базе Neon. Используй тестовую ветку/базу, если не хочешь, чтобы локальные тесты создавали реальные записи в рабочей базе. Таблицы форума создаются автоматически при первом запросе к API форума.
+
+При первом старте в режиме development, если не заданы `ADMIN_USERNAME` и `ADMIN_PASSWORD_HASH`, сервер создаёт случайный пароль администратора и выводит его в консоль. Не используй эти локальные учётные данные в production.
+
+## Production
+
+Production API продолжает работать по `https://api.majdm.ru`. Не меняй production `.env`, домены cookies, CORS или серверную конфигурацию ради локального теста. Для production нужны HTTPS, постоянное хранилище сессий, `SESSION_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `DATABASE_URL`, SMTP и `TOTP_ENCRYPTION_KEY` (Base64 от 32 случайных байт).
