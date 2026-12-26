@@ -1,7 +1,7 @@
 name: Aurora forum syntax checks
 on:
   push:
-    branches: [aurora-forum, aurora-forum-local-fix]
+    branches: [aurora-forum, aurora-forum-local-fix, aurora-forum-polish]
   pull_request:
     branches: [main]
     paths:
