@@ -1,12 +1,13 @@
 name: Aurora forum syntax checks
 on:
   push:
-    branches: [aurora-forum]
+    branches: [aurora-forum, aurora-forum-local-fix]
   pull_request:
     branches: [main]
     paths:
       - "aurora.web123/aurora-website/admin-server/**"
       - "aurora.web123/aurora-website/forum/**"
+      - "aurora.web123/aurora-website/scripts/api-config.js"
       - ".github/workflows/forum-check.yml"
 jobs:
   syntax:
@@ -20,7 +21,9 @@ jobs:
         run: |
           node --check aurora.web123/aurora-website/admin-server/auth.js
           node --check aurora.web123/aurora-website/admin-server/forum.js
+          node --check aurora.web123/aurora-website/admin-server/server.js
       - name: Check browser JavaScript syntax
         run: |
           node --check aurora.web123/aurora-website/forum/forum.js
           node --check aurora.web123/aurora-website/forum/staff.js
+          node --check aurora.web123/aurora-website/scripts/api-config.js
