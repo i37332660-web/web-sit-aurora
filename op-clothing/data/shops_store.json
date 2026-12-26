@@ -1,0 +1,577 @@
+{
+    "shops": {
+        "binco3": {
+            "label": "Binco",
+            "coords": {
+                "y": -1074.62255859375,
+                "x": -824.00830078125,
+                "w": 188.56814575195313,
+                "z": 11.32922077178955
+            },
+            "logo": "binco.png",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 11.32922077178955,
+                "y": -1074.6138916015626,
+                "x": -824.01171875,
+                "w": 188.56814575195313,
+                "radius": 6
+            },
+            "template": "binco"
+        },
+        "barber_ghetto": {
+            "label": "Barber Shop",
+            "coords": {
+                "y": -1708.2130126953126,
+                "x": 136.15972900390626,
+                "w": 314.521484375,
+                "z": 29.2914867401123
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 71,
+                "shortRange": true,
+                "color": 25,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 29.2914867401123,
+                "y": -1708.2130126953126,
+                "x": 136.15972900390626,
+                "w": 314.521484375,
+                "radius": 4
+            },
+            "template": "barber"
+        },
+        "suburban_highway": {
+            "label": "Suburban",
+            "fittingRoom": {
+                "z": 20.86320495605468,
+                "y": 1048.936279296875,
+                "x": -3171.697509765625,
+                "w": 152.9049072265625,
+                "radius": 7
+            },
+            "coords": {
+                "y": 1048.936279296875,
+                "x": -3171.697509765625,
+                "w": 152.9049072265625,
+                "z": 20.86320495605468
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 55
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "logo": "suburban.png",
+            "template": "suburban"
+        },
+        "binco_2": {
+            "label": "Binco",
+            "fittingRoom": {
+                "z": 29.49111366271972,
+                "y": -802.4736328125,
+                "x": 425.532958984375,
+                "w": 143.89505004882813,
+                "radius": 6
+            },
+            "coords": {
+                "y": -802.4736328125,
+                "x": 425.532958984375,
+                "w": 143.89505004882813,
+                "z": 29.49111366271972
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 35
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "logo": "binco.png",
+            "template": "binco"
+        },
+        "barber_paleto": {
+            "label": "Barber Shop",
+            "coords": {
+                "y": 6228.95556640625,
+                "x": -278.9394226074219,
+                "w": 227.1664123535156,
+                "z": 31.69550514221191
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 71,
+                "shortRange": true,
+                "color": 25,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 31.69550514221191,
+                "y": 6228.95556640625,
+                "x": -278.9394226074219,
+                "w": 227.1664123535156,
+                "radius": 4
+            },
+            "template": "barber"
+        },
+        "tattoo_paleto": {
+            "label": "Tattoo Parlor",
+            "coords": {
+                "y": 6199.41748046875,
+                "x": -294.0353088378906,
+                "w": 53.58670425415039,
+                "z": 31.48833847045898
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 75,
+                "shortRange": true,
+                "color": 1,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 31.48833847045898,
+                "y": 6199.41748046875,
+                "x": -294.0353088378906,
+                "w": 53.58670425415039,
+                "radius": 3
+            },
+            "template": "tattoo"
+        },
+        "maskshop": {
+            "label": "Mask Shop",
+            "coords": {
+                "y": -1277.613525390625,
+                "x": -1338.43994140625,
+                "w": 108.80284881591796,
+                "z": 4.88159704208374
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 362,
+                "shortRange": true,
+                "color": 0,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 4.88159704208374,
+                "y": -1277.613525390625,
+                "x": -1338.43994140625,
+                "w": 108.80284881591796,
+                "radius": 4
+            },
+            "template": "mask"
+        },
+        "tattoo": {
+            "label": "Tattoo Parlor",
+            "coords": {
+                "y": -1652.4898681640626,
+                "x": 1323.0394287109376,
+                "w": 39.33711624145508,
+                "z": 52.27526473999023
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 75,
+                "shortRange": true,
+                "color": 1,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 52.27526473999023,
+                "y": -1652.4898681640626,
+                "x": 1323.0394287109376,
+                "w": 39.33711624145508,
+                "radius": 3
+            },
+            "template": "tattoo"
+        },
+        "ghetto": {
+            "label": "Clothing Shop",
+            "coords": {
+                "y": -1396.447021484375,
+                "x": 74.04667663574219,
+                "w": 282.9700927734375,
+                "z": 29.37584495544433
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 29.37584495544433,
+                "y": -1396.447021484375,
+                "x": 74.04667663574219,
+                "w": 282.9700927734375,
+                "radius": 5
+            },
+            "template": "defaultstore"
+        },
+        "ponsonbys_1": {
+            "label": "Ponsonbys",
+            "coords": {
+                "y": -302.9795532226563,
+                "x": -160.87777709960938,
+                "w": 250.6908416748047,
+                "z": 39.73331451416016
+            },
+            "logo": "ponsonbys.png",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 4,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 39.73331451416016,
+                "y": -302.9795532226563,
+                "x": -160.87777709960938,
+                "w": 250.6908416748047,
+                "radius": 6
+            },
+            "template": "ponsonbys"
+        },
+        "barber": {
+            "label": "Barber Shop",
+            "coords": {
+                "y": 3729.34326171875,
+                "x": 1932.0445556640626,
+                "w": 19.70942497253418,
+                "z": 32.84442138671875
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 71,
+                "shortRange": true,
+                "color": 25,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 32.84442138671875,
+                "y": 3729.34326171875,
+                "x": 1932.0445556640626,
+                "w": 19.70942497253418,
+                "radius": 4
+            },
+            "template": "barber"
+        },
+        "suburban_1": {
+            "label": "Suburban",
+            "coords": {
+                "y": -218.55679321289066,
+                "x": 124.14735412597656,
+                "w": 156.2669677734375,
+                "z": 54.55781936645508
+            },
+            "logo": "suburban.png",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 54.55781936645508,
+                "y": -218.55679321289066,
+                "x": 124.14735412597656,
+                "w": 156.2669677734375,
+                "radius": 7
+            },
+            "template": "suburban"
+        },
+        "ponsonbys_2": {
+            "label": "Ponsonbys",
+            "coords": {
+                "y": -155.2489776611328,
+                "x": -713.025390625,
+                "w": 282.3087158203125,
+                "z": 37.41514587402344
+            },
+            "logo": "ponsonbys.png",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 4,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 37.41514587402344,
+                "y": -155.2489776611328,
+                "x": -713.025390625,
+                "w": 282.3087158203125,
+                "radius": 6.5
+            },
+            "template": "ponsonbys"
+        },
+        "sandy": {
+            "label": "Clothing Shop",
+            "coords": {
+                "y": 2708.27294921875,
+                "x": -1103.1427001953126,
+                "w": 295.4609375,
+                "z": 19.10786628723144
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 25
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 19.10786628723144,
+                "y": 2708.27294921875,
+                "x": -1103.1427001953126,
+                "w": 295.4609375,
+                "radius": 5
+            },
+            "template": "defaultstore"
+        },
+        "tattoo_vinewood": {
+            "label": "Tattoo Parlor",
+            "coords": {
+                "y": 180.64256286621098,
+                "x": 322.1933288574219,
+                "w": 290.9552917480469,
+                "z": 103.58643341064452
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 75,
+                "shortRange": true,
+                "color": 1,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 103.58643341064452,
+                "y": 180.64256286621098,
+                "x": 322.1933288574219,
+                "w": 290.9552917480469,
+                "radius": 3
+            },
+            "template": "tattoo"
+        },
+        "grapeseed": {
+            "label": "Clothing Shop",
+            "coords": {
+                "y": 4826.33935546875,
+                "x": 1693.8143310546876,
+                "w": 352.9936218261719,
+                "z": 42.06315231323242
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 25
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 42.06315231323242,
+                "y": 4826.33935546875,
+                "x": 1693.8143310546876,
+                "w": 352.9936218261719,
+                "radius": 5
+            },
+            "template": "defaultstore"
+        },
+        "tattoo_beach": {
+            "label": "Tattoo Parlor",
+            "coords": {
+                "y": -1426.10791015625,
+                "x": -1153.9549560546876,
+                "w": 120.75211334228516,
+                "z": 4.95445871353149
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 75,
+                "shortRange": true,
+                "color": 1,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 4.95445871353149,
+                "y": -1426.10791015625,
+                "x": -1153.9549560546876,
+                "w": 120.75211334228516,
+                "radius": 3
+            },
+            "template": "tattoo"
+        },
+        "barber_vinewood": {
+            "label": "Barber Shop",
+            "coords": {
+                "y": -152.59445190429688,
+                "x": -32.718017578125,
+                "w": 159.82327270507813,
+                "z": 57.07115173339844
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 71,
+                "shortRange": true,
+                "color": 25,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 57.07115173339844,
+                "y": -152.59445190429688,
+                "x": -32.718017578125,
+                "w": 159.82327270507813,
+                "radius": 4
+            },
+            "template": "barber"
+        },
+        "ponsonbys_3": {
+            "label": "Ponsonbys",
+            "fittingRoom": {
+                "z": 49.80441284179687,
+                "y": -236.06515502929688,
+                "x": -1453.397705078125,
+                "w": 168.88473510742188,
+                "radius": 6
+            },
+            "coords": {
+                "y": -236.06515502929688,
+                "x": -1453.397705078125,
+                "w": 168.88473510742188,
+                "z": 49.80441284179687
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 90
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 4,
+                "enabled": true
+            },
+            "logo": "ponsonbys.png",
+            "template": "ponsonbys"
+        },
+        "tattoo_highway": {
+            "label": "Tattoo Parlor",
+            "coords": {
+                "y": 1075.836181640625,
+                "x": -3170.13037109375,
+                "w": 339.2193908691406,
+                "z": 20.82918548583984
+            },
+            "allowedCategories": "all",
+            "blip": {
+                "scale": 0.8,
+                "sprite": 75,
+                "shortRange": true,
+                "color": 1,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 20.82918548583984,
+                "y": 1075.836181640625,
+                "x": -3170.13037109375,
+                "w": 339.2193908691406,
+                "radius": 2.5
+            },
+            "template": "tattoo"
+        },
+        "paletobay": {
+            "label": "Clothing Shop",
+            "coords": {
+                "y": 6514.51123046875,
+                "x": 7.27015209197998,
+                "w": 299.3838195800781,
+                "z": 31.87786674499511
+            },
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 25
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 47,
+                "enabled": true
+            },
+            "fittingRoom": {
+                "z": 31.87786674499511,
+                "y": 6514.51123046875,
+                "x": 7.27015209197998,
+                "w": 299.3838195800781,
+                "radius": 5
+            },
+            "template": "defaultstore"
+        }
+    },
+    "templates": {
+        "defaultstore": {
+            "label": "Clothing Store",
+            "allowedCategories": "all",
+            "pricing": {
+                "modules": {
+                    "clothing": 25
+                }
+            },
+            "blip": {
+                "scale": 0.8,
+                "sprite": 73,
+                "shortRange": true,
+                "color": 0,
+                "enabled": true
+            },
+            "type": "clothing"
+        }
+    }
+}
