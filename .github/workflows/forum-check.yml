@@ -1,0 +1,26 @@
+name: Aurora forum syntax checks
+on:
+  push:
+    branches: [aurora-forum]
+  pull_request:
+    branches: [main]
+    paths:
+      - "aurora.web123/aurora-website/admin-server/**"
+      - "aurora.web123/aurora-website/forum/**"
+      - ".github/workflows/forum-check.yml"
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check server JavaScript syntax
+        run: |
+          node --check aurora.web123/aurora-website/admin-server/auth.js
+          node --check aurora.web123/aurora-website/admin-server/forum.js
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check aurora.web123/aurora-website/forum/forum.js
+          node --check aurora.web123/aurora-website/forum/staff.js
