@@ -14,6 +14,7 @@ import { useGameStore } from "../../../stores/game";
 import { useMasterlistStore } from "../../../stores/masterlist";
 import { useProjectStore } from "../../../stores/project";
 import { useSettingsStore } from "../../../stores/settings";
+import { useNotificationStore } from "../../../stores/notifications";
 import HomeGuideCard from "./HomeGuideCard.vue";
 import HomeLatestUpdates from "./HomeLatestUpdates.vue";
 
@@ -22,6 +23,7 @@ const projectStore = useProjectStore();
 const masterlist = useMasterlistStore();
 const appStore = useAppStore();
 const settings = useSettingsStore();
+const notifications = useNotificationStore();
 const gameStore = useGameStore();
 const categories = useServerCategories();
 const scrollAreaRef = ref(null);
@@ -63,6 +65,29 @@ const viewState = computed(() => {
 });
 async function onPlay(server) {
   if (!isPlayable(server)) return;
+
+  // RU1 uses FiveM. Keep the saved host:port from Developer settings.
+  if (/^(berlin|берлин)(?:$|[\\s_-])/i.test(server.name)) {
+    try {
+      const result = await window.api.fivem.launch();
+      const messages = {
+        launched: "FiveM запускается. Подключаемся к RU1.",
+        "install-required": "Не найден FiveM. Открыл официальный сайт — установи клиент и нажми «Играть» ещё раз.",
+        "needs-auth": "Сначала войди в аккаунт Aurora RP.",
+        "needs-gta": "Не найдена подходящая GTA V Legacy. Проверь путь к игре в настройках.",
+        "server-not-configured": "Не задан адрес RU1. Проверь IP:порт во вкладке Разработчик.",
+        busy: "Запуск FiveM уже выполняется.",
+        "unsupported-platform": "Запуск FiveM доступен только в Windows.",
+        failed: "Не удалось запустить FiveM. Проверь установку клиента."
+      };
+      if (result.status === "launched") notifications.success(messages.launched);
+      else notifications.error(messages[result.status] || "Не удалось запустить FiveM.");
+    } catch {
+      notifications.error("Ошибка запуска FiveM. Подробности смотри в логах лаунчера.");
+    }
+    return;
+  }
+
   const started = await gameStore.launch({
     serverId: server.id,
     serverIp: server.ip,

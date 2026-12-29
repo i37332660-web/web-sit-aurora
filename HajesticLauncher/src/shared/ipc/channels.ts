@@ -128,6 +128,12 @@ export const GAME_CHANNELS = {
   onState: "game:state"
 };
 
+export const FIVEM_CHANNELS = {
+  getStatus: "fivem:get-status",
+  setServerAddress: "fivem:set-server-address",
+  launch: "fivem:launch"
+};
+
 export const GAME_FOLDER_CHANNELS = {
   // Wire-имена строго lowercase — `CHANNEL_PATTERN` шины
   // (`^[a-z][a-z0-9]*:[a-z][a-z0-9-]*$`) запрещает заглавные в неймспейсе,

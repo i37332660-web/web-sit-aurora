@@ -1,0 +1,136 @@
+import { existsSync, statSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { shell } from "electron";
+import { isIP } from "node:net";
+
+const OFFICIAL_FIVEM_URL = "https://fivem.net/";
+const PREFS_SERVER_KEY = "aurora.fivemServerAddress";
+
+export class FiveMService {
+  constructor({ auth, install, prefs, logger, serverAddress }: { auth: any; install: any; prefs: any; logger: any; serverAddress?: string }) {
+    this.auth = auth;
+    this.install = install;
+    this.prefs = prefs;
+    this.logger = logger;
+    this.serverAddress = String(
+      this.prefs.get(PREFS_SERVER_KEY, serverAddress || "") || ""
+    ).trim();
+  }
+
+  auth: any;
+  install: any;
+  prefs: any;
+  logger: any;
+  serverAddress: string;
+  launching = false;
+
+  getStatus() {
+    const install = this.install.get();
+    return {
+      authenticated: this.auth.getSnapshot().state === "signed-in",
+      gtaInstalled: install !== null,
+      fivemInstalled: this.resolveFiveMPath() !== null,
+      serverConfigured: isValidServerAddress(this.serverAddress),
+      serverAddress: this.serverAddress
+    };
+  }
+
+  async setServerAddress(address: string) {
+    const normalized = String(address || "").trim();
+    if (!isValidServerAddress(normalized)) {
+      return { ok: false, message: "Укажи адрес сервера в формате host:port." };
+    }
+    this.serverAddress = normalized;
+    this.prefs.set(PREFS_SERVER_KEY, normalized);
+    this.logger.info("Aurora FiveM server address configured", { address: normalized });
+    return { ok: true, message: "Адрес сервера сохранён." };
+  }
+
+  async launch() {
+    if (this.launching) return { status: "busy" };
+    this.launching = true;
+    try {
+      if (process.platform !== "win32") return { status: "unsupported-platform" };
+
+      const user = await this.auth.fetchUser();
+      if (!user.ok) return { status: "needs-auth" };
+
+      let gtaInstall = this.install.get();
+      if (gtaInstall === null) {
+        const candidates = await this.install.detect();
+        const candidate = candidates[0];
+        if (candidate) {
+          const saved = await this.install.setPath(candidate);
+          if (saved.ok) gtaInstall = this.install.get();
+        }
+      }
+      if (gtaInstall === null) return { status: "needs-gta" };
+
+      const validation = await this.install.validate(gtaInstall.path);
+      if (!validation.ok) return { status: "needs-gta" };
+
+      if (!isValidServerAddress(this.serverAddress)) {
+        return { status: "server-not-configured" };
+      }
+
+      if (this.resolveFiveMPath() === null) {
+        await shell.openExternal(OFFICIAL_FIVEM_URL);
+        return { status: "install-required" };
+      }
+
+      // FiveM rejects being spawned as a child of a custom launcher.
+      // Delegate the fivem:// URI to the Windows shell, like a browser does.
+      const uri = `fivem://connect/${this.serverAddress}`;
+      await shell.openExternal(uri);
+      this.logger.info("FiveM connection URI handed to Windows shell", {
+        server: this.serverAddress
+      });
+      return { status: "launched" };
+    } catch (error) {
+      this.logger.error("FiveM launch failed", {
+        error: error instanceof Error ? error.message : String(error)
+      });
+      return { status: "failed" };
+    } finally {
+      this.launching = false;
+    }
+  }
+
+  resolveFiveMPath(): string | null {
+    const localAppData = process.env.LOCALAPPDATA || join(homedir(), "AppData", "Local");
+    const candidates = [
+      join(localAppData, "FiveM", "FiveM.exe"),
+      join(localAppData, "FiveM", "FiveM.app", "FiveM.exe")
+    ];
+    // The launcher only accepts the standard per-user Cfx.re installation.
+    // It never downloads, replaces, or modifies FiveM binaries.
+    for (const candidate of candidates) {
+      try {
+        if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
+      } catch {
+      }
+    }
+    return null;
+  }
+}
+
+function isValidServerAddress(value: string) {
+  if (typeof value !== "string" || value.length < 3 || value.length > 255) return false;
+  const ipv6 = value.match(/^\[([0-9a-f:]+)\]:(\d{1,5})$/i);
+  const hostPort = value.match(/^([a-z0-9.-]+):(\d{1,5})$/i);
+  const match = ipv6 || hostPort;
+  if (!match) return false;
+  const host = match[1];
+  const port = Number(match[2]);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return false;
+  if (isIP(host) === 6) return Boolean(ipv6);
+  if (isIP(host) === 4) return !ipv6;
+  if (ipv6) return false;
+  if (host.length > 253 || host.startsWith(".") || host.endsWith(".")) return false;
+  return host.split(".").every((label) =>
+    label.length > 0 &&
+    label.length <= 63 &&
+    /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label)
+  );
+}

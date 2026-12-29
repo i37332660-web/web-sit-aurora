@@ -4,6 +4,7 @@ import { registerCrashHandlers } from "./crash";
 import { registerDeveloperHandlers } from "./developer";
 import { registerDownloadsHandlers } from "./downloads";
 import { registerGameHandlers } from "./game";
+import { registerFiveMHandlers } from "./fivem";
 import { registerGameFolderHandlers } from "./gameFolder";
 import { registerGameInstallHandlers } from "./gameInstall";
 import { registerMaintenanceHandlers } from "./maintenance";
@@ -30,6 +31,7 @@ export function registerAllHandlers(container) {
   registerGameInstallHandlers(container, opts);
   registerDownloadsHandlers(container, opts);
   registerGameHandlers(container, opts);
+  registerFiveMHandlers(container, opts);
   registerCrashHandlers(container, opts);
   registerModsHandlers(container, opts);
   registerGameFolderHandlers(container, opts);
