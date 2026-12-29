@@ -69,14 +69,9 @@ async function onPlay(server) {
   // RU1 (the Berlin entry in the existing server list) uses FiveM.
   // Keep the existing server row and its Play button as the only launch entry.
   if (/^(berlin|берлин)(?:$|[\s_-])/i.test(server.name)) {
-    const address = server.ip.includes(":") ? server.ip : `${server.ip}:30120`;
-    try {
-      const configured = await window.api.fivem.setServerAddress(address);
-      if (!configured.ok) {
-        notifications.error(configured.message);
-        return;
-      }
-      const result = await window.api.fivem.launch();
+    // Use the address saved in Settings > Developer. The masterlist IP
+    // is not guaranteed to be a FiveM host:port endpoint.
+    const result = await window.api.fivem.launch();
       const messages = {
         launched: "FiveM запускается. Подключаемся к RU1.",
         "install-required": "Не найден FiveM. Открыл официальный сайт — установи клиент и нажми «Играть» ещё раз.",
