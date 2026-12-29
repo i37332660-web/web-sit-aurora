@@ -1,4 +1,4 @@
-import { stat } from "node:fs/promises";
+import { existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -111,22 +111,6 @@ export class FiveMService {
     ];
     // The launcher only accepts the standard per-user Cfx.re installation.
     // It never downloads, replaces, or modifies FiveM binaries.
-    for (const candidate of candidates) {
-      try {
-        const result = stat(candidate);
-        // stat is asynchronous; use the known standard path and validate it
-        // synchronously in resolveFiveMPathSync below instead.
-        void result;
-      } catch {
-      }
-    }
-    return this.resolveFiveMPathSync(candidates);
-  }
-
-  resolveFiveMPathSync(candidates) {
-    // require is intentionally avoided in the renderer; this method runs only
-    // in Electron's main process.
-    const { existsSync, statSync } = require("node:fs");
     for (const candidate of candidates) {
       try {
         if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
