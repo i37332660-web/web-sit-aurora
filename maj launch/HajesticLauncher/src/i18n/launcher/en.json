@@ -1,0 +1,1188 @@
+{
+  "launcher": {
+    "common": {
+      "buttons": {
+        "cancel": "Cancel",
+        "minimize": "Minimize",
+        "maximize": "Maximize",
+        "close": "Close",
+        "expand": "Expand",
+        "collapse": "Collapse",
+        "save": "Save",
+        "back": "Back"
+      },
+      "errors": {
+        "unknown": "Unknown error"
+      },
+      "media": {
+        "video": "Video"
+      },
+      "projectNames": {
+        "majestic": "Majestic RP",
+        "ro": "Russia Online"
+      },
+      "resend": {
+        "in": "Resend in {seconds} sec",
+        "now": "Resend",
+        "label": "Didn't receive the code?"
+      }
+    },
+    "auth": {
+      "check": {
+        "title": "Authorization check"
+      },
+      "login": {
+        "welcome": "Welcome to your account dashboard. Sign in or register a new account.",
+        "emailLabel": "Email",
+        "passwordLabel": "Password",
+        "rememberMe": "Remember me",
+        "foreignComputer": "Shared computer",
+        "registerButton": "Register"
+      },
+      "register": {
+        "intro": "Fill in the fields below to create a new account",
+        "continue": "Continue",
+        "back": "Back",
+        "loginLabel": "Login",
+        "emailLabel": "Email",
+        "loginPlaceholder": "Enter your login",
+        "emailPlaceholder": "Enter your email",
+        "password": "Password",
+        "passwordConfirm": "Confirm password",
+        "passwordPlaceholder": "Enter password",
+        "passwordMatchRule": "Passwords match",
+        "birthday": "Date of birth",
+        "dateSelect": "Select date",
+        "dateClose": "Close",
+        "promo": "Promo code",
+        "promoPlaceholder": "Enter promo code",
+        "optional": "Optional",
+        "codeIntro": "Enter the code we sent to {email}",
+        "enterCode": "Enter 6-digit code",
+        "agreements": {
+          "personalData": "I give {link}, according to the terms and within the scope specified in the consent",
+          "personalDataLink": "Consent to personal data processing",
+          "privacy": "I agree with {link}",
+          "privacyLink": "Privacy Policy"
+        }
+      },
+      "reset": {
+        "emailIntro": "Password recovery. Enter the email linked to your account",
+        "codeSentTo": "Enter the code we sent to {email}",
+        "emailLabel": "Email",
+        "emailPlaceholder": "example{'@'}gmail.com",
+        "newPassword": "New password",
+        "passwordConfirm": "Confirm password",
+        "passwordPlaceholder": "Enter password",
+        "passwordMatchRule": "Passwords match",
+        "continue": "Continue",
+        "back": "Back",
+        "changePassword": "Change password",
+        "forgotEmailLabel": "Forgot email?",
+        "forgotEmailAction": "Recover"
+      },
+      "forms": {
+        "placeholders": {
+          "email": "Enter email",
+          "password": "Enter password"
+        },
+        "submit": {
+          "login": "Sign in"
+        }
+      },
+      "links": {
+        "forgotPassword": "Forgot password?",
+        "recover": "Recover",
+        "back": "Back"
+      },
+      "errors": {
+        "network": "No connection to the server",
+        "timeout": "Server is not responding. Try again later",
+        "invalidCredentials": "Invalid email or password",
+        "userNotFound": "User not found",
+        "emailTaken": "This email is already registered",
+        "codeMismatch": "Invalid code",
+        "codeExpired": "Code expired, request a new one",
+        "invalidTwoFactor": "Invalid two-factor authentication code",
+        "invalidResetToken": "Invalid or expired code. Request a new one",
+        "captchaRejected": "Captcha failed, try again",
+        "rateLimited": "Too many attempts. Please wait a minute",
+        "unknown": "Something went wrong (code {code})"
+      },
+      "messages": {
+        "twoFaSent": "Verification code sent",
+        "codeSentTo": "Code sent to {email}",
+        "totpPrompt": "Enter code from authenticator app"
+      },
+      "info": {
+        "title": "Majestic ID is a unified account system. Please note:",
+        "rule1": "Your game server login and password are not used to sign in to Majestic ID",
+        "rule2": "If you have played before but have not linked Majestic ID to the server, create a Majestic ID account and join your server",
+        "rule3": "If you are a new player, just create a Majestic ID account and start playing",
+        "gotIt": "Got it",
+        "hintBanner": "Played before? We will explain how to sign in with Majestic ID and link your characters"
+      },
+      "passwordRules": {
+        "minLength": "Minimum 8 characters",
+        "upperCase": "Uppercase letter",
+        "lowerCase": "Lowercase letter",
+        "specialChar": "Special character (!{'@'}#$...)"
+      },
+      "emailRules": {
+        "valid": "Valid email"
+      },
+      "nicknameRules": {
+        "minLength": "Minimum 4 characters",
+        "maxLength": "Maximum 20 characters",
+        "charset": "Latin letters or digits"
+      },
+      "availability": {
+        "checking": "Checking...",
+        "loginFree": "Username is available",
+        "loginTaken": "Username is taken",
+        "emailFree": "Email is available",
+        "emailTaken": "Email is already in use",
+        "emailInvalid": "Check the email address",
+        "userNotFound": "User not found"
+      },
+      "notifications": {
+        "codeSent": "Code sent successfully",
+        "passwordChanged": "Password changed, sign in with your new password"
+      },
+      "promo": {
+        "locations": {
+          "majestic": {
+            "1": "Maze Bank Arena",
+            "2": "Roof of the Diamond Casino building",
+            "3": "Hospital in East Los Santos",
+            "4": "Los Santos airport parking",
+            "5": "Fishing spots near Mount Chiliad"
+          },
+          "ro": {
+            "1": "Monument to Minin and Pozharsky",
+            "2": "Raushskaya Embankment",
+            "3": "Bolotnaya Embankment",
+            "4": "Gorky Park",
+            "5": "Prechistenskaya Embankment"
+          }
+        }
+      }
+    },
+    "main": {
+      "nav": {
+        "majestic": "Majestic",
+        "ro": "Russia Online",
+        "play": "Play",
+        "mods": "Mods",
+        "news": "News",
+        "settings": "Settings",
+        "forum": "Forum",
+        "discord": "Discord",
+        "connectByIp": "Enter IP",
+        "deposit": "Top up account",
+        "merch": "Merch store",
+        "wiki": "Wiki"
+      },
+      "connectByIp": {
+        "title": "Enter IP",
+        "description": "For manual server connection (for internal beta/alpha launchers)",
+        "inputLabel": "Server IP address",
+        "placeholder": "00.00.00.00",
+        "portLabel": "Port",
+        "portPlaceholder": "7788",
+        "connect": "Connect",
+        "cancel": "Cancel"
+      },
+      "game": {
+        "title": "Choose a game",
+        "subtitle": "One launcher, multiple game worlds",
+        "playingNow": "Playing now:",
+        "techWorksOngoing": "In progress:",
+        "techWorks": "Technical work",
+        "badgeNew": "New",
+        "comingSoon": "Coming soon"
+      },
+      "onlineBlock": {
+        "alive": "Playing now:",
+        "unavailable": "Servers are unavailable"
+      },
+      "home": {
+        "noServers": "Servers are unavailable",
+        "chooseServer": "Choose a server:",
+        "categoryRecommended": "recommended for beginners",
+        "categoryLastVisited": "visited last time",
+        "categoryAll": "All servers",
+        "errorNetwork": "Failed to fetch servers: check your connection",
+        "errorTimeout": "Server is not responding: we will retry on next refresh",
+        "errorGeneric": "Failed to load servers",
+        "techWorksTooltip": "Technical work is in progress on this server",
+        "guide": {
+          "title": "Quick game guide",
+          "watch": "Watch video"
+        },
+        "updates": {
+          "title": "Latest updates"
+        },
+        "seasonPassTooltip": "Experience gained from the Season Pass increased by {value}%"
+      },
+      "news": {
+        "title": "Project news",
+        "desc": "Follow project news, discover new features, and do not miss important game world events",
+        "searchPlaceholder": "Search",
+        "filterDefault": "Filters",
+        "error": "Failed to load news",
+        "empty": "Nothing found",
+        "likeFailed": "Failed to update like",
+        "sort": {
+          "dateDesc": "Newest first",
+          "likesDesc": "By likes",
+          "viewsDesc": "By views"
+        },
+        "tag": {
+          "important": "Important",
+          "update": "Updates"
+        },
+        "detail": {
+          "back": "Go back",
+          "error": "Failed to load news",
+          "media": "Media: {count}"
+        }
+      },
+      "deepLink": {
+        "serverNotFound": "The server from the link was not found in the server list."
+      }
+    },
+    "updater": {
+      "checking": "Checking for updates",
+      "downloading": "Updating launcher"
+    },
+    "game": {
+      "errors": {
+        "no-install": "GTA V not found. Set the game path in settings",
+        "install-invalid": "GTA V folder is corrupted or GTA5.exe is missing",
+        "gta-enhanced": "GTA V Enhanced is installed: {project} requires GTA V Legacy",
+        "no-auth": "Session expired. Sign in again",
+        "gta-path-blocked": "Files preventing launch were found in the GTA V folder. Remove them manually or grant UAC permission and try again",
+        "game-folder-failed": "Disk for game files is unavailable. Connect the disk or change the path in settings",
+        "manifest-error": "Failed to get client file list. Check your connection",
+        "download-failed": "Error downloading files. Try again",
+        "connect-info-failed": "Failed to get server settings. The server may be unavailable: try again later",
+        "server-files-failed": "Error downloading server files. Check your connection and try again",
+        "backup-failed": "Failed to download backup files. Check your connection and try again",
+        "backup-drm-mismatch": "GTA V files do not match expected files. A pirated copy or modification may be installed: reinstall the game from a clean source",
+        "launcher-busy": "Rockstar Games Launcher is not responding. Close it manually and try again",
+        "injection-blocked": "Failed to inject client. Antivirus may be blocking it: add launcher to exclusions",
+        "timeout": "Launch took too long. Rockstar Games Launcher may not be responding: close it and try again",
+        "patcher-error": "Failed to launch game. Try again",
+        "disk-space": "Not enough disk space to download game files",
+        "unknown": "Unknown game launch error",
+        "cdn-token": "No access to the selected client branch. Check the CDN token in the \"Developer\" tab.",
+        "permissions-failed": "Windows is blocking access to the game's files. Unable to restore access rights automatically."
+      },
+      "phases": {
+        "preflight": "File check",
+        "verifying": "Verifying files",
+        "downloading": "Installing game files",
+        "preparingBackup": "Preparing backup files",
+        "serverConnect": "Fetching server data",
+        "serverFiles": "Downloading server files",
+        "patching": "Launching and patching game",
+        "patchingLoadClient": "Loading client into the game",
+        "patchingWaitWindow": "Waiting for game window",
+        "patchingProcessData": "Processing launcher data"
+      },
+      "progress": {
+        "of": "of",
+        "waitPlease": "Please wait"
+      },
+      "noGta": {
+        "title": "GTA V Legacy not found",
+        "text": "A licensed copy of Grand Theft Auto V Legacy is required to play on {project}. Buy the game in one of the stores or select the folder if the game is already installed.",
+        "shopRockstar": "Buy in Rockstar Games",
+        "shopSteam": "Buy in Steam",
+        "shopEpic": "Buy in Epic Games",
+        "choose": "Choose folder",
+        "close": "Close",
+        "buy": "Buy GTA V Legacy",
+        "bonusLabel": "Bonus",
+        "bonusAmount": "1200"
+      },
+      "launchError": {
+        "title": "Failed to launch game",
+        "solutionsTitle": "Possible solutions:",
+        "close": "Close",
+        "actions": {
+          "choosePath": "Set game path"
+        },
+        "solutions": {
+          "no-install": [
+            "Set the GTA V path in launcher settings"
+          ],
+          "install-invalid": [
+            "Verify game files in Steam or Epic Games",
+            "Reinstall GTA V from a clean source"
+          ],
+          "gta-enhanced": [
+            "Install GTA V Legacy: in Steam, Epic Games, or Rockstar Games Launcher it is a separate game",
+            "Then set the path to the GTA V Legacy folder in launcher settings"
+          ],
+          "no-auth": [
+            "Sign in again"
+          ],
+          "gta-path-blocked": [
+            "Allow UAC prompt on next launch",
+            "Delete commandline.txt from GTA V folder manually"
+          ],
+          "game-folder-failed": [
+            "Connect the disk for game files",
+            "Change the disk in launcher settings"
+          ],
+          "manifest-error": [
+            "Check internet connection",
+            "Try again later"
+          ],
+          "download-failed": [
+            "Check internet connection",
+            "Try pressing Play again"
+          ],
+          "connect-info-failed": [
+            "Server may be unavailable: try again later",
+            "Choose another server"
+          ],
+          "server-files-failed": [
+            "Check internet connection",
+            "Try pressing Play again"
+          ],
+          "backup-failed": [
+            "Check internet connection",
+            "Try pressing Play again"
+          ],
+          "backup-drm-mismatch": [
+            "Reinstall GTA V from an official source"
+          ],
+          "launcher-busy": [
+            "Try launching the launcher as administrator",
+            "Try pressing Play again",
+            "Try restarting your computer"
+          ],
+          "injection-blocked": [
+            "Add launcher to antivirus exclusions",
+            "Try pressing Play again"
+          ],
+          "timeout": [
+            "Close Rockstar Games Launcher manually",
+            "Try pressing Play again",
+            "Try restarting your computer"
+          ],
+          "patcher-error": [
+            "Try pressing Play again",
+            "Try restarting your computer"
+          ],
+          "disk-space": [
+            "Free up disk space. The launcher client files are always downloaded to the system C: drive, regardless of where the game is installed.",
+            "You can change the drive with the game files: Settings → Advanced → Change install location {project}"
+          ],
+          "unknown": [
+            "Try pressing Play again",
+            "Try restarting your computer"
+          ],
+          "cdn-token": [
+            "Enter a valid CDN token in the Developer settings.",
+            "Make sure the branch exists and the token has access to it."
+          ],
+          "permissions-failed": [
+            "Click 'Play' again and confirm the administrator permissions request.",
+            "Or open Settings → Advanced → 'Repair' permissions and repeat the request.",
+            "If that doesn't help — run the launcher as an administrator."
+          ]
+        }
+      },
+      "crashUploaded": "Critical error report uploaded (ID: {id})",
+      "alivePrompt": {
+        "title": "Game is already running",
+        "messagePlay": "To start a new session, the current game process will be closed. Unsaved progress may be lost. Continue?",
+        "messageMods": "Installing and removing modifications is unavailable while the game is running. Close the game and continue?",
+        "confirm": "Close and continue",
+        "cancel": "Cancel"
+      }
+    },
+    "crash": {
+      "title": "Critical error",
+      "stepsTitle": "If the problem happens again, try the following steps:",
+      "step1": "Restart {project} or your computer",
+      "step2": "Run {project} as administrator",
+      "step3": "Verify game file integrity",
+      "helpPrefix": "Still not helping? Check our",
+      "faqLink": "common issues",
+      "helpMiddle": "or",
+      "supportLink": "contact support",
+      "errorCode": "Error code:",
+      "crashId": "Crash ID:",
+      "logsFolder": "Logs folder",
+      "gtaFolder": "GTA V folder",
+      "reportFile": "Crash report file",
+      "exit": "Exit",
+      "restart": "Restart",
+      "copied": "Copied",
+      "copyFailed": "Failed to copy",
+      "openFailed": "Failed to open location",
+      "projectNames": {
+        "majestic": "Majestic RP",
+        "ro": "Russia Online"
+      }
+    },
+    "mods": {
+      "loading": "Loading mods catalog...",
+      "empty": "No mods available yet",
+      "noMatch": "Nothing found",
+      "sections": {
+        "installed": "Installed",
+        "library": "Mods library"
+      },
+      "header": {
+        "title": "Mods",
+        "subtitle": "Modifications that improve visuals, atmosphere, and gameplay comfort."
+      },
+      "search": {
+        "placeholder": "Search mods"
+      },
+      "filter": {
+        "label": "Categories",
+        "new": "New",
+        "popular": "Popular",
+        "reset": "Reset"
+      },
+      "tags": {
+        "new": "New",
+        "popular": "Popular"
+      },
+      "actions": {
+        "install": "Install",
+        "uninstall": "Remove",
+        "incompatible": "Incompatible"
+      },
+      "categories": {
+        "all": "All",
+        "uncategorized": "Other",
+        "bigmaps": "Maps",
+        "packs": "Modpacks",
+        "timecycles": "Timecycles",
+        "vehicles": "Transport",
+        "visual": "Visual",
+        "interface": "Interface"
+      },
+      "detail": {
+        "author": "Mod author:",
+        "noAuthor": "Author not specified",
+        "incompatibleWith": "This mod is incompatible with installed mods:",
+        "back": "Go back",
+        "modifications": "Modifications"
+      },
+      "install": {
+        "title": "Installing modification"
+      },
+      "confirmDelete": {
+        "title": "Confirm deletion",
+        "message": "Are you sure you want to remove {name}?",
+        "confirm": "Remove",
+        "cancel": "Cancel"
+      },
+      "notifications": {
+        "installed": "Mod {id} installed",
+        "uninstalled": "Mod {id} removed",
+        "updated": "Mods updated: {count}",
+        "removed": "Outdated mods removed: {count}"
+      },
+      "errors": {
+        "catalog-missing": "Mods catalog is unavailable. Try refreshing",
+        "unknown-mod": "This mod was not found in current catalog",
+        "conflict": "This mod conflicts with an installed one: remove conflicting mod first",
+        "manifest-error": "Failed to load mod description. Check your connection",
+        "download-failed": "Error downloading mod files",
+        "disk-space": "Not enough disk space to install mod",
+        "fs-error": "Failed to write files to disk",
+        "game-running": "Game is running: cannot change mods while playing",
+        "reaction-failed": "Failed to set rating. Try again later"
+      },
+      "items": {
+        "fl_minimap": {
+          "title": "Multi Map 2.0",
+          "description": "Vector map with all in-game markers and optional marker sets.",
+          "info": "### Vector map with all in-game markers and optional marker sets.\n- It shows: secret fishing zones, trash bins, phones, stash zones, trucker NPCs, contraband crates (stashes), ATMs, crafting circles, names of popular places, and extra labels for easier navigation.\n- Cayo Perico Island and Fort Zancudo are replaced.\n- Different map variants are available with different marker sets\n"
+        },
+        "fl_minimap_variant": {
+          "title": "Map variant"
+        },
+        "fl_minimap_1": {
+          "title": "All markers",
+          "description": "Stash markers with floor levels, secret fishing zone, trucker NPC, stash zones, phone markers, trash bins, ATMs, crafting circles, location names and extra labels"
+        },
+        "fl_minimap_2": {
+          "title": "Phones / Trash bins / Stashes",
+          "description": "Phone, trash bin, stash zone, and ATM markers"
+        },
+        "fl_minimap_3": {
+          "title": "Secret fishing / Trucker NPC / Stashes",
+          "description": "Markers for secret fishing zone, trucker NPC, stash zones, ATMs"
+        },
+        "fl_minimap_4": {
+          "title": "Stashes / Crafting circles / Extra labels",
+          "description": "Markers for stashes with floors, crafting circles, extra labels, ATMs"
+        },
+        "fl_minimap_5": {
+          "title": "Map without markers",
+          "description": "Map without extra markers, only main names and ATMs"
+        },
+        "fl_minimap_cyber": {
+          "title": "Esports Multi Map 2.0",
+          "description": "Vector map for esports players, designed for fast orientation in firefights.",
+          "info": "### Vector map for esports players, designed for fast orientation in firefights.\n- It displays MCL zones, all location names for convenient navigation, contraband crates (stashes) with floor numbers, and also replaces Cayo Perico Island and Fort Zancudo.\n"
+        },
+        "fl_minimap_cyber_1": {
+          "title": "MCL map with background",
+          "description": ""
+        },
+        "fl_minimap_cyber_2": {
+          "title": "MCL map without background",
+          "description": ""
+        },
+        "fl_minimap_cyber_variant": {
+          "title": "Map selection"
+        },
+        "mad_cruel_pack": {
+          "title": "MAD x CRUEL",
+          "description": "Visual modpack for comfortable gameplay by MAD and CRUEL.",
+          "info": "## Modpack with updated visual style and gameplay.\n- Red HP, gray armor;\n- Vector map;\n- Beautiful graphics;\n"
+        },
+        "mad_cruel_pack_hud_reticle": {
+          "title": "Red HP, gray armor",
+          "description": "Improved health and armor indicators with red and gray colors for easier status tracking."
+        },
+        "mad_cruel_pack_bigmap": {
+          "title": "Vector map",
+          "description": "Full map for precise navigation through the game world."
+        },
+        "mad_cruel_pack_minimap": {
+          "title": "Minimap",
+          "description": "Convenient minimap for precise navigation through the game world."
+        },
+        "mad_cruel_pack_timecycle": {
+          "title": "Custom time cycles",
+          "description": "Dynamic changes of time of day and weather with smooth transitions."
+        },
+        "mad_cruel_pack_tracer": {
+          "title": "Comfort tracers",
+          "description": "Aesthetic and user-friendly visual weapon tracer effects that improve shooting comfort."
+        },
+        "mad_cruel_pack_optimization": {
+          "title": "Optimization",
+          "description": "Improved performance by removing unnecessary props."
+        },
+        "mad_cruel_pack_crosshair": {
+          "title": "Crosshair",
+          "description": ""
+        },
+        "majestic_pack": {
+          "title": "Majestic",
+          "description": "Visual modpack for comfortable gameplay and accurate map orientation by the Majestic team.",
+          "info": "## Modpack with updated visual style and gameplay\n- 0.3.7 crosshair and cross-style variant for advanced type;\n- Gray maps with terrain, stashes, phones, trash bins and popular labels;\n- Minimaps with animated and static health and armor bars;\n- Street lights: White, Blue, Warm White for realistic night lighting;\n- Dynamic time cycles with smooth transitions of day, night and weather.\n"
+        },
+        "majestic_pack_optimization": {
+          "title": "Optimization",
+          "description": "Improved performance by removing unnecessary props."
+        },
+        "majestic_pack_timecycle": {
+          "title": "Custom time cycles",
+          "description": "Dynamic time cycles with smooth day/night/weather transitions, improved lighting and vignette."
+        },
+        "majestic_pack_comets": {
+          "title": "Bright comets",
+          "description": "Adds falling comets across the sky and map at night, making night scenes more atmospheric and spectacular."
+        },
+        "majestic_pack_crosshair": {
+          "title": "Crosshair",
+          "description": "0.3.7 for simple crosshair type and cross-style for advanced type, for easier aiming."
+        },
+        "majestic_pack_roads": {
+          "title": "Updated roads",
+          "description": "Improved visibility of roads and environment elements at night."
+        },
+        "majestic_pack_tracer": {
+          "title": "Comfort tracers",
+          "description": "Beautiful visual weapon tracer effects that improve shooting comfort."
+        },
+        "majestic_pack_streetlights": {
+          "title": "Streetlights selection",
+          "description": "Choose between different streetlight types to create the desired atmosphere in the city."
+        },
+        "majestic_pack_streetlights_white": {
+          "title": "White streetlights",
+          "description": "Clean white streetlight glow for more neutral and modern night lighting."
+        },
+        "majestic_pack_streetlights_blue": {
+          "title": "Blue streetlights",
+          "description": "Cool blue streetlight glow that gives the city a futuristic and atmospheric look."
+        },
+        "majestic_pack_streetlights_warm_white": {
+          "title": "Warm White streetlights",
+          "description": "Warm white (skin-toned) streetlight glow for cozy and realistic nighttime atmosphere."
+        },
+        "majestic_pack_minimap": {
+          "title": "Minimap selection",
+          "description": "Minimap with animated or static bars showing HP and armor percentage."
+        },
+        "majestic_pack_anim_minimap_v1": {
+          "title": "Animated minimap v1",
+          "description": "Minimap with animated top bars showing HP and armor percentage."
+        },
+        "majestic_pack_static_minimap_v1": {
+          "title": "Static minimap v1",
+          "description": "Static minimap with top bars showing HP and armor percentage."
+        },
+        "majestic_pack_anim_minimap_v2": {
+          "title": "Animated minimap v2",
+          "description": "Minimap with animated bottom bars showing HP and armor percentage."
+        },
+        "majestic_pack_static_minimap_v2": {
+          "title": "Static minimap v2",
+          "description": "Static minimap with bottom bars showing HP and armor percentage."
+        },
+        "majestic_pack_bigmap": {
+          "title": "Map selection",
+          "description": "Maps with terrain, stashes, phones, trash bins and popular labels for easier navigation, or versions without them."
+        },
+        "majestic_pack_bigmap_classic_v1": {
+          "title": "Gray map with stashes",
+          "description": "Gray map with terrain and accurate locations of stashes, phones and trash bins."
+        },
+        "majestic_pack_bigmap_classic_v2": {
+          "title": "Gray map with stashes and labels",
+          "description": "Gray map with terrain, stashes, phones, trash bins and popular labels for easier navigation."
+        },
+        "majestic_pack_bigmap_atlas_v1": {
+          "title": "Atlas map",
+          "description": "Map with atlas-style terrain."
+        },
+        "majestic_pack_bigmap_atlas_v2": {
+          "title": "Atlas map with stashes",
+          "description": "Map with atlas-style terrain and accurate stashes, phones and trash bins."
+        },
+        "majestic_pack_bigmap_atlas_v3": {
+          "title": "Atlas map with stashes and labels",
+          "description": "Map with atlas-style terrain, stashes, phones, trash bins and popular labels for easier navigation."
+        },
+        "majestic_mcl_pack": {
+          "title": "Map with MCL zones",
+          "description": "Maps with MCL zones at different fill levels.",
+          "info": "### Vector map with MCL zones."
+        },
+        "majestic_mcl_maps": {
+          "title": "Map selection",
+          "description": ""
+        },
+        "majestic_mcl_map_50": {
+          "title": "Map with MCL zones 50%",
+          "description": "Map with MCL zones, 50% fill level."
+        },
+        "majestic_mcl_map_100": {
+          "title": "Map with MCL zones 100%",
+          "description": "Map with MCL zones, 100% fill level."
+        },
+        "majestic_mne": {
+          "title": "Majestic Natural Enhanced",
+          "description": "Graphics mod aimed at improving the game's standard visuals.",
+          "info": "Graphics mod aimed at improving the game's standard visuals. It adjusts color balance, lighting and atmospheric effects, making the image more natural and realistic. Suitable for those who want to refresh familiar graphics without drastic changes to the overall style."
+        },
+        "majestic_mlq": {
+          "title": "Majestic La Quartz",
+          "description": "Graphics mod with emphasis on cinematic atmosphere.",
+          "info": "Graphics mod focused on cinematic atmosphere. It uses a muted color palette and stronger shadows, producing a darker and higher-contrast image. Gives the game world a distinctive nighttime, slightly gloomy visual style."
+        },
+        "majestic_core/bigmap": {
+          "title": "Mod core component"
+        },
+        "majestic_core/yadro": {
+          "title": "Mod core component"
+        },
+        "majestic_core/minimap": {
+          "title": "Mod core component"
+        },
+        "majestic_core/hud_reticle": {
+          "title": "Mod core component"
+        },
+        "veh_base_mods_logo_no": {
+          "title": "Disable logos on [RL] transport.",
+          "description": "With this modification, you can disable all logos on vehicles marked [RL]",
+          "info": "With this modification, you can disable all logos on vehicles marked [RL]"
+        },
+        "majestic_pack_aurora": {
+          "title": "Aurora",
+          "description": "Adds an atmospheric optical phenomenon of upper atmosphere layers to the map."
+        },
+        "majestic_ghetto_pack": {
+          "title": "Majestic Ghetto Pack",
+          "description": "A handcrafted visual mod pack focused on the map, interface and effects for dynamic gameplay.",
+          "info": "## Comprehensive visual mod pack in the Ghetto style\n- A set of minimaps with different indicator layouts;\n- Atlas maps with label options and MCL tags;\n- Two time cycles, tracer and reticle variants;\n- Additional effects and optimization components.\n"
+        },
+        "majestic_ghetto_pack_minimap": {
+          "title": "Minimap selection",
+          "description": "Choose a minimap variant with animated or static indicators."
+        },
+        "mjghetto_minimap_anim_up": {
+          "title": "Animated minimap (top)",
+          "description": "Animated HP and armor indicators are positioned at the top."
+        },
+        "mjghetto_minimap_anim_down": {
+          "title": "Animated minimap (bottom)",
+          "description": "Animated HP and armor indicators are positioned at the bottom."
+        },
+        "mjghetto_minimap_staic_up": {
+          "title": "Static minimap (top)",
+          "description": "Static HP and armor indicators are positioned at the top."
+        },
+        "mjghetto_minimap_static_down": {
+          "title": "Static minimap (bottom)",
+          "description": "Static HP and armor indicators are positioned at the bottom."
+        },
+        "majestic_ghetto_pack_bigmap": {
+          "title": "Map selection",
+          "description": "Several Atlas map variants: with text, stashes and MCL markers."
+        },
+        "mjghetto_atlas": {
+          "title": "Atlas map",
+          "description": "Base map in the Atlas style."
+        },
+        "mjghetto_atlas_text": {
+          "title": "Atlas map with text",
+          "description": "Atlas map with additional labels and location names."
+        },
+        "mjghetto_atlas_50mcl_text": {
+          "title": "Atlas map 50% MCL with text",
+          "description": "Atlas map with text and 50% MCL fill."
+        },
+        "mjghetto_atlas_100mcl_text": {
+          "title": "Atlas map 100% MCL with text",
+          "description": "Atlas map with text and 100% MCL fill."
+        },
+        "majestic_ghetto_pack_timecycle": {
+          "title": "Timecycle selection",
+          "description": "Choose a color grading and lighting style for the game world."
+        },
+        "mjghetto_timecycle_gray": {
+          "title": "Timecycle Gray",
+          "description": "A more subdued gray-cold color grading."
+        },
+        "mjghetto_timecycle_polurp": {
+          "title": "Timecycle Polurp",
+          "description": "A high-contrast timecycle with a saturated visual style."
+        },
+        "majestic_ghetto_pack_tracer": {
+          "title": "Tracer selection",
+          "description": "Two variants of visual tracer effects for shooting."
+        },
+        "mjghetto_tracer_v1": {
+          "title": "Tracer V1",
+          "description": "First variant of the visual tracer effect."
+        },
+        "mjghetto_tracer_v2": {
+          "title": "Tracer V2",
+          "description": "Second variant of the visual tracer effect."
+        },
+        "majestic_ghetto_pack_reticle": {
+          "title": "Reticle selection",
+          "description": "Choose one of two reticle options."
+        },
+        "mjghetto_reticle": {
+          "title": "Reticle V1",
+          "description": "Basic reticle option for precise aiming."
+        },
+        "mjghetto_reticle_5": {
+          "title": "Reticle V2",
+          "description": "Alternative reticle option with a different visual style."
+        },
+        "majestic_ghetto_pack_optimization": {
+          "title": "Optimization",
+          "description": "Additional components to improve client performance."
+        },
+        "mjghetto_1stpartoptimize": {
+          "title": "Optimization, part 1",
+          "description": "First optimization module to improve stability and FPS."
+        },
+        "mjghetto_2ndpartoptimize": {
+          "title": "Optimization, part 2",
+          "description": "Second optimization module for overall performance improvement."
+        },
+        "majestic_ghetto_pack_effects": {
+          "title": "Selectable effects",
+          "description": "Choose a variant of visual hit and flash effects."
+        },
+        "mjghetto_whiteeff": {
+          "title": "White Effect",
+          "description": "Bright white visual effects."
+        },
+        "mjghetto_wbeff": {
+          "title": "WB Effect",
+          "description": "Balanced visual effects in a white-gray color scheme."
+        },
+        "mjghetto_hit_noeff": {
+          "title": "No Hit Effect",
+          "description": "Disables hit visual effects."
+        },
+        "majestic_ghetto_pack_world": {
+          "title": "World and environment",
+          "description": "Additional map and environment changes."
+        },
+        "mjghetto_arena": {
+          "title": "Arena",
+          "description": "Modification of the arena and adjacent gameplay zones."
+        },
+        "mjghetto_climbs": {
+          "title": "Climbs",
+          "description": "Additional changes to environmental elements and routes."
+        }
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "version": "Launcher version {version}",
+      "folderOpenFailed": "Failed to open folder. It may not exist yet.",
+      "tabs": {
+        "general": "General",
+        "advanced": "Advanced",
+        "mods": "Modifications",
+        "developer": "Developer"
+      },
+      "developer": {
+        "branch": {
+          "label": "Branch",
+          "search": "Search branches",
+          "use": "Use \"{branch}\"",
+          "invalid": "Invalid branch name"
+        },
+        "cdnToken": {
+          "label": "CDN Token",
+          "placeholder": "Enter token",
+          "copy": "Copy token",
+          "copied": "Token copied",
+          "copyFailed": "Failed to copy token"
+        },
+        "debug": {
+          "label": "Enable debug"
+        },
+        "skipBranchCheck": {
+          "label": "Disable multiplayer files verification"
+        },
+        "skipServerResourcesCheck": {
+          "label": "Disable server resources verification"
+        },
+        "modalsPanel": {
+          "label": "Modal testing panel"
+        }
+      },
+      "general": {
+        "region": {
+          "label": "Region",
+          "description": "Choose a region for connection",
+          "ru": "CIS",
+          "eu": "Global",
+          "test": "Test"
+        },
+        "language": {
+          "label": "Language",
+          "description": "Set the launcher interface and system notifications language"
+        },
+        "volume": {
+          "label": "Interface volume",
+          "description": "Adjust interface sounds and notification volume"
+        },
+        "multiplayerFolder": {
+          "label": "Multiplayer files folder",
+          "description": "Open the folder with installed files and user data",
+          "action": "Open"
+        },
+        "hideAfterBoot": {
+          "label": "Minimize launcher after game start",
+          "description": "Launcher will automatically minimize when starting the game"
+        },
+        "showHidden": {
+          "label": "Show hidden servers",
+          "description": "Display servers hidden from the main projects list"
+        }
+      },
+      "mods": {
+        "enableSupport": {
+          "label": "Enable support for graphical modifications",
+          "description": "Allow usage of custom graphical add-ons and visual improvements"
+        },
+        "skipVersionCheck": {
+          "label": "Disable version check for graphical modifications",
+          "description": "Ignore compatibility check of installed graphical modifications"
+        },
+        "openFolder": {
+          "label": "Open modifications folder",
+          "description": "Go to the folder with installed graphical mods and add-on files",
+          "action": "Open"
+        },
+        "notice": {
+          "folder": "Note: Graphical modifications must be moved to the mods folder because the game directory is not supported.",
+          "supported": "At the moment we support the following mods: ENB, ReShade (Standard or NVE). To install, download the archive from the official website and move files (d3d11.dll or dxgi.dll) and their config files into our folder. You can open it with the button above.",
+          "activate": "To activate mods, enable the \"Enable support for graphical modifications\" option. If this option is disabled, mods will stop loading.",
+          "versionCheck": "The \"Disable version check for graphical modifications\" option is only needed if you want to load an older mod version. However, this is not recommended."
+        }
+      },
+      "advanced": {
+        "changeGta": {
+          "label": "Change GTA V Legacy install location",
+          "description": "Specify a new folder for original game files",
+          "action": "Change",
+          "success": "GTA V folder updated",
+          "errors": {
+            "invalid-input": "Invalid path specified",
+            "not-found": "Folder not found",
+            "no-executable": "Selected folder does not contain GTA5.exe",
+            "corrupted": "GTA V files are corrupted or installation is incomplete",
+            "enhanced-version": "This is GTA V Enhanced: GTA V Legacy is required",
+            "insufficient-disk-space": "Not enough free disk space for installation"
+          },
+          "modal": {
+            "title": "Select GTA V Legacy path",
+            "description": "A licensed copy of Grand Theft Auto V Legacy is required to play on {project}. Select the game path on your computer.",
+            "pathLabel": "Specify game path",
+            "noPath": "Path not specified",
+            "close": "Close"
+          }
+        },
+        "changeDisk": {
+          "label": "Change {project} install location",
+          "description": "Change installation directory for project client and game files",
+          "action": "Change",
+          "success": "Disk changed to {disk}. Server files will be downloaded again on first launch.",
+          "errors": {
+            "invalid-format": "Could not determine disk from selected folder",
+            "disk-not-found": "Disk not found. Connect the device and try again",
+            "disk-not-writable": "Disk is not writable. Try another one",
+            "not-enough-space": "Not enough space to install game files. Free about 40 GB and try again"
+          },
+          "modal": {
+            "title": "Game files",
+            "description": "Select a disk for game files installation:",
+            "diskItem": "Disk {disk}",
+            "diskItemFree": "Disk {disk}: {free} GB free",
+            "required": "About 40 GB free space is required",
+            "notEnoughSpace": "Not enough space on disk {disk}",
+            "continue": "Continue",
+            "close": "Close",
+            "change": "Change"
+          },
+          "migrate": {
+            "title": "Game files transfer",
+            "offerText": "Game files were found on disk {fromDisk} ({size} GB). Launcher will transfer them to disk {toDisk}: no need to download again.",
+            "freeSpace": "Free on disk {disk}: {free} GB",
+            "confirm": "Transfer",
+            "cancel": "Cancel",
+            "progressText": "Do not close launcher until transfer is complete.",
+            "success": "Files transferred successfully, disk changed to {disk}",
+            "cancelled": "Transfer canceled",
+            "error": "Failed to transfer files. Try again",
+            "disk-space": "Not enough space on disk {disk} for transfer: required ~{required} GB, free {free} GB"
+          }
+        },
+        "clearCache": {
+          "label": "Clear backups and temporary files",
+          "description": "Remove temporary data and old launcher backups",
+          "action": "Clear",
+          "success": "Backups and temporary files removed",
+          "confirm": {
+            "title": "File cleanup confirmation",
+            "message": "Cleaning backups and temporary game files is only needed when you have login issues. In other cases it is strongly not recommended. Are you sure you want to clear them?",
+            "confirm": "Yes, clear",
+            "cancel": "Cancel"
+          }
+        },
+        "clearAssetCache": {
+          "label": "Clear image cache",
+          "description": "Reset local cache of images, icons and sounds: they will be downloaded again",
+          "action": "Clear",
+          "success": "Image cache cleared"
+        },
+        "fixPermissions": {
+          "label": "Fix game files access permissions",
+          "description": "Restore correct file permissions for stable client operation",
+          "action": "Fix",
+          "success": "Game files access permissions restored"
+        },
+        "reverify": {
+          "label": "Force game files verification",
+          "description": "Run full file check for errors and corruption",
+          "action": "Verify",
+          "success": "Files will be fully verified on next game launch"
+        },
+        "error": "Operation failed. Try again.",
+        "hardwareAcceleration": {
+          "label": "Hardware acceleration",
+          "description": "Use the GPU to render the interface. Turn it off if the window is black or the launcher is unstable.",
+          "restart": {
+            "title": "Restart required",
+            "message": "The hardware acceleration setting will take effect after restarting the launcher. Restart now?",
+            "confirm": "Restart",
+            "cancel": "Later"
+          }
+        }
+      }
+    },
+    "profile": {
+      "account": "Account",
+      "changeAvatar": "Change avatar",
+      "avatar": {
+        "select": {
+          "title": "Select image",
+          "desc": "Upload a new profile image to display in launcher and project services",
+          "upload": "Upload image"
+        },
+        "crop": {
+          "title": "Image crop"
+        },
+        "success": "Avatar updated",
+        "errors": {
+          "type": "Select an image",
+          "size": "File is too large",
+          "badRequest": "Image was rejected, select another one",
+          "invalidFormat": "Invalid image format",
+          "moderation": "Image did not pass moderation",
+          "rateLimited": "Too many attempts, try again later",
+          "upload": "Failed to upload avatar, try again"
+        }
+      },
+      "logout": "Log out",
+      "cancel": "Cancel",
+      "endAllSessions": "End all sessions",
+      "copied": "Copied",
+      "copyFailed": "Failed to copy",
+      "tabs": {
+        "statistics": "Personal account",
+        "security": "Security",
+        "devices": "Devices",
+        "history": "Login history"
+      },
+      "security": {
+        "email": {
+          "label": "Email",
+          "description": "Used for account sign-in, access recovery and notifications"
+        },
+        "password": {
+          "label": "Password",
+          "description": "Change current password to improve account security"
+        },
+        "twoFa": {
+          "label": "Google Authenticator",
+          "description": "Configure two-factor authentication with Google Authenticator",
+          "enable": "Enable",
+          "disable": "Disable",
+          "statusOn": "Two-factor authentication is enabled",
+          "statusOff": "Two-factor authentication is disabled"
+        }
+      },
+      "email": {
+        "title": "Change email",
+        "description": "Change linked email address for sign-in and notifications",
+        "password": "Password",
+        "new": "New email",
+        "placeholder": "example{'@'}gmail.com",
+        "submit": "Change",
+        "confirm": "Confirm",
+        "codeDescription": "Enter the code sent to {email}",
+        "codeSent": "Code sent to {email}",
+        "success": "Email changed"
+      },
+      "password": {
+        "title": "Change password",
+        "description": "Change password to improve account security",
+        "new": "New password",
+        "repeat": "Repeat new password",
+        "placeholder": "Enter password",
+        "matchRule": "Passwords match",
+        "submit": "Change",
+        "confirm": "Confirm",
+        "totpPrompt": "Enter 6-digit code from authenticator app",
+        "codeSentTo": "Verification code sent to {email}",
+        "codeSent": "Verification code sent to your email",
+        "codeResent": "Code resent",
+        "success": "Password changed"
+      },
+      "twoFa": {
+        "enableTitle": "Google Authenticator",
+        "enableDescription": "Set up two-factor authentication via Google Authenticator",
+        "downloadAppTitle": "Download app",
+        "downloadAppDescription": "Download and install Google Authenticator on your phone or tablet.",
+        "scanTitle": "Scan QR code",
+        "manualCode": "Manual entry code:",
+        "confirmTitle": "Confirm key",
+        "confirmHint": "Enter generated 6-digit verification code",
+        "activate": "Activate",
+        "enabledSuccess": "Two-factor authentication enabled",
+        "backupTitle": "Backup codes",
+        "backupDescription": "Store these codes in a safe place. Each code can be used only once if you lose access to your authenticator app.",
+        "copyCodes": "Copy",
+        "done": "Done",
+        "disableTitle": "Disable authentication",
+        "disableDescription": "To disable 2FA, enter your password and authentication code or backup code.",
+        "currentPassword": "Current password",
+        "disableCodeHint": "Enter authentication code or backup code",
+        "codePlaceholder": "Verification code",
+        "disable": "Disable",
+        "disabledSuccess": "Two-factor authentication disabled"
+      },
+      "devices": {
+        "description": "This list shows all devices signed into your account. You can sign out from each device separately or from all at once.",
+        "current": "Current device",
+        "others": "Other devices",
+        "trusted": "Trusted devices",
+        "foreign": "Other people's devices",
+        "unknownDevice": "Unknown device",
+        "unknownLocation": "Unknown location",
+        "justNow": "just now",
+        "empty": "No active sessions",
+        "error": "Failed to load devices"
+      },
+      "history": {
+        "description": "Login history shows when and where your account was accessed. If you suspect unauthorized access, you can stop this activity anytime and change your password.",
+        "unknownLocation": "Unknown location",
+        "empty": "Login history is empty",
+        "error": "Failed to load login history"
+      },
+      "endSession": {
+        "titleOne": "End session",
+        "titleAll": "End all sessions",
+        "confirmOne": "Are you sure you want to end this session? This device will be signed out.",
+        "confirmAll": "Are you sure you want to end all other sessions? All other devices will be signed out.",
+        "submit": "End",
+        "successOne": "Session ended",
+        "successAll": "Sessions ended"
+      },
+      "errors": {
+        "network": "Connection issue. Check internet and try again",
+        "invalidPassword": "Invalid password",
+        "invalidCode": "Invalid code",
+        "codeExpired": "Verification code expired",
+        "emailTaken": "This email is already in use",
+        "rateLimited": "Too many attempts. Try again later",
+        "generic": "Operation failed. Try again."
+      }
+    },
+    "migration": {
+      "title": "Data migration",
+      "text": "We found data from a previous version of the launcher. It needs to be migrated — without this, installed mods will be lost and the game files will have to be downloaded again.",
+      "files": "Files: {count}, size: {size}",
+      "progressText": "Transferring files. Do not close the launcher.",
+      "confirm": "Migrate",
+      "retry": "Retry",
+      "failed": "Migration failed. Check available disk space and try again.",
+      "resumeText": "Previous migration was interrupted. We'll resume from where it left off.",
+      "resume": "Resume",
+      "doneTitle": "Migration completed",
+      "doneText": "Data has been migrated. Installed mods are activated, game files are in place — you don't need to download anything again.",
+      "removeLegacy": "Remove old launcher files and free {size}",
+      "continue": "Continue"
+    }
+  }
+}

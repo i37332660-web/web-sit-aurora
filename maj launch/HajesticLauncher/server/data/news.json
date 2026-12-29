@@ -1,0 +1,105 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "project": "majestic",
+      "region": "ru",
+      "title": "Обновление 1.42 — новая система работы",
+      "previewUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/1.webp",
+      "bannerUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/2.webp",
+      "content": "## Что нового\n\nДобавлена новая система работы, переработан транспорт и исправлено более 60 багов.\n\n- Новые рабочие места в порту\n- Переработанный интерфейс инвентаря\n- Исправления производительности",
+      "publishedAt": "2026-08-17T08:45:18.120Z",
+      "tags": [
+        "update"
+      ],
+      "stats": {
+        "likes": 1204,
+        "views": 15320
+      },
+      "attachments": []
+    },
+    {
+      "id": 2,
+      "project": "majestic",
+      "region": "ru",
+      "title": "Технические работы 12 августа",
+      "previewUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/3.webp",
+      "bannerUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/4.webp",
+      "content": "12 августа с 04:00 до 08:00 МСК сервера будут недоступны.",
+      "publishedAt": "2026-08-14T08:45:18.120Z",
+      "tags": [
+        "important"
+      ],
+      "stats": {
+        "likes": 88,
+        "views": 4120
+      },
+      "attachments": []
+    },
+    {
+      "id": 3,
+      "project": "majestic",
+      "region": "ru",
+      "title": "Летний ивент: Сезон пляжей",
+      "previewUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/5.webp",
+      "bannerUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/ro/1.webp",
+      "content": "Летний ивент уже в игре! Собирайте ракушки и обменивайте их на награды.",
+      "publishedAt": "2026-08-10T08:45:18.120Z",
+      "tags": [],
+      "stats": {
+        "likes": 640,
+        "views": 9800
+      },
+      "attachments": [
+        {
+          "type": "image",
+          "items": [
+            {
+              "url": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/ro/2.webp"
+            },
+            {
+              "url": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/1.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "project": "ro",
+      "region": "ru",
+      "title": "Россия Онлайн: открытие второго сервера",
+      "previewUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/2.webp",
+      "bannerUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/3.webp",
+      "content": "Второй сервер уже открыт. Переносите персонажей и занимайте лучшие места.",
+      "publishedAt": "2026-08-18T08:45:18.120Z",
+      "tags": [
+        "important"
+      ],
+      "stats": {
+        "likes": 512,
+        "views": 8300
+      },
+      "attachments": []
+    },
+    {
+      "id": 5,
+      "project": "ro",
+      "region": "ru",
+      "title": "Обновление транспорта и новые работы",
+      "previewUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/4.webp",
+      "bannerUrl": "http://127.0.0.1:8080/cdn/public/master/static/img/launcher/auth/majestic/5.webp",
+      "content": "Добавлено 18 новых автомобилей и три профессии.",
+      "publishedAt": "2026-08-15T08:45:18.120Z",
+      "tags": [
+        "update"
+      ],
+      "stats": {
+        "likes": 301,
+        "views": 5400
+      },
+      "attachments": []
+    }
+  ],
+  "likes": {}
+}

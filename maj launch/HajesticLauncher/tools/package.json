@@ -1,0 +1,16 @@
+{
+  "name": "majestic-launcher-recovery-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rebuilds src/ from the compiled bundles in old/out/",
+  "type": "module",
+  "scripts": {
+    "rebuild": "node rebuild.mjs",
+    "assets": "node fetch-assets.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.18.0",
+    "acorn-walk": "^8.3.5"
+  }
+}

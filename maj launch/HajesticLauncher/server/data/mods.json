@@ -1,0 +1,646 @@
+{
+  "mods": [
+    {
+      "id": "fl_minimap",
+      "category": "bigmaps",
+      "unsupportedMods": [
+        "bigmaps"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/5.webp"
+        },
+        {
+          "id": 6,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/6.webp"
+        },
+        {
+          "id": 7,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap/images/7.webp"
+        }
+      ],
+      "author": {
+        "name": "Logan Fletcher",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/loganfletcher"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/fletcher"
+          },
+          {
+            "id": "youtube",
+            "url": "https://youtube.com/c/LoganFletcher"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "fl_minimap_variant",
+          "imgUrl": null,
+          "mods": [
+            {
+              "id": "fl_minimap_1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_1/images/1.webp"
+            },
+            {
+              "id": "fl_minimap_2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_2/images/1.webp"
+            },
+            {
+              "id": "fl_minimap_3",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_3/images/1.webp"
+            },
+            {
+              "id": "fl_minimap_4",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_4/images/1.webp"
+            },
+            {
+              "id": "fl_minimap_5",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_5/images/1.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fl_minimap_cyber",
+      "category": "bigmaps",
+      "unsupportedMods": [
+        "bigmaps"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/5.webp"
+        },
+        {
+          "id": 6,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/6.webp"
+        },
+        {
+          "id": 7,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/7.webp"
+        },
+        {
+          "id": 8,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/8.webp"
+        },
+        {
+          "id": 9,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber/images/9.webp"
+        }
+      ],
+      "author": {
+        "name": "Logan Fletcher",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/loganfletcher"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/fletcher"
+          },
+          {
+            "id": "youtube",
+            "url": "https://youtube.com/c/LoganFletcher"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "fl_minimap_cyber_variant",
+          "imgUrl": null,
+          "mods": [
+            {
+              "id": "fl_minimap_cyber_1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber_1/images/1.webp"
+            },
+            {
+              "id": "fl_minimap_cyber_2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/fl_minimap_cyber_2/images/1.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "majestic_pack",
+      "category": "packs",
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/5.webp"
+        },
+        {
+          "id": 6,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/6.webp"
+        },
+        {
+          "id": 7,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/7.webp"
+        },
+        {
+          "id": 8,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/8.webp"
+        },
+        {
+          "id": 9,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/9.webp"
+        },
+        {
+          "id": 10,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack/images/10.webp"
+        }
+      ],
+      "author": {
+        "name": "Majestic",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/majestic"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/majestic"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@MajesticRPRU"
+          },
+          {
+            "id": "vk",
+            "url": "https://vk.com/majestic"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "majestic_pack_minimap",
+          "imgUrl": null,
+          "unsupportedMods": [
+            "mad_cruel_pack_minimap"
+          ],
+          "mods": [
+            {
+              "id": "majestic_pack_anim_minimap_v1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_anim_minimap_v1/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_static_minimap_v1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_static_minimap_v1/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_anim_minimap_v2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_anim_minimap_v2/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_static_minimap_v2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_static_minimap_v2/images/1.webp"
+            }
+          ]
+        },
+        {
+          "id": "majestic_pack_bigmap",
+          "imgUrl": null,
+          "unsupportedMods": [
+            "bigmaps",
+            "mad_cruel_pack_bigmap"
+          ],
+          "mods": [
+            {
+              "id": "majestic_pack_bigmap_classic_v1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_bigmap_classic_v1/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_bigmap_classic_v2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_bigmap_classic_v2/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_bigmap_atlas_v1",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_bigmap_atlas_v1/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_bigmap_atlas_v2",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_bigmap_atlas_v2/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_bigmap_atlas_v3",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_bigmap_atlas_v3/images/1.webp"
+            }
+          ]
+        },
+        {
+          "id": "majestic_pack_streetlights",
+          "imgUrl": null,
+          "mods": [
+            {
+              "id": "majestic_pack_streetlights_blue",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_streetlights_blue/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_streetlights_warm_white",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_streetlights_warm_white/images/1.webp"
+            },
+            {
+              "id": "majestic_pack_streetlights_white",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_streetlights_white/images/1.webp"
+            }
+          ]
+        },
+        {
+          "id": "majestic_pack_timecycle",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_timecycle/images/1.webp",
+          "unsupportedMods": [
+            "mad_cruel_pack_timecycle",
+            "timecycles"
+          ],
+          "mods": []
+        },
+        {
+          "id": "majestic_pack_roads",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_roads/images/1.webp",
+          "mods": []
+        },
+        {
+          "id": "majestic_pack_crosshair",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_crosshair/images/1.webp",
+          "mods": []
+        },
+        {
+          "id": "majestic_pack_comets",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_comets/images/1.webp",
+          "mods": []
+        },
+        {
+          "id": "majestic_pack_aurora",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_pack_aurora/images/1.webp",
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": "mad_cruel_pack",
+      "category": "packs",
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/5.webp"
+        },
+        {
+          "id": 6,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack/images/6.webp"
+        }
+      ],
+      "author": {
+        "name": "MAD x CRUEL",
+        "social": [
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@Madgta5rp"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@Cruelgta5rp"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "mad_cruel_pack_bigmap",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack_bigmap/images/1.webp",
+          "unsupportedMods": [
+            "bigmaps",
+            "majestic_pack_bigmap"
+          ],
+          "mods": []
+        },
+        {
+          "id": "mad_cruel_pack_minimap",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack_minimap/images/1.webp",
+          "unsupportedMods": [
+            "majestic_pack_anim_minimap_v1",
+            "majestic_pack_static_minimap_v1",
+            "majestic_pack_anim_minimap_v2",
+            "majestic_pack_static_minimap_v2"
+          ],
+          "mods": []
+        },
+        {
+          "id": "mad_cruel_pack_timecycle",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack_timecycle/images/1.webp",
+          "unsupportedMods": [
+            "majestic_pack_timecycle",
+            "timecycles"
+          ],
+          "mods": []
+        },
+        {
+          "id": "mad_cruel_pack_crosshair",
+          "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/mad_cruel_pack_crosshair/images/1.webp",
+          "unsupportedMods": [
+            "majestic_pack_crosshair"
+          ],
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": "majestic_mcl_pack",
+      "category": "bigmaps",
+      "unsupportedMods": [
+        "bigmaps"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mcl_map_50/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mcl_map_100/images/1.webp"
+        }
+      ],
+      "author": {
+        "name": "Majestic",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/majestic"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/majestic"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@MajesticRPRU"
+          },
+          {
+            "id": "vk",
+            "url": "https://vk.com/majestic"
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "majestic_mcl_maps",
+          "imgUrl": null,
+          "unsupportedMods": [
+            "maps"
+          ],
+          "mods": [
+            {
+              "id": "majestic_mcl_map_50",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mcl_map_50/images/1.webp"
+            },
+            {
+              "id": "majestic_mcl_map_100",
+              "imgUrl": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mcl_map_100/images/1.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "majestic_mne",
+      "category": "timecycles",
+      "unsupportedMods": [
+        "timecycles",
+        "mad_cruel_pack_timecycle",
+        "majestic_pack_timecycle"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mne/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mne/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mne/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mne/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mne/images/5.webp"
+        }
+      ],
+      "author": {
+        "name": "Majestic",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/majestic"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/majestic"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@MajesticRPRU"
+          },
+          {
+            "id": "vk",
+            "url": "https://vk.com/majestic"
+          }
+        ]
+      },
+      "parameters": []
+    },
+    {
+      "id": "majestic_mlq",
+      "category": "timecycles",
+      "unsupportedMods": [
+        "timecycles",
+        "mad_cruel_pack_timecycle",
+        "majestic_pack_timecycle"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mlq/images/1.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mlq/images/2.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mlq/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/majestic_mlq/images/4.webp"
+        }
+      ],
+      "author": {
+        "name": "Majestic",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/majestic"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/majestic"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@MajesticRPRU"
+          },
+          {
+            "id": "vk",
+            "url": "https://vk.com/majestic"
+          }
+        ]
+      },
+      "parameters": []
+    },
+    {
+      "id": "veh_base_mods_logo_no",
+      "category": "vehicles",
+      "unsupportedMods": [
+        "vehicles"
+      ],
+      "imgs": [
+        {
+          "id": 1,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/veh_base_mods_logo_no/images/2.webp"
+        },
+        {
+          "id": 2,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/veh_base_mods_logo_no/images/1.webp"
+        },
+        {
+          "id": 3,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/veh_base_mods_logo_no/images/3.webp"
+        },
+        {
+          "id": 4,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/veh_base_mods_logo_no/images/4.webp"
+        },
+        {
+          "id": 5,
+          "url": "https://cdn.majestic-files.net/multiplayer/mods/latest/veh_base_mods_logo_no/images/5.webp"
+        }
+      ],
+      "author": {
+        "name": "Majestic",
+        "social": [
+          {
+            "id": "telegram",
+            "url": "https://t.me/majestic"
+          },
+          {
+            "id": "discord",
+            "url": "https://discord.gg/majestic"
+          },
+          {
+            "id": "youtube",
+            "url": "https://www.youtube.com/@MajesticRPRU"
+          },
+          {
+            "id": "vk",
+            "url": "https://vk.com/majestic"
+          }
+        ]
+      },
+      "parameters": []
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "packs"
+    },
+    {
+      "id": 2,
+      "name": "bigmaps"
+    },
+    {
+      "id": 3,
+      "name": "timecycles"
+    },
+    {
+      "id": 4,
+      "name": "vehicles"
+    }
+  ],
+  "reactions": {}
+}

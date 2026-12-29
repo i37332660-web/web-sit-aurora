@@ -1,0 +1,596 @@
+{
+  "servers": [
+    {
+      "id": "mcl",
+      "benefitId": "W1fS6",
+      "name": "MCL",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/mcl",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "showInWebsite": false,
+        "showInLauncher": true,
+        "showInMasterlist": true,
+        "advantages": {
+          "seasonPassMultiplier": 1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1",
+      "players": 1,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "ru1",
+      "benefitId": "vDRKV",
+      "name": "New York",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/newyork",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 938,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "ru10",
+      "benefitId": "TpMif",
+      "name": "Washington",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/washington",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 849,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "ru11",
+      "benefitId": "W7V3_",
+      "name": "Dallas",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/dallas",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 812,
+      "queuedPlayers": 2,
+      "status": true
+    },
+    {
+      "id": "ru12",
+      "benefitId": "sJ8xK",
+      "name": "Boston",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/boston",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 1150,
+      "queuedPlayers": 3,
+      "status": true
+    },
+    {
+      "id": "ru13",
+      "benefitId": "kw6uC",
+      "name": "Houston",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/houston",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "forBeginners": true,
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": true,
+      "forBeginnersSite": true,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 680,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru14",
+      "benefitId": "_ly21",
+      "name": "Seattle",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/seattle",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 665,
+      "queuedPlayers": 2,
+      "status": true
+    },
+    {
+      "id": "ru15",
+      "benefitId": "LaZ1p",
+      "name": "Phoenix",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/phoenix",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1",
+      "players": 1910,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru16",
+      "benefitId": "CQeOl",
+      "name": "Denver",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/denver",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.1",
+      "players": 882,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "ru17",
+      "benefitId": "lCTbf",
+      "name": "Portland",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/portland",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1",
+      "players": 1797,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru18",
+      "benefitId": "ZCna6",
+      "name": "Orlando",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/orlando",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "showInWebsite": true,
+        "showInLauncher": true,
+        "showInMasterlist": true,
+        "advantages": {
+          "seasonPassMultiplier": 1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1",
+      "players": 2069,
+      "queuedPlayers": 5,
+      "status": true
+    },
+    {
+      "id": "ru19",
+      "benefitId": "5o2Jr",
+      "name": "Memphis",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/memphis",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "showInWebsite": true,
+        "showInLauncher": true,
+        "showInMasterlist": true,
+        "advantages": {
+          "seasonPassMultiplier": 1
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "no",
+      "seasonPassMultiplier": "1",
+      "players": 2519,
+      "queuedPlayers": 2,
+      "status": true
+    },
+    {
+      "id": "ru2",
+      "benefitId": "HHZik",
+      "name": "Detroit",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/detroit",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 987,
+      "queuedPlayers": 5,
+      "status": true
+    },
+    {
+      "id": "ru3",
+      "benefitId": "wBnPf",
+      "name": "Chicago",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/chicago",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 944,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru4",
+      "benefitId": "8fydU",
+      "name": "San Francisco",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/sanfrancisco",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 1027,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru5",
+      "benefitId": "zYsNC",
+      "name": "Atlanta",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/atlanta",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 872,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "ru6",
+      "benefitId": "5hHFF",
+      "name": "San Diego",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/sandiego",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 941,
+      "queuedPlayers": 2,
+      "status": true
+    },
+    {
+      "id": "ru7",
+      "benefitId": "DDquR",
+      "name": "Los Angeles",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/losangeles",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 959,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru8",
+      "benefitId": "Hu_Rf",
+      "name": "Miami",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/miami",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 859,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ru9",
+      "benefitId": "HzlzM",
+      "name": "Las Vegas",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/lasvegas",
+      "region": "ru",
+      "project": "majestic",
+      "country": "ru",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 839,
+      "queuedPlayers": 2,
+      "status": true
+    },
+    {
+      "id": "ro1",
+      "benefitId": "MVlTP",
+      "name": "Арбатский",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/arbatsky",
+      "region": "ru",
+      "project": "russiaonline",
+      "country": "ru",
+      "extras": {
+        "project": "ro",
+        "showInWebsite": false,
+        "showInLauncher": true,
+        "showInMasterlist": false,
+        "advantages": {
+          "seasonPassMultiplier": 1
+        }
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": true,
+      "isRegOpened": "no",
+      "seasonPassMultiplier": "1",
+      "players": 1,
+      "queuedPlayers": 1,
+      "status": true
+    },
+    {
+      "id": "ro2",
+      "benefitId": "0CQak",
+      "name": "Тверской",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/tverskoy",
+      "region": "ru",
+      "project": "russiaonline",
+      "country": "ru",
+      "extras": {
+        "project": "ro",
+        "showInWebsite": false,
+        "showInLauncher": true,
+        "showInMasterlist": false,
+        "advantages": {
+          "seasonPassMultiplier": 1
+        }
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": true,
+      "isRegOpened": "no",
+      "seasonPassMultiplier": "1",
+      "players": 0,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "de1",
+      "benefitId": "F9v2X",
+      "name": "Berlin",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/berlin",
+      "region": "eu",
+      "project": "majestic",
+      "country": "de",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 137,
+      "queuedPlayers": 0,
+      "status": true
+    },
+    {
+      "id": "pl1",
+      "benefitId": "JvQlA",
+      "name": "Warsaw",
+      "branch": "release",
+      "ip": "api.majestic-files.net:443/join/warsaw",
+      "region": "eu",
+      "project": "majestic",
+      "country": "pl",
+      "extras": {
+        "advantages": {
+          "seasonPassMultiplier": 1.15
+        },
+        "project": "majestic"
+      },
+      "forBeginnersLauncher": false,
+      "forBeginnersSite": false,
+      "techWorks": false,
+      "isRegOpened": "yes",
+      "seasonPassMultiplier": "1.15",
+      "players": 343,
+      "queuedPlayers": 0,
+      "status": true
+    }
+  ]
+}

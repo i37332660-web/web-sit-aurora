@@ -1,0 +1,46 @@
+appId: com.majestic-rp.launcher
+productName: Majestic Launcher
+directories:
+  buildResources: build
+  output: dist
+extraResources:
+  # `resolveAppIconPath()` reads resources/icon.ico when packaged
+  - from: build/icon.ico
+    to: icon.ico
+  - from: resources/icons
+    to: icons
+files:
+  - '!**/.vscode/*'
+  - '!native/*'
+  - '!screenshots/*'
+  - '!src/*'
+  - '!server/*'
+  - '!old/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintrc,.prettierrc,tsconfig.json,tsconfig.*.json}'
+asarUnpack:
+  - resources/**
+  - '**/*.node'
+win:
+  icon: build/icon.ico
+  # This machine cannot create the macOS symlinks inside electron-builder's
+  # winCodeSign bundle without elevation, so signing/rcedit is done separately
+  # (see tools/stamp-exe.mjs).
+  signAndEditExecutable: false
+  executableName: MajesticLauncher
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+protocols:
+  - name: Majestic RP
+    schemes:
+      - majesticrp
+publish:
+  provider: generic
+  url: https://cdn.majestic-files.net/launcher/updates

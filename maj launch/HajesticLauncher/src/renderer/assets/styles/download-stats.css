@@ -1,0 +1,17 @@
+@keyframes ui-progress-filler-5dac5277  {
+  from  {
+    transform: translateX(-102%);
+  }
+  to  {
+    transform: translateX(202%);
+  }
+}
+
+@keyframes ui-progress-slide-5dac5277  {
+  0%  {
+    left: -35%;
+  }
+  100%  {
+    left: 100%;
+  }
+}
