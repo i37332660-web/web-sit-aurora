@@ -66,18 +66,16 @@ const viewState = computed(() => {
 async function onPlay(server) {
   if (!isPlayable(server)) return;
 
-  // RU1 (the Berlin entry in the existing server list) uses FiveM.
-  // Keep the existing server row and its Play button as the only launch entry.
-  if (/^(berlin|берлин)(?:$|[\s_-])/i.test(server.name)) {
-    // Use the address saved in Settings > Developer. The masterlist IP
-    // is not guaranteed to be a FiveM host:port endpoint.
-    const result = await window.api.fivem.launch();
+  // RU1 uses FiveM. Keep the saved host:port from Developer settings.
+  if (/^(berlin|берлин)(?:$|[\\s_-])/i.test(server.name)) {
+    try {
+      const result = await window.api.fivem.launch();
       const messages = {
         launched: "FiveM запускается. Подключаемся к RU1.",
         "install-required": "Не найден FiveM. Открыл официальный сайт — установи клиент и нажми «Играть» ещё раз.",
         "needs-auth": "Сначала войди в аккаунт Aurora RP.",
         "needs-gta": "Не найдена подходящая GTA V Legacy. Проверь путь к игре в настройках.",
-        "server-not-configured": "Не удалось определить адрес RU1 из списка серверов.",
+        "server-not-configured": "Не задан адрес RU1. Проверь IP:порт во вкладке Разработчик.",
         busy: "Запуск FiveM уже выполняется.",
         "unsupported-platform": "Запуск FiveM доступен только в Windows.",
         failed: "Не удалось запустить FiveM. Проверь установку клиента."
