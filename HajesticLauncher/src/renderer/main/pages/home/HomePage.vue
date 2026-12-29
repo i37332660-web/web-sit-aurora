@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { isInternalChannel } from "../../../../shared/env/releaseChannel";
 import UiEmptyState from "../../../components/ui/UiEmptyState.vue";
@@ -61,6 +61,68 @@ const viewState = computed(() => {
   if (categories.isEmpty.value) return "empty";
   return "content";
 });
+
+const fivemStatus = ref(null);
+const fivemAddress = ref("");
+const fivemBusy = ref(false);
+const fivemMessage = ref("");
+async function refreshFiveMStatus() {
+  try {
+    const status = await window.api.fivem.getStatus();
+    fivemStatus.value = status;
+    fivemAddress.value = status.serverAddress;
+  } catch {
+    fivemMessage.value = "Не удалось проверить FiveM.";
+  }
+}
+onMounted(() => {
+  void refreshFiveMStatus();
+});
+async function saveFiveMAddress() {
+  const address = fivemAddress.value.trim();
+  if (!address) {
+    fivemMessage.value = "Введи публичный адрес сервера, например play.example.com:30120.";
+    return false;
+  }
+  try {
+    const result = await window.api.fivem.setServerAddress(address);
+    fivemMessage.value = result.message;
+    if (result.ok) await refreshFiveMStatus();
+    return result.ok;
+  } catch {
+    fivemMessage.value = "Не удалось сохранить адрес сервера.";
+    return false;
+  }
+}
+async function onPlayAurora() {
+  if (fivemBusy.value) return;
+  if (!fivemStatus.value?.serverConfigured) {
+    const saved = await saveFiveMAddress();
+    if (!saved) return;
+  }
+  fivemBusy.value = true;
+  fivemMessage.value = "";
+  try {
+    const result = await window.api.fivem.launch();
+    const messages = {
+      launched: "FiveM запускается. Подключаемся к Aurora RP.",
+      "install-required": "Открыл официальный сайт FiveM. Установи клиент, затем нажми «Играть» ещё раз.",
+      "needs-auth": "Сначала войди в свой аккаунт Aurora RP.",
+      "needs-gta": "Не найдена подходящая GTA V Legacy. Укажи папку GTA V в настройках лаунчера.",
+      "server-not-configured": "Укажи публичный адрес сервера Aurora RP.",
+      busy: "Запуск FiveM уже выполняется.",
+      "unsupported-platform": "Запуск FiveM доступен только в Windows.",
+      failed: "Не удалось запустить FiveM. Проверь установку клиента."
+    };
+    fivemMessage.value = messages[result.status] || "Не удалось запустить FiveM.";
+    await refreshFiveMStatus();
+  } catch {
+    fivemMessage.value = "Ошибка запуска FiveM. Подробности смотри в логах лаунчера.";
+  } finally {
+    fivemBusy.value = false;
+  }
+}
+
 async function onPlay(server) {
   if (!isPlayable(server)) return;
   const started = await gameStore.launch({
@@ -78,7 +140,30 @@ async function onPlay(server) {
   <div class="home-root">
     <main class="home">
       <section class="left">
-        <div class="aurora-welcome"><strong class="welcome-wordmark">AURORA <i>RP</i></strong><span>Информация об онлайн скоро появится</span></div>
+        <div class="aurora-welcome">
+          <div class="aurora-welcome__copy">
+            <strong class="welcome-wordmark">AURORA <i>RP</i></strong>
+            <span>Твой сервер. Твоя игра.</span>
+          </div>
+          <div class="aurora-welcome__actions">
+            <div v-if="fivemStatus && !fivemStatus.serverConfigured" class="aurora-server-config">
+              <input
+                v-model="fivemAddress"
+                class="aurora-server-config__input"
+                type="text"
+                maxlength="255"
+                placeholder="Публичный IP или домен:30120"
+                aria-label="Адрес сервера Aurora RP"
+                @keyup.enter="saveFiveMAddress"
+              />
+              <button class="aurora-server-config__save" type="button" @click="saveFiveMAddress">Сохранить</button>
+            </div>
+            <button class="aurora-play-button" type="button" :disabled="fivemBusy" @click="onPlayAurora">
+              {{ fivemBusy ? "ЗАПУСК..." : "ИГРАТЬ" }}
+            </button>
+            <span v-if="fivemMessage" class="aurora-fivem-message">{{ fivemMessage }}</span>
+          </div>
+        </div>
         <Transition name="project-swap" mode="out-in">
           <div ref="scrollAreaRef" :key="projectStore.current ?? 'none'" class="scroll-area">
             <Transition name="list-fade" mode="out-in">
@@ -142,6 +227,79 @@ async function onPlay(server) {
 
 <style scoped>
 .aurora-welcome {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(104,213,255,.16), rgba(155,140,255,.04));
+}
+.aurora-welcome__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.aurora-welcome__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.aurora-server-config {
+  display: flex;
+  gap: 5px;
+}
+.aurora-server-config__input {
+  width: 190px;
+  min-width: 0;
+  padding: 7px 9px;
+  color: #f4f8fc;
+  background: rgba(5, 14, 24, .65);
+  border: 1px solid rgba(104, 213, 255, .28);
+  border-radius: 6px;
+  outline: none;
+  font-size: 11px;
+}
+.aurora-server-config__save,
+.aurora-play-button {
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 800;
+}
+.aurora-server-config__save {
+  padding: 7px 9px;
+  color: #d9f5ff;
+  background: rgba(104, 213, 255, .18);
+  font-size: 10px;
+}
+.aurora-play-button {
+  min-width: 126px;
+  padding: 10px 22px;
+  color: #07131d;
+  background: #68d5ff;
+  box-shadow: 0 3px 14px rgba(104, 213, 255, .2);
+  font-size: 12px;
+  letter-spacing: .8px;
+}
+.aurora-play-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+.aurora-fivem-message {
+  max-width: 270px;
+  color: var(--white-600);
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: right;
+}
+
   display: flex;
   flex-direction: column;
   justify-content: center;
