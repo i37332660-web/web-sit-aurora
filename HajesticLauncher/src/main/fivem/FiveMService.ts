@@ -117,8 +117,8 @@ export class FiveMService {
 
 function isValidServerAddress(value: string) {
   if (typeof value !== "string" || value.length < 3 || value.length > 255) return false;
-  const ipv6 = value.match(/^\\[([0-9a-f:]+)\\]:(\\d{1,5})$/i);
-  const hostPort = value.match(/^([a-z0-9.-]+):(\\d{1,5})$/i);
+  const ipv6 = value.match(/^\[([0-9a-f:]+)\]:(\d{1,5})$/i);
+  const hostPort = value.match(/^([a-z0-9.-]+):(\d{1,5})$/i);
   const match = ipv6 || hostPort;
   if (!match) return false;
   const host = match[1];
