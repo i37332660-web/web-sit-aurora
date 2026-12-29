@@ -303,6 +303,7 @@ function sendAuthCode(mailer, mailFrom, to, subject, code, intro) {
 function createAuth({ app, db, mailer, mailFrom }) {
   const { rateLimit } = require("express-rate-limit");
   const registrationLimit = rateLimit({windowMs:15*60*1000,limit:5,standardHeaders:true,legacyHeaders:false,message:{message:"Слишком много попыток. Попробуй позже."}});
+  const availabilityLimit = rateLimit({windowMs:15*60*1000,limit:40,standardHeaders:true,legacyHeaders:false,message:{message:"Слишком много проверок. Попробуй позже."}});
   const loginLimit = rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:true,legacyHeaders:false,message:{message:"Слишком много попыток входа. Попробуй позже."}});
   const codeLimit = rateLimit({windowMs:15*60*1000,limit:8,standardHeaders:true,legacyHeaders:false,message:{message:"Слишком много запросов кода. Попробуй позже."}});
   const challenges = new Map();
@@ -336,6 +337,16 @@ function createAuth({ app, db, mailer, mailFrom }) {
       console.error("Session error:",error.message);
       res.status(500).json({message:"Не удалось получить сессию."});
     }
+  });
+
+  app.post("/api/register/check-availability",availabilityLimit,requireCsrf,async (req,res) => {
+    try {
+      const body=req.body||{},login=typeof body.login==="string"?body.login.trim():"",email=typeof body.email==="string"?body.email.trim():"";
+      let loginAvailable=true,emailAvailable=true;
+      if(login){if(!validUsername(login))loginAvailable=false;else{const found=await db.query("SELECT 1 FROM users WHERE username_normalized=$1 LIMIT 1",[normalize(login)]);loginAvailable=!found.rowCount;}}
+      if(email){if(!validEmail(email))emailAvailable=false;else{const found=await db.query("SELECT 1 FROM users WHERE email_normalized=$1 LIMIT 1",[normalize(email)]);emailAvailable=!found.rowCount;}}
+      res.set("Cache-Control","no-store");res.json({loginAvailable,emailAvailable});
+    }catch(error){console.error("Registration availability error:",error.message);res.status(500).json({message:"Не удалось проверить доступность логина и почты."});}
   });
 
   app.post("/api/register",registrationLimit,requireCsrf,async (req,res) => {

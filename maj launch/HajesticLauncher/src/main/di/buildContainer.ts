@@ -5,6 +5,7 @@ import { app } from "electron";
 import { assetCacheDir } from "../assets/assetCache";
 import { makeLauncherIconLoader } from "../assets/launcherIcon";
 import { AuthService } from "../auth/AuthService";
+import { AuroraAuthClient } from "../auth/AuroraAuthClient";
 import { TokenStore } from "../auth/TokenStore";
 import { BackupService } from "../backup/BackupService";
 import { CrashService } from "../crash/CrashService";
@@ -147,12 +148,11 @@ export function buildContainer() {
   });
   container.bind("tokenStore", tokenStore);
   const authLogger = loggerFactory.createLogger("auth");
+  const auroraAuthClient = new AuroraAuthClient({ baseUrl: process.env.AURORA_AUTH_BASE ?? "http://127.0.0.1:3000", logger: authLogger });
+  container.bind("auroraAuthClient", auroraAuthClient);
   const authService = new AuthService({
-    http: httpClient,
-    tokens: tokenStore,
-    logger: authLogger,
-    captchaKeys: env.captchaKeys,
-    isStagingBackend: () => regionService.isStagingBackend(),
+    http: httpClient, aurora: auroraAuthClient, tokens: tokenStore, logger: authLogger,
+    captchaKeys: env.captchaKeys, isStagingBackend: () => regionService.isStagingBackend(),
     getRegion: () => regionService.get()
   });
   container.bind("authService", authService);

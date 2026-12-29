@@ -12,12 +12,7 @@ export function normalizeFieldInput(value) {
 export const passwordRules = [
   { key: "min8", label: (t) => t("auth.passwordRules.minLength"), test: (v) => v.length >= 8 },
   { key: "upper", label: (t) => t("auth.passwordRules.upperCase"), test: (v) => /[A-Z]/.test(v) },
-  { key: "lower", label: (t) => t("auth.passwordRules.lowerCase"), test: (v) => /[a-z]/.test(v) },
-  {
-    key: "special",
-    label: (t) => t("auth.passwordRules.specialChar"),
-    test: (v) => SPECIAL_CHARS.test(v)
-  }
+  { key: "lower", label: (t) => t("auth.passwordRules.lowerCase"), test: (v) => /[a-z]/.test(v) }
 ];
 
 export const emailRules = [
