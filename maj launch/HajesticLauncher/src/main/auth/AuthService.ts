@@ -191,34 +191,6 @@ export class AuthService {
     if (isErr(result)) return void 0;
     return result.value;
   }
-  /**
-   * Проверка сохранённого access через `token/verify` — зовётся на старте до
-   * фоллбека на refresh (зеркалит старт оригинального лаунчера). Три исхода:
-   *   - `'ok'` — токен жив;
-   *   - `'invalid'` — бэк явно сказал 401/403, токен мёртв → фоллбек на refresh;
-   *   - `'unreachable'` — 5xx/сеть/таймаут: сервисы лежат, но это НЕ приговор
-   *     сессии. Только `'invalid'` ведёт к разлогину; `'unreachable'` пускает
-   *     best-effort (см. doRestoreSession).
-   */
-  async tokenVerify() {
-    const access = this.deps.tokens.getAccess();
-    if (!access) return "invalid";
-    const res = await this.deps.http.send({
-      method: "POST",
-      path: ENDPOINTS.tokenVerify,
-      bearer: access
-    });
-    if (isOk(res)) return "ok";
-    if (res.error.status === 401 || res.error.status === 403) return "invalid";
-    return "unreachable";
-  }
-  persistTokens(tokens) {
-    if (tokens.refreshToken) this.deps.tokens.setRefresh(tokens.refreshToken);
-    if (tokens.accessToken) {
-      this.deps.tokens.setAccess(tokens.accessToken, Date.now() + DEFAULT_ACCESS_TTL_MS);
-      this.scheduleRefresh(DEFAULT_ACCESS_TTL_MS);
-    }
-  }
   scheduleRefresh(expiresInMs) {
     this.clearRefreshTimer();
     const delay = Math.max(1e3, expiresInMs - REFRESH_SKEW_MS);
