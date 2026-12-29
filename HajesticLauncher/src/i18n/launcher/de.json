@@ -1,0 +1,1188 @@
+{
+  "launcher": {
+    "common": {
+      "buttons": {
+        "cancel": "Abbrechen",
+        "minimize": "Minimieren",
+        "maximize": "Maximieren",
+        "close": "Schließen",
+        "expand": "Expandieren",
+        "collapse": "Zusammenbruch",
+        "save": "Speichern",
+        "back": "Zurück"
+      },
+      "errors": {
+        "unknown": "Unbekannter Fehler"
+      },
+      "media": {
+        "video": "Video"
+      },
+      "projectNames": {
+        "majestic": "Aurora RP",
+        "ro": "Russland Online"
+      },
+      "resend": {
+        "in": "Erneut senden in {seconds} Sek",
+        "now": "Erneut senden",
+        "label": "Sie haben den Code nicht erhalten?"
+      }
+    },
+    "auth": {
+      "check": {
+        "title": "Berechtigungsprüfung"
+      },
+      "login": {
+        "welcome": "Willkommen in Ihrem Konto-Dashboard. Melden Sie sich an oder registrieren Sie ein neues Konto.",
+        "emailLabel": "E-Mail",
+        "passwordLabel": "Passwort",
+        "rememberMe": "Erinnere dich an mich",
+        "foreignComputer": "Geteilter Computer",
+        "registerButton": "Registrieren"
+      },
+      "register": {
+        "intro": "Füllen Sie die folgenden Felder aus, um ein neues Konto zu erstellen",
+        "continue": "Weitermachen",
+        "back": "Zurück",
+        "loginLabel": "Login",
+        "emailLabel": "E-Mail",
+        "loginPlaceholder": "Geben Sie Ihr Login ein",
+        "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+        "password": "Passwort",
+        "passwordConfirm": "Passwort bestätigen",
+        "passwordPlaceholder": "Passwort eingeben",
+        "passwordMatchRule": "Passwörter stimmen überein",
+        "birthday": "Geburtsdatum",
+        "dateSelect": "Datum auswählen",
+        "dateClose": "Schließen",
+        "promo": "Aktionscode",
+        "promoPlaceholder": "Geben Sie den Aktionscode ein",
+        "optional": "Optional",
+        "codeIntro": "Geben Sie den Code ein, den wir an {email} gesendet haben.",
+        "enterCode": "Geben Sie den 6-stelligen Code ein",
+        "agreements": {
+          "personalData": "Ich gebe {link} gemäß den Bedingungen und im Rahmen der Einwilligung",
+          "personalDataLink": "Einwilligung zur Verarbeitung personenbezogener Daten",
+          "privacy": "Ich stimme {link} zu",
+          "privacyLink": "Datenschutzrichtlinie"
+        }
+      },
+      "reset": {
+        "emailIntro": "Passwortwiederherstellung. Geben Sie die mit Ihrem Konto verknüpfte E-Mail-Adresse ein",
+        "codeSentTo": "Geben Sie den Code ein, den wir an {email} gesendet haben.",
+        "emailLabel": "E-Mail",
+        "emailPlaceholder": "example{'@'}gmail.com",
+        "newPassword": "Neues Passwort",
+        "passwordConfirm": "Passwort bestätigen",
+        "passwordPlaceholder": "Passwort eingeben",
+        "passwordMatchRule": "Passwörter stimmen überein",
+        "continue": "Weitermachen",
+        "back": "Zurück",
+        "changePassword": "Kennwort ändern",
+        "forgotEmailLabel": "E-Mail vergessen?",
+        "forgotEmailAction": "Genesen"
+      },
+      "forms": {
+        "placeholders": {
+          "email": "Geben Sie Ihre E-Mail-Adresse ein",
+          "password": "Passwort eingeben"
+        },
+        "submit": {
+          "login": "anmelden"
+        }
+      },
+      "links": {
+        "forgotPassword": "Passwort vergessen?",
+        "recover": "Genesen",
+        "back": "Zurück"
+      },
+      "errors": {
+        "network": "Keine Verbindung zum Server",
+        "timeout": "Der Server antwortet nicht. Versuchen Sie es später noch einmal",
+        "invalidCredentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort",
+        "userNotFound": "Benutzer nicht gefunden",
+        "emailTaken": "Diese E-Mail ist bereits registriert",
+        "codeMismatch": "Ungültiger Code",
+        "codeExpired": "Code abgelaufen, fordern Sie einen neuen an",
+        "invalidTwoFactor": "Ungültiger Zwei-Faktor-Authentifizierungscode",
+        "invalidResetToken": "Ungültiger oder abgelaufener Code. Fordern Sie ein neues an",
+        "captchaRejected": "Captcha fehlgeschlagen, versuchen Sie es erneut",
+        "rateLimited": "Zu viele Versuche. Bitte warten Sie eine Minute",
+        "unknown": "Es ist ein Fehler aufgetreten (Code {code})"
+      },
+      "messages": {
+        "twoFaSent": "Bestätigungscode gesendet",
+        "codeSentTo": "Code an {email} gesendet",
+        "totpPrompt": "Geben Sie den Code aus der Authentifizierungs-App ein"
+      },
+      "info": {
+        "title": "Aurora ID ist ein einheitliches Kontosystem. Bitte beachten Sie:",
+        "rule1": "Ihr Spielserver-Login und Ihr Passwort werden nicht für die Anmeldung bei Aurora ID verwendet",
+        "rule2": "Wenn Sie schon einmal gespielt haben, Aurora ID aber noch nicht mit dem Server verknüpft haben, erstellen Sie ein Aurora ID-Konto und treten Sie Ihrem Server bei",
+        "rule3": "Wenn Sie ein neuer Spieler sind, erstellen Sie einfach ein Aurora RP-ID-Konto und beginnen Sie zu spielen",
+        "gotIt": "Habe es",
+        "hintBanner": "Vorher gespielt? Wir erklären Ihnen, wie Sie sich mit Aurora ID anmelden und Ihre Charaktere verknüpfen"
+      },
+      "passwordRules": {
+        "minLength": "Mindestens 8 Zeichen",
+        "upperCase": "Großbuchstabe",
+        "lowerCase": "Kleinbuchstabe",
+        "specialChar": "Sonderzeichen (!{'@'}#$...)"
+      },
+      "emailRules": {
+        "valid": "Gültige E-Mail"
+      },
+      "nicknameRules": {
+        "minLength": "Mindestens 4 Zeichen",
+        "maxLength": "Maximal 20 Zeichen",
+        "charset": "Lateinische Buchstaben oder Ziffern"
+      },
+      "availability": {
+        "checking": "Überprüfung...",
+        "loginFree": "Benutzername ist verfügbar",
+        "loginTaken": "Benutzername ist vergeben",
+        "emailFree": "E-Mail ist verfügbar",
+        "emailTaken": "E-Mail wird bereits verwendet",
+        "emailInvalid": "Überprüfen Sie die E-Mail-Adresse",
+        "userNotFound": "Benutzer nicht gefunden"
+      },
+      "notifications": {
+        "codeSent": "Code erfolgreich gesendet",
+        "passwordChanged": "Passwort geändert, melden Sie sich mit Ihrem neuen Passwort an"
+      },
+      "promo": {
+        "locations": {
+          "majestic": {
+            "1": "Maze Bank Arena",
+            "2": "Dach des Diamond Casino-Gebäudes",
+            "3": "Krankenhaus in East Los Santos",
+            "4": "Parken am Flughafen Los Santos",
+            "5": "Angelplätze in der Nähe des Mount Chiliad"
+          },
+          "ro": {
+            "1": "Denkmal für Minin und Poscharski",
+            "2": "Raushskaya-Damm",
+            "3": "Bolotnaja-Damm",
+            "4": "Gorki-Park",
+            "5": "Prechistenskaya-Damm"
+          }
+        }
+      }
+    },
+    "main": {
+      "nav": {
+        "majestic": "Aurora RP",
+        "ro": "Russland Online",
+        "play": "Spielen",
+        "mods": "Mods",
+        "news": "Nachricht",
+        "settings": "Einstellungen",
+        "forum": "Forum",
+        "discord": "Discord",
+        "connectByIp": "Geben Sie die IP ein",
+        "deposit": "Konto aufladen",
+        "merch": "Merch-Shop",
+        "wiki": "Wiki"
+      },
+      "connectByIp": {
+        "title": "Geben Sie die IP ein",
+        "description": "Für manuelle Serververbindung (für interne Beta-/Alpha-Launcher)",
+        "inputLabel": "Server-IP-Adresse",
+        "placeholder": "00.00.00.00",
+        "portLabel": "Hafen",
+        "portPlaceholder": "7788",
+        "connect": "Verbinden",
+        "cancel": "Stornieren"
+      },
+      "game": {
+        "title": "Wählen Sie ein Spiel",
+        "subtitle": "Ein Launcher, mehrere Spielwelten",
+        "playingNow": "Jetzt spielen:",
+        "techWorksOngoing": "Im Gange:",
+        "techWorks": "Technische Arbeit",
+        "badgeNew": "Neu",
+        "comingSoon": "Скоро"
+      },
+      "onlineBlock": {
+        "alive": "Jetzt spielen:",
+        "unavailable": "Server sind nicht verfügbar"
+      },
+      "home": {
+        "noServers": "Server sind nicht verfügbar",
+        "chooseServer": "Wählen Sie einen Server:",
+        "categoryRecommended": "für Anfänger empfohlen",
+        "categoryLastVisited": "letztes Mal besucht",
+        "categoryAll": "Alle Server",
+        "errorNetwork": "Server konnten nicht abgerufen werden: Überprüfen Sie Ihre Verbindung",
+        "errorTimeout": "Der Server antwortet nicht: Wir werden es bei der nächsten Aktualisierung erneut versuchen",
+        "errorGeneric": "Server konnten nicht geladen werden",
+        "techWorksTooltip": "Auf diesem Server werden derzeit technische Arbeiten durchgeführt",
+        "guide": {
+          "title": "Kurzanleitung zum Spiel",
+          "watch": "Video ansehen"
+        },
+        "updates": {
+          "title": "Neueste Updates"
+        },
+        "seasonPassTooltip": "Die durch den Saisonpass erhaltene Erfahrung wurde um {value}% erhöht."
+      },
+      "news": {
+        "title": "Projektnachrichten",
+        "desc": "Verfolgen Sie Projektnachrichten, entdecken Sie neue Funktionen und verpassen Sie keine wichtigen Ereignisse in der Spielwelt",
+        "searchPlaceholder": "Suchen",
+        "filterDefault": "Filter",
+        "error": "Nachrichten konnten nicht geladen werden",
+        "empty": "Nichts gefunden",
+        "likeFailed": "Aktualisierung fehlgeschlagen",
+        "sort": {
+          "dateDesc": "Das Neueste zuerst",
+          "likesDesc": "Durch Likes",
+          "viewsDesc": "Nach Ansichten"
+        },
+        "tag": {
+          "important": "Wichtig",
+          "update": "Aktualisierungen"
+        },
+        "detail": {
+          "back": "Geh zurück",
+          "error": "Nachrichten konnten nicht geladen werden",
+          "media": "Medien: {count}"
+        }
+      },
+      "deepLink": {
+        "serverNotFound": "Der über den Link angegebene Server wurde nicht in der Serverliste gefunden."
+      }
+    },
+    "updater": {
+      "checking": "Suche nach Updates",
+      "downloading": "Launcher wird aktualisiert"
+    },
+    "game": {
+      "errors": {
+        "no-install": "GTA V nicht gefunden. Legen Sie den Spielpfad in den Einstellungen fest",
+        "install-invalid": "Der GTA V-Ordner ist beschädigt oder GTA5.exe fehlt",
+        "gta-enhanced": "GTA V Enhanced ist installiert: {project} erfordert GTA V Legacy",
+        "no-auth": "Sitzung abgelaufen. Melden Sie sich erneut an",
+        "gta-path-blocked": "Im GTA V-Ordner wurden Dateien gefunden, die den Start verhindern. Entfernen Sie sie manuell oder erteilen Sie die UAC-Berechtigung und versuchen Sie es erneut",
+        "game-folder-failed": "Der Datenträger für Spieledateien ist nicht verfügbar. Schließen Sie die Festplatte an oder ändern Sie den Pfad in den Einstellungen",
+        "manifest-error": "Client-Dateiliste konnte nicht abgerufen werden. Überprüfen Sie Ihre Verbindung",
+        "download-failed": "Fehler beim Herunterladen der Dateien. Versuchen Sie es erneut",
+        "connect-info-failed": "Servereinstellungen konnten nicht abgerufen werden. Der Server ist möglicherweise nicht verfügbar. Versuchen Sie es später erneut",
+        "server-files-failed": "Fehler beim Herunterladen der Serverdateien. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut",
+        "backup-failed": "Sicherungsdateien konnten nicht heruntergeladen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut",
+        "backup-drm-mismatch": "GTA V-Dateien stimmen nicht mit den erwarteten Dateien überein. Möglicherweise wurde eine Raubkopie oder Modifikation installiert: Installieren Sie das Spiel von einer sauberen Quelle neu",
+        "launcher-busy": "Rockstar Games Launcher reagiert nicht. Schließen Sie es manuell und versuchen Sie es erneut",
+        "injection-blocked": "Client konnte nicht eingefügt werden. Antivirus blockiert es möglicherweise: Fügen Sie den Launcher zu den Ausschlüssen hinzu",
+        "timeout": "Der Start hat zu lange gedauert. Der Rockstar Games Launcher reagiert möglicherweise nicht: Schließen Sie ihn und versuchen Sie es erneut",
+        "patcher-error": "Das Spiel konnte nicht gestartet werden. Versuchen Sie es erneut",
+        "disk-space": "Nicht genügend Speicherplatz zum Herunterladen von Spieldateien",
+        "unknown": "Unbekannter Spielstartfehler",
+        "cdn-token": "Kein Zugriff auf den ausgewählten Client-Zweig. Prüfen Sie den CDN-Token auf der Registerkarte „Entwickler“.",
+        "permissions-failed": "Windows blockiert den Zugriff auf Spieldateien. Die Zugriffsrechte konnten nicht automatisch wiederhergestellt werden."
+      },
+      "phases": {
+        "preflight": "Dateiprüfung",
+        "verifying": "Dateien überprüfen",
+        "downloading": "Spieledateien installieren",
+        "preparingBackup": "Sicherungsdateien vorbereiten",
+        "serverConnect": "Serverdaten abrufen",
+        "serverFiles": "Serverdateien herunterladen",
+        "patching": "Spiel starten und patchen",
+        "patchingLoadClient": "Client wird in das Spiel geladen",
+        "patchingWaitWindow": "Warten auf das Spielfenster",
+        "patchingProcessData": "Verarbeitung von Launcher-Daten"
+      },
+      "progress": {
+        "of": "von",
+        "waitPlease": "Bitte warten"
+      },
+      "noGta": {
+        "title": "GTA V Legacy nicht gefunden",
+        "text": "Zum Spielen auf {project} ist eine lizenzierte Kopie von Grand Theft Auto V Legacy erforderlich. Kaufen Sie das Spiel in einem der Stores oder wählen Sie den Ordner aus, wenn das Spiel bereits installiert ist.",
+        "buy": "Nicht, kaufen",
+        "bonusLabel": "Bonus",
+        "bonusAmount": "1200",
+        "shopRockstar": "Kaufen Sie bei Rockstar Games",
+        "shopSteam": "Bei Steam kaufen",
+        "shopEpic": "Kaufen Sie bei Epic Games",
+        "choose": "Ordner auswählen",
+        "close": "Schließen"
+      },
+      "launchError": {
+        "title": "Das Spiel konnte nicht gestartet werden",
+        "solutionsTitle": "Mögliche Lösungen:",
+        "close": "Schließen",
+        "actions": {
+          "choosePath": "Spielpfad festlegen"
+        },
+        "solutions": {
+          "no-install": [
+            "Legen Sie den Pfad zu GTA V in den Launcher-Einstellungen fest"
+          ],
+          "install-invalid": [
+            "Überprüfen Sie die Integrität der Spieldateien in Steam, Epic Games oder Rockstar Games Launcher",
+            "Installieren Sie GTA V neu"
+          ],
+          "gta-enhanced": [
+            "Installieren Sie GTA V Legacy. In Steam und im Rockstar Games Launcher ist es separat verfügbar, in Epic Games heißt es Grand Theft Auto V.",
+            "Geben Sie danach in den Launcher-Einstellungen den Pfad zum GTA V Legacy-Ordner an"
+          ],
+          "no-auth": [
+            "Melden Sie sich erneut in Ihrem Konto an"
+          ],
+          "gta-path-blocked": [
+            "Bestätigen Sie beim nächsten Start die UAC-Abfrage",
+            "Löschen Sie commandline.txt manuell aus dem GTA V-Ordner"
+          ],
+          "game-folder-failed": [
+            "Schließen Sie den Datenträger mit den Spieldateien an",
+            "Ändern Sie den Datenträger in den Launcher-Einstellungen"
+          ],
+          "manifest-error": [
+            "Überprüfen Sie Ihre Internetverbindung",
+            "Versuchen Sie es später erneut"
+          ],
+          "download-failed": [
+            "Überprüfen Sie Ihre Internetverbindung",
+            "Klicken Sie erneut auf \"Spielen\""
+          ],
+          "connect-info-failed": [
+            "Der Server ist möglicherweise nicht verfügbar. Versuchen Sie es später erneut",
+            "Wählen Sie einen anderen Server"
+          ],
+          "server-files-failed": [
+            "Überprüfen Sie Ihre Internetverbindung",
+            "Klicken Sie erneut auf \"Spielen\""
+          ],
+          "backup-failed": [
+            "Überprüfen Sie Ihre Internetverbindung",
+            "Klicken Sie erneut auf \"Spielen\""
+          ],
+          "backup-drm-mismatch": [
+            "Installieren Sie GTA V aus einer offiziellen Quelle neu"
+          ],
+          "launcher-busy": [
+            "Versuchen Sie, den Launcher als Administrator zu starten",
+            "Klicken Sie erneut auf \"Spielen\"",
+            "Starten Sie den Computer neu"
+          ],
+          "injection-blocked": [
+            "Fügen Sie den Launcher zu den Antivirus-Ausnahmen hinzu",
+            "Klicken Sie erneut auf \"Spielen\""
+          ],
+          "timeout": [
+            "Schließen Sie Rockstar Games Launcher manuell",
+            "Klicken Sie erneut auf \"Spielen\"",
+            "Starten Sie den Computer neu"
+          ],
+          "patcher-error": [
+            "Klicken Sie erneut auf \"Spielen\"",
+            "Starten Sie den Computer neu"
+          ],
+          "disk-space": [
+            "Geben Sie Speicherplatz auf dem Laufwerk frei. Die Dateien des Launcher-Clients werden immer auf dem Systemlaufwerk C gespeichert, unabhängig davon, wo das Spiel installiert ist.",
+            "Das Laufwerk mit den Spieldateien kann verschoben werden: Einstellungen → Erweitert → Installationsort ändern {project}"
+          ],
+          "unknown": [
+            "Klicken Sie erneut auf \"Spielen\"",
+            "Starten Sie den Computer neu"
+          ],
+          "cdn-token": [
+            "Geben Sie einen gültigen CDN-Token in den Entwicklereinstellungen ein.",
+            "Stellen Sie sicher, dass der Zweig existiert und der Token Zugriff darauf hat."
+          ],
+          "permissions-failed": [
+            "Klicken Sie erneut auf «Spielen» und bestätigen Sie die Abfrage nach Administratorrechten.",
+            "Oder öffnen Sie Einstellungen → Erweitert → «Reparieren» der Zugriffsrechte und starten Sie das Spiel erneut.",
+            "Wenn das nicht hilft, starten Sie den Launcher als Administrator."
+          ]
+        }
+      },
+      "crashUploaded": "Kritischer Fehlerbericht hochgeladen (ID: {id})",
+      "alivePrompt": {
+        "title": "Das Spiel läuft bereits",
+        "messagePlay": "Um eine neue Sitzung zu starten, wird der aktuelle Spielvorgang geschlossen. Nicht gespeicherter Fortschritt kann verloren gehen. Weitermachen?",
+        "messageMods": "Das Installieren und Entfernen von Modifikationen ist während der Ausführung des Spiels nicht möglich. Das Spiel schließen und fortfahren?",
+        "confirm": "Schließen und fortfahren",
+        "cancel": "Stornieren"
+      }
+    },
+    "crash": {
+      "title": "Kritischer Fehler",
+      "stepsTitle": "Wenn das Problem erneut auftritt, versuchen Sie die folgenden Schritte:",
+      "step1": "Starten Sie {project} oder Ihren Computer neu",
+      "step2": "Führen Sie {project} als Administrator aus",
+      "step3": "Überprüfen Sie die Integrität der Spieldatei",
+      "helpPrefix": "Hilft es immer noch nicht? Schauen Sie sich unsere an",
+      "faqLink": "häufige Probleme",
+      "helpMiddle": "oder",
+      "supportLink": "Kontaktieren Sie den Support",
+      "errorCode": "Fehlercode:",
+      "crashId": "Crash ID:",
+      "logsFolder": "Protokollordner",
+      "gtaFolder": "GTA V-Ordner",
+      "reportFile": "Absturzberichtsdatei",
+      "exit": "Beenden",
+      "restart": "Neustart",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "openFailed": "Der Standort konnte nicht geöffnet werden",
+      "projectNames": {
+        "majestic": "Aurora RP",
+        "ro": "Russland Online"
+      }
+    },
+    "mods": {
+      "loading": "Mods-Katalog wird geladen...",
+      "empty": "Derzeit sind keine Mods verfügbar.",
+      "noMatch": "Nichts gefunden",
+      "sections": {
+        "installed": "Installiert",
+        "library": "Mods-Bibliothek"
+      },
+      "header": {
+        "title": "Mods",
+        "subtitle": "Modifikationen, die die Grafik, die Atmosphäre und den Spielkomfort verbessern."
+      },
+      "search": {
+        "placeholder": "Mods suchen"
+      },
+      "filter": {
+        "label": "Kategorien",
+        "new": "Neu",
+        "popular": "Beliebt",
+        "reset": "Zurücksetzen"
+      },
+      "tags": {
+        "new": "Neu",
+        "popular": "Beliebt"
+      },
+      "actions": {
+        "install": "Installieren",
+        "uninstall": "Entfernen",
+        "incompatible": "Unvereinbar"
+      },
+      "categories": {
+        "all": "Alle",
+        "uncategorized": "Andere",
+        "bigmaps": "Karten",
+        "packs": "Modpacks",
+        "timecycles": "Zeitzyklen",
+        "vehicles": "Transport",
+        "visual": "Visuell",
+        "interface": "Schnittstelle"
+      },
+      "detail": {
+        "author": "Mod-Autor:",
+        "noAuthor": "Autor nicht angegeben",
+        "incompatibleWith": "Dieser Mod ist nicht kompatibel mit installierten Mods:",
+        "back": "Geh zurück",
+        "modifications": "Modifikationen"
+      },
+      "install": {
+        "title": "Modifikation installieren"
+      },
+      "confirmDelete": {
+        "title": "Bestätigen Sie den Löschvorgang",
+        "message": "Sind Sie sicher, dass Sie {name} entfernen möchten?",
+        "confirm": "Entfernen",
+        "cancel": "Stornieren"
+      },
+      "notifications": {
+        "installed": "Mod {id} installiert",
+        "uninstalled": "Mod {id} entfernt",
+        "updated": "Mods aktualisiert: {count}",
+        "removed": "Veraltete Mods entfernt: {count}"
+      },
+      "errors": {
+        "catalog-missing": "Der Mods-Katalog ist nicht verfügbar. Versuchen Sie es mit einer Erfrischung",
+        "unknown-mod": "Dieser Mod wurde im aktuellen Katalog nicht gefunden",
+        "conflict": "Dieser Mod steht in Konflikt mit einem installierten: Entfernen Sie zuerst den in Konflikt stehenden Mod",
+        "manifest-error": "Mod-Beschreibung konnte nicht geladen werden. Überprüfen Sie Ihre Verbindung",
+        "download-failed": "Fehler beim Herunterladen der Mod-Dateien",
+        "disk-space": "Nicht genügend Speicherplatz zum Installieren des Mods",
+        "fs-error": "Dateien konnten nicht auf die Festplatte geschrieben werden",
+        "game-running": "Das Spiel läuft: Mods können während des Spielens nicht geändert werden",
+        "reaction-failed": "Bewertung konnte nicht festgelegt werden. Versuchen Sie es später noch einmal"
+      },
+      "items": {
+        "fl_minimap": {
+          "title": "Multi Map 2.0",
+          "description": "Vektorkarte mit allen spielinternen Markierungen und optionalen Markierungssätzen.",
+          "info": "### Vektorkarte mit allen spielinternen Markierungen und optionalen Markierungssätzen.\n- Es zeigt: geheime Angelzonen, Mülleimer, Telefone, Versteckzonen, Trucker-NPCs, Schmuggelkisten (Verstecke), Geldautomaten, Handwerkskreise, Namen beliebter Orte und zusätzliche Beschriftungen für eine einfachere Navigation.\n- Cayo Perico Island und Fort Zancudo werden ersetzt.\n- Es stehen verschiedene Kartenvarianten mit unterschiedlichen Markierungssätzen zur Verfügung"
+        },
+        "fl_minimap_variant": {
+          "title": "Kartenvariante"
+        },
+        "fl_minimap_1": {
+          "title": "Alle Markierungen",
+          "description": "Versteckmarkierungen mit Bodenebenen, geheimer Angelzone, Trucker-NPC, Versteckzonen, Telefonmarkierungen, Mülleimern, Geldautomaten, Handwerkskreisen, Ortsnamen und zusätzlichen Etiketten"
+        },
+        "fl_minimap_2": {
+          "title": "Telefone / Mülleimer / Verstecke",
+          "description": "Markierungen für Telefon, Mülleimer, Versteckbereich und Geldautomaten"
+        },
+        "fl_minimap_3": {
+          "title": "Geheimes Angeln / Trucker-NPC / Verstecke",
+          "description": "Markierungen für geheime Angelzonen, Trucker-NPCs, Versteckzonen, Geldautomaten"
+        },
+        "fl_minimap_4": {
+          "title": "Verstecke / Bastelkreise / Zusätzliche Etiketten",
+          "description": "Markierungen für Verstecke mit Böden, Bastelkreise, zusätzliche Etiketten, Geldautomaten"
+        },
+        "fl_minimap_5": {
+          "title": "Karte ohne Markierungen",
+          "description": "Karte ohne zusätzliche Markierungen, nur Hauptnamen und Geldautomaten"
+        },
+        "fl_minimap_cyber": {
+          "title": "Esports Multi Map 2.0",
+          "description": "Vektorkarte für E-Sport-Spieler zur schnellen Orientierung bei Feuergefechten.",
+          "info": "### Vektorkarte für E-Sport-Spieler, konzipiert für die schnelle Orientierung bei Feuergefechten.\n- Es zeigt MCL-Zonen, alle Ortsnamen für eine bequeme Navigation, Schmuggelkisten (Verstecke) mit Etagennummern an und ersetzt auch Cayo Perico Island und Fort Zancudo."
+        },
+        "fl_minimap_cyber_1": {
+          "title": "MCL-Karte mit Hintergrund",
+          "description": ""
+        },
+        "fl_minimap_cyber_2": {
+          "title": "MCL-Karte ohne Hintergrund",
+          "description": ""
+        },
+        "fl_minimap_cyber_variant": {
+          "title": "Kartenauswahl"
+        },
+        "mad_cruel_pack": {
+          "title": "VERRÜCKT x GRAUSAM",
+          "description": "Visuelles Modpack für komfortables Gameplay von MAD und CRUEL.",
+          "info": "## Modpack mit aktualisiertem visuellen Stil und Gameplay.\n- Rote HP, graue Rüstung;\n- Vektorkarte;\n- Schöne Grafiken;"
+        },
+        "mad_cruel_pack_hud_reticle": {
+          "title": "Rote HP, graue Rüstung",
+          "description": "Verbesserte Gesundheits- und Rüstungsanzeigen mit roten und grauen Farben zur einfacheren Statusverfolgung."
+        },
+        "mad_cruel_pack_bigmap": {
+          "title": "Vektorkarte",
+          "description": "Vollständige Karte für präzise Navigation durch die Spielwelt."
+        },
+        "mad_cruel_pack_minimap": {
+          "title": "Minikarte",
+          "description": "Praktische Minikarte zur präzisen Navigation durch die Spielwelt."
+        },
+        "mad_cruel_pack_timecycle": {
+          "title": "Benutzerdefinierte Zeitzyklen",
+          "description": "Dynamische Änderungen von Tageszeit und Wetter mit fließenden Übergängen."
+        },
+        "mad_cruel_pack_tracer": {
+          "title": "Komfort-Tracer",
+          "description": "Ästhetische und benutzerfreundliche visuelle Leuchtspureffekte, die den Schießkomfort verbessern."
+        },
+        "mad_cruel_pack_optimization": {
+          "title": "Optimierung",
+          "description": "Verbesserte Leistung durch Entfernen unnötiger Requisiten."
+        },
+        "mad_cruel_pack_crosshair": {
+          "title": "Fadenkreuz",
+          "description": ""
+        },
+        "majestic_pack": {
+          "title": "Aurora RP",
+          "description": "Visuelles Modpack für komfortables Gameplay und genaue Kartenausrichtung durch das Aurora RP-Team.",
+          "info": "## Modpack mit aktualisiertem visuellen Stil und Gameplay\n- 0.3.7 Fadenkreuz- und Cross-Style-Variante für fortgeschrittenen Typ;\n- Graue Karten mit Gelände, Verstecken, Telefonen, Mülleimern und beliebten Beschriftungen;\n- Minikarten mit animierten und statischen Gesundheits- und Rüstungsbalken;\n- Straßenlaternen: Weiß, Blau, Warmweiß für realistische Nachtbeleuchtung;\n- Dynamische Zeitzyklen mit sanften Übergängen von Tag, Nacht und Wetter."
+        },
+        "majestic_pack_optimization": {
+          "title": "Optimierung",
+          "description": "Verbesserte Leistung durch Entfernen unnötiger Requisiten."
+        },
+        "majestic_pack_timecycle": {
+          "title": "Benutzerdefinierte Zeitzyklen",
+          "description": "Dynamische Zeitzyklen mit sanften Tag-/Nacht-/Wetterübergängen, verbesserter Beleuchtung und Vignette."
+        },
+        "majestic_pack_comets": {
+          "title": "Helle Kometen",
+          "description": "Fügt nachts fallende Kometen über den Himmel und die Karte hinzu, wodurch Nachtszenen stimmungsvoller und spektakulärer werden."
+        },
+        "majestic_pack_crosshair": {
+          "title": "Fadenkreuz",
+          "description": "0,3,7 für den einfachen Fadenkreuztyp und Kreuzstil für den fortgeschrittenen Typ, um das Zielen zu erleichtern."
+        },
+        "majestic_pack_roads": {
+          "title": "Aktualisierte Straßen",
+          "description": "Verbesserte Sichtbarkeit von Straßen und Umgebungselementen bei Nacht."
+        },
+        "majestic_pack_tracer": {
+          "title": "Komfort-Tracer",
+          "description": "Wunderschöne visuelle Leuchtspureffekte, die den Schießkomfort verbessern."
+        },
+        "majestic_pack_streetlights": {
+          "title": "Auswahl an Straßenlaternen",
+          "description": "Wählen Sie zwischen verschiedenen Straßenlaternentypen, um die gewünschte Atmosphäre in der Stadt zu schaffen."
+        },
+        "majestic_pack_streetlights_white": {
+          "title": "Weiße Straßenlaternen",
+          "description": "Sauberes, weißes Straßenlaternenlicht für eine neutralere und modernere Nachtbeleuchtung."
+        },
+        "majestic_pack_streetlights_blue": {
+          "title": "Blaue Straßenlaternen",
+          "description": "Kühles blaues Straßenlaternenlicht, das der Stadt ein futuristisches und stimmungsvolles Aussehen verleiht."
+        },
+        "majestic_pack_streetlights_warm_white": {
+          "title": "Warmweiße Straßenlaternen",
+          "description": "Warmweißes (hautfarbenes) Straßenlaternenlicht für eine gemütliche und realistische Nachtatmosphäre."
+        },
+        "majestic_pack_minimap": {
+          "title": "Auswahl der Minikarte",
+          "description": "Minikarte mit animierten oder statischen Balken, die HP und Rüstungsprozentsatz anzeigen."
+        },
+        "majestic_pack_anim_minimap_v1": {
+          "title": "Animierte Minikarte v1",
+          "description": "Minikarte mit animierten oberen Balken, die HP und Rüstungsprozentsatz anzeigen."
+        },
+        "majestic_pack_static_minimap_v1": {
+          "title": "Statische Minikarte v1",
+          "description": "Statische Minikarte mit oberen Balken, die HP und Rüstungsprozentsatz anzeigen."
+        },
+        "majestic_pack_anim_minimap_v2": {
+          "title": "Animierte Minikarte v2",
+          "description": "Minikarte mit animierten unteren Balken, die HP und Rüstungsprozentsatz anzeigen."
+        },
+        "majestic_pack_static_minimap_v2": {
+          "title": "Statische Minikarte v2",
+          "description": "Statische Minikarte mit unteren Balken, die HP und Rüstungsprozentsatz anzeigen."
+        },
+        "majestic_pack_bigmap": {
+          "title": "Kartenauswahl",
+          "description": "Karten mit Gelände, Verstecken, Telefonen, Mülleimern und beliebten Beschriftungen zur einfacheren Navigation oder Versionen ohne diese."
+        },
+        "majestic_pack_bigmap_classic_v1": {
+          "title": "Graue Karte mit Verstecken",
+          "description": "Graue Karte mit Gelände und genauen Standorten von Verstecken, Telefonen und Mülleimern."
+        },
+        "majestic_pack_bigmap_classic_v2": {
+          "title": "Graue Karte mit Verstecken und Beschriftungen",
+          "description": "Graue Karte mit Gelände, Verstecken, Telefonen, Mülleimern und beliebten Beschriftungen zur einfacheren Navigation."
+        },
+        "majestic_pack_bigmap_atlas_v1": {
+          "title": "Atlaskarte",
+          "description": "Karte mit Gelände im Atlas-Stil."
+        },
+        "majestic_pack_bigmap_atlas_v2": {
+          "title": "Atlaskarte mit Verstecken",
+          "description": "Karte mit Gelände im Atlas-Stil und genauen Verstecken, Telefonen und Mülleimern."
+        },
+        "majestic_pack_bigmap_atlas_v3": {
+          "title": "Atlaskarte mit Verstecken und Beschriftungen",
+          "description": "Karte mit Gelände im Atlas-Stil, Verstecken, Telefonen, Mülleimern und beliebten Beschriftungen zur einfacheren Navigation."
+        },
+        "majestic_mcl_pack": {
+          "title": "Karte mit MCL-Zonen",
+          "description": "Karten mit MCL-Zonen mit unterschiedlichen Füllständen.",
+          "info": "### Vektorkarte mit MCL-Zonen."
+        },
+        "majestic_mcl_maps": {
+          "title": "Kartenauswahl",
+          "description": ""
+        },
+        "majestic_mcl_map_50": {
+          "title": "Karte mit MCL-Zonen 50 %",
+          "description": "Karte mit MCL-Zonen, 50 % Füllstand."
+        },
+        "majestic_mcl_map_100": {
+          "title": "Karte mit MCL-Zonen 100 %",
+          "description": "Karte mit MCL-Zonen, 100 % Füllstand."
+        },
+        "majestic_mne": {
+          "title": "Aurora RP Natural Enhanced",
+          "description": "Grafik-Mod, der darauf abzielt, die Standardgrafik des Spiels zu verbessern.",
+          "info": "Grafik-Mod, der darauf abzielt, die Standardgrafik des Spiels zu verbessern. Es passt Farbbalance, Beleuchtung und atmosphärische Effekte an und macht das Bild natürlicher und realistischer. Geeignet für diejenigen, die vertraute Grafiken auffrischen möchten, ohne den Gesamtstil drastisch zu ändern."
+        },
+        "majestic_mlq": {
+          "title": "Aurora RP La-Quarz",
+          "description": "Grafik-Mod mit Schwerpunkt auf Kinoatmosphäre.",
+          "info": "Der Grafik-Mod konzentrierte sich auf eine filmische Atmosphäre. Es verwendet eine gedämpfte Farbpalette und stärkere Schatten, wodurch ein dunkleres und kontrastreicheres Bild entsteht. Verleiht der Spielwelt einen unverwechselbaren nächtlichen, leicht düsteren visuellen Stil."
+        },
+        "majestic_core/bigmap": {
+          "title": "Mod-Kernkomponente"
+        },
+        "majestic_core/yadro": {
+          "title": "Mod-Kernkomponente"
+        },
+        "majestic_core/minimap": {
+          "title": "Mod-Kernkomponente"
+        },
+        "majestic_core/hud_reticle": {
+          "title": "Mod-Kernkomponente"
+        },
+        "veh_base_mods_logo_no": {
+          "title": "Deaktivieren Sie Logos im [RL]-Transport.",
+          "description": "Mit dieser Änderung können Sie alle Logos auf Fahrzeugen mit der Kennzeichnung [RL] deaktivieren.",
+          "info": "Mit dieser Änderung können Sie alle Logos auf Fahrzeugen mit der Kennzeichnung [RL] deaktivieren."
+        },
+        "majestic_pack_aurora": {
+          "title": "Aurora",
+          "description": "Fügt der Karte ein atmosphärisches optisches Phänomen der oberen Atmosphärenschichten hinzu."
+        },
+        "majestic_ghetto_pack": {
+          "title": "Aurora RP Ghetto Pack",
+          "description": "Ein visuelles Modpack mit Fokus auf Karte, Benutzeroberfläche und Effekten für dynamisches Gameplay.",
+          "info": "## Umfassendes visuelles Modpack im Ghetto-Stil\n- Ein Set von Minikarten mit unterschiedlicher Platzierung der Indikatoren;\n- Atlas-Karten mit Varianten von Beschriftungen und MCL-Kennzeichnungen;\n- Zwei Timecycles, Varianten von Tracern und Fadenkreuzen;\n- Zusätzliche Effekte und Optimierungskomponenten.\n"
+        },
+        "majestic_ghetto_pack_minimap": {
+          "title": "Minikarte zur Auswahl",
+          "description": "Wählen Sie eine Minikarten-Variante mit animierten oder statischen Indikatoren."
+        },
+        "mjghetto_minimap_anim_up": {
+          "title": "Animierte Minikarte (oben)",
+          "description": "Animierte HP- und Rüstungsanzeigen sind oben platziert."
+        },
+        "mjghetto_minimap_anim_down": {
+          "title": "Animierte Minikarte (unten)",
+          "description": "Animierte HP- und Rüstungsanzeigen sind unten platziert."
+        },
+        "mjghetto_minimap_staic_up": {
+          "title": "Statische Minikarte (oben)",
+          "description": "Statische HP- und Rüstungsanzeigen sind oben platziert."
+        },
+        "mjghetto_minimap_static_down": {
+          "title": "Statische Minikarte (unten)",
+          "description": "Statische HP- und Rüstungsanzeigen sind unten platziert."
+        },
+        "majestic_ghetto_pack_bigmap": {
+          "title": "Karte zur Auswahl",
+          "description": "Mehrere Varianten der Atlas-Karte: mit Text, Verstecken und MCL-Kennzeichnungen."
+        },
+        "mjghetto_atlas": {
+          "title": "Atlas-Karte",
+          "description": "Basiskarte im Atlas-Stil."
+        },
+        "mjghetto_atlas_text": {
+          "title": "Atlas-Karte mit Text",
+          "description": "Atlas-Karte mit zusätzlichen Beschriftungen und Ortsnamen."
+        },
+        "mjghetto_atlas_50mcl_text": {
+          "title": "Atlas-Karte 50% MCL mit Text",
+          "description": "Atlas-Karte mit Text und 50% MCL-Füllung."
+        },
+        "mjghetto_atlas_100mcl_text": {
+          "title": "Atlas-Karte 100% MCL mit Text",
+          "description": "Atlas-Karte mit Text und 100% MCL-Füllung."
+        },
+        "majestic_ghetto_pack_timecycle": {
+          "title": "Timecycles zur Auswahl",
+          "description": "Wählen Sie einen Stil der Farbkorrektur und Beleuchtung für die Spielwelt."
+        },
+        "mjghetto_timecycle_gray": {
+          "title": "Timecycle Gray",
+          "description": "Eine zurückhaltendere grau-kühle Farbkorrektur."
+        },
+        "mjghetto_timecycle_polurp": {
+          "title": "Timecycle Polurp",
+          "description": "Kontrastreicher Timecycle mit sattem visuellen Stil."
+        },
+        "majestic_ghetto_pack_tracer": {
+          "title": "Tracer zur Auswahl",
+          "description": "Zwei Varianten visueller Tracer-Effekte für Schüsse."
+        },
+        "mjghetto_tracer_v1": {
+          "title": "Tracer V1",
+          "description": "Erste Variante des visuellen Tracer-Effekts."
+        },
+        "mjghetto_tracer_v2": {
+          "title": "Tracer V2",
+          "description": "Zweite Variante des visuellen Tracer-Effekts."
+        },
+        "majestic_ghetto_pack_reticle": {
+          "title": "Fadenkreuz zur Auswahl",
+          "description": "Wählen Sie eine der beiden Fadenkreuzvarianten."
+        },
+        "mjghetto_reticle": {
+          "title": "Fadenkreuz V1",
+          "description": "Basis-Fadenkreuz für genaues Zielen."
+        },
+        "mjghetto_reticle_5": {
+          "title": "Fadenkreuz V2",
+          "description": "Alternatives Fadenkreuz mit anderem visuellen Stil."
+        },
+        "majestic_ghetto_pack_optimization": {
+          "title": "Optimierung",
+          "description": "Zusätzliche Komponenten zur Verbesserung der Leistung des Clients."
+        },
+        "mjghetto_1stpartoptimize": {
+          "title": "Optimierung, Teil 1",
+          "description": "Erstes Optimierungsmodul zur Verbesserung der Stabilität und der FPS."
+        },
+        "mjghetto_2ndpartoptimize": {
+          "title": "Optimierung, Teil 2",
+          "description": "Zweites Optimierungsmodul für eine umfassende Leistungssteigerung."
+        },
+        "majestic_ghetto_pack_effects": {
+          "title": "Effekte zur Auswahl",
+          "description": "Wählen Sie eine Variante der visuellen Treffer- und Blitzeffekte."
+        },
+        "mjghetto_whiteeff": {
+          "title": "Weißer Effekt",
+          "description": "Helle weiße visuelle Effekte."
+        },
+        "mjghetto_wbeff": {
+          "title": "WB-Effekt",
+          "description": "Ausgewogene visuelle Effekte in weiß-grauen Tönen."
+        },
+        "mjghetto_hit_noeff": {
+          "title": "Kein Treffer-Effekt",
+          "description": "Deaktivierung der visuellen Treffer-Effekte."
+        },
+        "majestic_ghetto_pack_world": {
+          "title": "Welt und Umgebung",
+          "description": "Zusätzliche Änderungen an Karte und Umgebung."
+        },
+        "mjghetto_arena": {
+          "title": "Arena",
+          "description": "Modifikation der Arena und angrenzender Spielzonen."
+        },
+        "mjghetto_climbs": {
+          "title": "Kletterrouten",
+          "description": "Zusätzliche Änderungen an Umgebungsobjekten und Routen."
+        }
+      }
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "version": "Launcher-Version {version}",
+      "folderOpenFailed": "Ordner konnte nicht geöffnet werden. Möglicherweise existiert es noch nicht.",
+      "tabs": {
+        "general": "Allgemein",
+        "advanced": "Erweitert",
+        "mods": "Änderungen",
+        "developer": "Entwickler"
+      },
+      "developer": {
+        "branch": {
+          "label": "Zweig",
+          "search": "Filialen durchsuchen",
+          "use": "Verwenden Sie „{branch}“",
+          "invalid": "Ungültiger Filialname"
+        },
+        "cdnToken": {
+          "label": "CDN-Token",
+          "placeholder": "Token eingeben",
+          "copy": "Token kopieren",
+          "copied": "Token kopiert",
+          "copyFailed": "Token konnte nicht kopiert werden"
+        },
+        "debug": {
+          "label": "Debug aktivieren"
+        },
+        "skipBranchCheck": {
+          "label": "Deaktivieren Sie die Überprüfung von Multiplayer-Dateien"
+        },
+        "skipServerResourcesCheck": {
+          "label": "Deaktivieren Sie die Überprüfung der Serverressourcen"
+        },
+        "modalsPanel": {
+          "label": "Modales Testgremium"
+        }
+      },
+      "general": {
+        "region": {
+          "label": "Region",
+          "description": "Wählen Sie eine Region für die Verbindung",
+          "ru": "GUS",
+          "eu": "Global",
+          "test": "Prüfen"
+        },
+        "language": {
+          "label": "Sprache",
+          "description": "Legen Sie die Launcher-Oberfläche und die Sprache der Systembenachrichtigungen fest"
+        },
+        "volume": {
+          "label": "Schnittstellenvolumen",
+          "description": "Passen Sie die Sounds der Benutzeroberfläche und die Benachrichtigungslautstärke an"
+        },
+        "multiplayerFolder": {
+          "label": "Ordner mit Multiplayer-Dateien",
+          "description": "Öffnen Sie den Ordner mit den installierten Dateien und Benutzerdaten",
+          "action": "Öffnen"
+        },
+        "hideAfterBoot": {
+          "label": "Minimieren Sie den Launcher nach dem Spielstart",
+          "description": "Der Launcher wird beim Starten des Spiels automatisch minimiert"
+        },
+        "showHidden": {
+          "label": "Versteckte Server anzeigen",
+          "description": "Zeigt Server an, die in der Hauptprojektliste ausgeblendet sind"
+        }
+      },
+      "mods": {
+        "enableSupport": {
+          "label": "Aktivieren Sie die Unterstützung für grafische Änderungen",
+          "description": "Ermöglichen Sie die Verwendung benutzerdefinierter grafischer Add-ons und visueller Verbesserungen"
+        },
+        "skipVersionCheck": {
+          "label": "Deaktivieren Sie die Versionsprüfung für grafische Änderungen",
+          "description": "Kompatibilitätsprüfung der installierten grafischen Modifikationen ignorieren"
+        },
+        "openFolder": {
+          "label": "Änderungsordner öffnen",
+          "description": "Gehen Sie in den Ordner mit den installierten grafischen Mods und Add-on-Dateien",
+          "action": "Offen"
+        },
+        "notice": {
+          "folder": "Hinweis: Grafische Änderungen müssen in den Mods-Ordner verschoben werden, da das Spieleverzeichnis nicht unterstützt wird.",
+          "supported": "Im Moment unterstützen wir folgende Mods: ENB, ReShade (Standard oder NVE). Laden Sie zur Installation das Archiv von der offiziellen Website herunter und verschieben Sie die Dateien (d3d11.dll oder dxgi.dll) und ihre Konfigurationsdateien in unseren Ordner. Sie können es mit dem Button oben öffnen.",
+          "activate": "Um Mods zu aktivieren, aktivieren Sie die Option „Unterstützung für grafische Modifikationen aktivieren“. Wenn diese Option deaktiviert ist, werden Mods nicht mehr geladen.",
+          "versionCheck": "Die Option „Versionsprüfung für grafische Änderungen deaktivieren“ wird nur benötigt, wenn Sie eine ältere Mod-Version laden möchten. Dies wird jedoch nicht empfohlen."
+        }
+      },
+      "advanced": {
+        "changeGta": {
+          "label": "Ändern Sie den Installationsort von GTA V Legacy",
+          "description": "Geben Sie einen neuen Ordner für die Originalspieldateien an",
+          "action": "Ändern",
+          "success": "GTA V-Ordner aktualisiert",
+          "errors": {
+            "invalid-input": "Ungültiger Pfad angegeben",
+            "not-found": "Ordner nicht gefunden",
+            "no-executable": "Der ausgewählte Ordner enthält GTA5.exe nicht",
+            "corrupted": "GTA V-Dateien sind beschädigt oder die Installation ist unvollständig",
+            "enhanced-version": "Dies ist GTA V Enhanced: GTA V Legacy ist erforderlich",
+            "insufficient-disk-space": "Nicht genügend freier Speicherplatz für die Installation"
+          },
+          "modal": {
+            "title": "Wählen Sie den GTA V Legacy-Pfad",
+            "description": "Zum Spielen auf {project} ist eine lizenzierte Kopie von Grand Theft Auto V Legacy erforderlich. Wählen Sie den Spielpfad auf Ihrem Computer aus.",
+            "pathLabel": "Geben Sie den Spielpfad an",
+            "noPath": "Pfad nicht angegeben",
+            "close": "Schließen"
+          }
+        },
+        "changeDisk": {
+          "label": "Ändern Sie den Installationsort {project}",
+          "description": "Ändern Sie das Installationsverzeichnis für Projektclient und Spieledateien",
+          "action": "Ändern",
+          "success": "Festplatte wurde in {disk} geändert. Serverdateien werden beim ersten Start erneut heruntergeladen.",
+          "errors": {
+            "invalid-format": "Der Datenträger aus dem ausgewählten Ordner konnte nicht ermittelt werden",
+            "disk-not-found": "Datenträger nicht gefunden. Schließen Sie das Gerät an und versuchen Sie es erneut",
+            "disk-not-writable": "Die Festplatte ist nicht beschreibbar. Versuchen Sie es mit einem anderen",
+            "not-enough-space": "Nicht genügend Speicherplatz zum Installieren von Spieldateien. Geben Sie etwa 40 GB frei und versuchen Sie es erneut"
+          },
+          "modal": {
+            "title": "Spieldateien",
+            "description": "Wählen Sie einen Datenträger für die Installation der Spieledateien aus:",
+            "diskItem": "Datenträger {disk}",
+            "diskItemFree": "Festplatte {disk}: {free} GB frei",
+            "required": "Es werden ca. 40 GB freier Speicherplatz benötigt",
+            "notEnoughSpace": "Nicht genügend Speicherplatz auf Festplatte {disk}",
+            "continue": "Weitermachen",
+            "close": "Schließen",
+            "change": "Ändern"
+          },
+          "migrate": {
+            "title": "Übertragung von Spieldateien",
+            "offerText": "Spieldateien wurden auf Datenträger {fromDisk} ({size} GB) gefunden. Der Launcher überträgt sie auf die Festplatte {toDisk}: Sie müssen sie nicht erneut herunterladen.",
+            "freeSpace": "Frei auf Festplatte {disk}: {free} GB",
+            "confirm": "Überweisen",
+            "cancel": "Stornieren",
+            "progressText": "Schließen Sie den Launcher nicht, bis die Übertragung abgeschlossen ist.",
+            "success": "Dateien erfolgreich übertragen, Datenträger auf {disk} geändert",
+            "cancelled": "Übertragung abgebrochen",
+            "error": "Dateien konnten nicht übertragen werden. Versuchen Sie es erneut",
+            "disk-space": "Nicht genügend Speicherplatz auf Festplatte {disk} für die Übertragung: ~{required} GB erforderlich, {free} GB frei"
+          }
+        },
+        "clearCache": {
+          "label": "Löschen Sie Backups und temporäre Dateien",
+          "description": "Entfernen Sie temporäre Daten und alte Launcher-Backups",
+          "action": "Klar",
+          "success": "Backups und temporäre Dateien entfernt",
+          "confirm": {
+            "title": "Bestätigung der Dateibereinigung",
+            "message": "Das Bereinigen von Backups und temporären Spieldateien ist nur erforderlich, wenn Sie Anmeldeprobleme haben. In anderen Fällen wird dringend davon abgeraten. Sind Sie sicher, dass Sie sie löschen möchten?",
+            "confirm": "Ja, klar",
+            "cancel": "Stornieren"
+          }
+        },
+        "clearAssetCache": {
+          "label": "Bildcache löschen",
+          "description": "Setzen Sie den lokalen Cache von Bildern, Symbolen und Sounds zurück: Sie werden erneut heruntergeladen",
+          "action": "Klar",
+          "success": "Bildcache geleert"
+        },
+        "fixPermissions": {
+          "label": "Korrigieren Sie die Zugriffsberechtigungen für Spieledateien",
+          "description": "Stellen Sie die korrekten Dateiberechtigungen für einen stabilen Clientbetrieb wieder her",
+          "action": "Fix",
+          "success": "Zugriffsberechtigungen für Spieldateien wiederhergestellt"
+        },
+        "reverify": {
+          "label": "Überprüfung der Spieldateien erzwingen",
+          "description": "Führen Sie eine vollständige Dateiprüfung auf Fehler und Beschädigung durch",
+          "action": "Verifizieren",
+          "success": "Dateien werden beim nächsten Spielstart vollständig überprüft"
+        },
+        "error": "Der Vorgang ist fehlgeschlagen. Versuchen Sie es erneut.",
+        "hardwareAcceleration": {
+          "label": "Hardwarebeschleunigung",
+          "description": "GPU für das Rendern der Benutzeroberfläche verwenden. Deaktivieren Sie dies, wenn das Fenster schwarz ist oder der Launcher instabil läuft.",
+          "restart": {
+            "title": "Neustart erforderlich",
+            "message": "Die Einstellung für Hardwarebeschleunigung wird nach dem Neustart des Launchers angewendet. Jetzt neu starten?",
+            "confirm": "Neu starten",
+            "cancel": "Später"
+          }
+        }
+      }
+    },
+    "profile": {
+      "account": "Konto",
+      "changeAvatar": "Avatar ändern",
+      "avatar": {
+        "select": {
+          "title": "Bild auswählen",
+          "desc": "Laden Sie ein neues Profilbild hoch, um es im Launcher und in den Projektdiensten anzuzeigen",
+          "upload": "Bild hochladen"
+        },
+        "crop": {
+          "title": "Bildausschnitt"
+        },
+        "success": "Avatar aktualisiert",
+        "errors": {
+          "type": "Wählen Sie ein Bild aus",
+          "size": "Die Datei ist zu groß",
+          "badRequest": "Das Bild wurde abgelehnt. Wählen Sie ein anderes aus",
+          "invalidFormat": "Ungültiges Bildformat",
+          "moderation": "Das Bild hat die Moderation nicht bestanden",
+          "rateLimited": "Zu viele Versuche, versuchen Sie es später noch einmal",
+          "upload": "Avatar konnte nicht hochgeladen werden. Versuchen Sie es erneut"
+        }
+      },
+      "logout": "Abmelden",
+      "cancel": "Stornieren",
+      "endAllSessions": "Beenden Sie alle Sitzungen",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen",
+      "tabs": {
+        "statistics": "Persönliches Konto",
+        "security": "Sicherheit",
+        "devices": "Geräte",
+        "history": "Anmeldeverlauf"
+      },
+      "security": {
+        "email": {
+          "label": "E-Mail",
+          "description": "Wird für die Kontoanmeldung, Zugriffswiederherstellung und Benachrichtigungen verwendet"
+        },
+        "password": {
+          "label": "Passwort",
+          "description": "Ändern Sie das aktuelle Passwort, um die Kontosicherheit zu verbessern"
+        },
+        "twoFa": {
+          "label": "Google Authenticator",
+          "description": "Konfigurieren Sie die Zwei-Faktor-Authentifizierung mit Google Authenticator",
+          "enable": "Aktivieren",
+          "disable": "Deaktivieren",
+          "statusOn": "Die Zwei-Faktor-Authentifizierung ist aktiviert",
+          "statusOff": "Die Zwei-Faktor-Authentifizierung ist deaktiviert"
+        }
+      },
+      "email": {
+        "title": "E-Mail ändern",
+        "description": "Ändern Sie die verknüpfte E-Mail-Adresse für Anmeldung und Benachrichtigungen",
+        "password": "Passwort",
+        "new": "Neue E-Mail",
+        "placeholder": "example{'@'}gmail.com",
+        "submit": "Ändern",
+        "confirm": "Bestätigen",
+        "codeDescription": "Geben Sie den an {email} gesendeten Code ein.",
+        "codeSent": "Code an {email} gesendet",
+        "success": "E-Mail geändert"
+      },
+      "password": {
+        "title": "Kennwort ändern",
+        "description": "Ändern Sie das Passwort, um die Kontosicherheit zu verbessern",
+        "new": "Neues Passwort",
+        "repeat": "Neues Passwort wiederholen",
+        "placeholder": "Passwort eingeben",
+        "matchRule": "Passwörter stimmen überein",
+        "submit": "Ändern",
+        "confirm": "Bestätigen",
+        "totpPrompt": "Geben Sie den 6-stelligen Code aus der Authentifizierungs-App ein",
+        "codeSentTo": "Bestätigungscode an {email} gesendet",
+        "codeSent": "Bestätigungscode an Ihre E-Mail gesendet",
+        "codeResent": "Code erneut gesendet",
+        "success": "Passwort geändert"
+      },
+      "twoFa": {
+        "enableTitle": "Google Authenticator",
+        "enableDescription": "Richten Sie die Zwei-Faktor-Authentifizierung über Google Authenticator ein",
+        "downloadAppTitle": "App herunterladen",
+        "downloadAppDescription": "Laden Sie Google Authenticator herunter und installieren Sie es auf Ihrem Telefon oder Tablet.",
+        "scanTitle": "QR-Code scannen",
+        "manualCode": "Manueller Eingabecode:",
+        "confirmTitle": "Taste bestätigen",
+        "confirmHint": "Geben Sie den generierten 6-stelligen Bestätigungscode ein",
+        "activate": "Aktivieren",
+        "enabledSuccess": "Zwei-Faktor-Authentifizierung aktiviert",
+        "backupTitle": "Backup-Codes",
+        "backupDescription": "Bewahren Sie diese Codes an einem sicheren Ort auf. Jeder Code kann nur einmal verwendet werden, wenn Sie den Zugriff auf Ihre Authentifizierungs-App verlieren.",
+        "copyCodes": "Kopie",
+        "done": "Erledigt",
+        "disableTitle": "Deaktivieren Sie die Authentifizierung",
+        "disableDescription": "Um 2FA zu deaktivieren, geben Sie Ihr Passwort und Ihren Authentifizierungscode oder Backup-Code ein.",
+        "currentPassword": "Aktuelles Passwort",
+        "disableCodeHint": "Geben Sie den Authentifizierungscode oder den Backup-Code ein",
+        "codePlaceholder": "Bestätigungscode",
+        "disable": "Deaktivieren",
+        "disabledSuccess": "Zwei-Faktor-Authentifizierung deaktiviert"
+      },
+      "devices": {
+        "description": "In dieser Liste werden alle Geräte angezeigt, die in Ihrem Konto angemeldet sind. Sie können sich von jedem Gerät einzeln oder von allen gleichzeitig abmelden.",
+        "current": "Aktuelles Gerät",
+        "others": "Andere Geräte",
+        "trusted": "Vertrauenswürdige Geräte",
+        "foreign": "Geräte anderer Leute",
+        "unknownDevice": "Unbekanntes Gerät",
+        "unknownLocation": "Unbekannter Ort",
+        "justNow": "soeben",
+        "empty": "Keine aktiven Sitzungen",
+        "error": "Geräte konnten nicht geladen werden"
+      },
+      "history": {
+        "description": "Der Anmeldeverlauf zeigt, wann und wo auf Ihr Konto zugegriffen wurde. Wenn Sie einen unbefugten Zugriff vermuten, können Sie diese Aktivität jederzeit stoppen und Ihr Passwort ändern.",
+        "unknownLocation": "Unbekannter Ort",
+        "empty": "Der Anmeldeverlauf ist leer",
+        "error": "Der Anmeldeverlauf konnte nicht geladen werden"
+      },
+      "endSession": {
+        "titleOne": "Sitzung beenden",
+        "titleAll": "Beenden Sie alle Sitzungen",
+        "confirmOne": "Sind Sie sicher, dass Sie diese Sitzung beenden möchten? Dieses Gerät wird abgemeldet.",
+        "confirmAll": "Sind Sie sicher, dass Sie alle anderen Sitzungen beenden möchten? Alle anderen Geräte werden abgemeldet.",
+        "submit": "Ende",
+        "successOne": "Sitzung beendet",
+        "successAll": "Sitzungen beendet"
+      },
+      "errors": {
+        "network": "Verbindungsproblem. Überprüfen Sie das Internet und versuchen Sie es erneut",
+        "invalidPassword": "Ungültiges Passwort",
+        "invalidCode": "Ungültiger Code",
+        "codeExpired": "Der Bestätigungscode ist abgelaufen",
+        "emailTaken": "Diese E-Mail wird bereits verwendet",
+        "rateLimited": "Zu viele Versuche. Versuchen Sie es später noch einmal",
+        "generic": "Der Vorgang ist fehlgeschlagen. Versuchen Sie es erneut."
+      }
+    },
+    "migration": {
+      "title": "Datenmigration",
+      "text": "Wir haben Daten einer früheren Version des Launchers gefunden. Diese müssen übertragen werden — ohne dies gehen installierte Mods verloren und die Spieldateien müssten erneut heruntergeladen werden.",
+      "files": "Dateien: {count}, Größe: {size}",
+      "progressText": "Wir übertragen Dateien. Bitte schließen Sie den Launcher nicht.",
+      "confirm": "Übertragen",
+      "retry": "Erneut versuchen",
+      "failed": "Die Übertragung ist fehlgeschlagen. Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut.",
+      "resumeText": "Der vorherige Transfer wurde unterbrochen. Wir setzen an der Stelle fort, an der er gestoppt wurde.",
+      "resume": "Fortsetzen",
+      "doneTitle": "Übertragung abgeschlossen",
+      "doneText": "Daten wurden übertragen. Installierte Mods wurden aktiviert, die Spieldateien sind vorhanden — ein erneuter Download ist nicht nötig.",
+      "removeLegacy": "Dateien des alten Launchers löschen und {size} freigeben",
+      "continue": "Fortsetzen"
+    }
+  }
+}

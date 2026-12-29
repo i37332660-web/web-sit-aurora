@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP `<meta>` инжектится при сборке плагином `csp-meta` из buildCspHeader() —
+         единый источник с заголовочным CSP (см. src/shared/env/cspAllowlist.ts). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Warm the captcha CDNs early (captcha loading was the flakiest part of
+         the original launcher's release). preconnect, not preload — the unused
+         provider would otherwise trigger an "unused preload" warning. -->
+    <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://smartcaptcha.yandexcloud.net" crossorigin />
+    <title>Aurora Launcher · Sign In</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

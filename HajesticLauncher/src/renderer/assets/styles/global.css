@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after  {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app  {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body  {
+  color: #e7e7e7;
+  background: #0a0a0a;
+  font-size: 14px;
+}
+
+button,
+label,
+h1,
+h2,
+h3,
+h4,
+nav,
+header,
+aside,
+.no-select  {
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable]  {
+  user-select: text;
+}
+
+button,
+input,
+textarea,
+select  {
+  font: inherit;
+}
+
+button  {
+  color: inherit;
+}
+
+a  {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+img  {
+  -webkit-user-drag: none;
+}
+
+@keyframes ui-skeleton-shimmer-e6895d95  {
+  100%  {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ui-spinner-rotate-cbc9d8a4  {
+  to  {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes svg-skeleton-shimmer-6ee2cc3b  {
+  100%  {
+    transform: translateX(100%);
+  }
+}
+
+@font-face  {
+  font-family: ProximaNova;
+  src: url("../fonts/ProximaNova-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face  {
+  font-family: ProximaNova;
+  src: url("../fonts/ProximaNova-Semibold.ttf") format("truetype");
+  font-weight: 500 600;
+  font-style: normal;
+}
+
+@font-face  {
+  font-family: ProximaNova;
+  src: url("../fonts/ProximaNova-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face  {
+  font-family: ProximaNova;
+  src: url("../fonts/ProximaNova-Black.ttf") format("truetype");
+  font-weight: 800 900;
+  font-style: normal;
+}
+
+body  {
+  font-family: ProximaNova, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root  {
+  --majestic-accent-color: #68d5ff;
+  --majestic-accent-color-rgb: 104,213,255;
+  --ro-accent-color: #9b8cff;
+  --ro-accent-color-rgb: 155,140,255;
+  --accent-color: var(--majestic-accent-color);
+  --accent-color-rgb: var(--majestic-accent-color-rgb);
+  --majestic-game-accent-color: #225c78;
+  --majestic-game-accent-color-rgb: 34,92,120;
+  --ro-game-accent-color: #51458a;
+  --ro-game-accent-color-rgb: 81,69,138;
+  --game-accent-color: var(--majestic-game-accent-color);
+  --game-accent-color-rgb: var(--majestic-game-accent-color-rgb);
+  --bg-primary-color: #080d16;
+  --bg-primary-color-rgb: 8, 13, 22;
+  --bg-secondary-color: #0e1724;
+  --surface-color: #142233;
+  --status-success-color: #2ca442;
+  --status-danger-color: #ff6467;
+  --status-warning-color: #ff9f64;
+  --white-050: rgba(255, 255, 255, 0.05);
+  --white-100: rgba(255, 255, 255, 0.1);
+  --white-200: rgba(255, 255, 255, 0.2);
+  --white-300: rgba(255, 255, 255, 0.3);
+  --white-400: rgba(255, 255, 255, 0.4);
+  --white-500: rgba(255, 255, 255, 0.5);
+  --white-600: rgba(255, 255, 255, 0.6);
+  --white-700: rgba(255, 255, 255, 0.7);
+  --white-800: rgba(255, 255, 255, 0.8);
+  --white-900: rgba(255, 255, 255, 0.9);
+}
+
+:root ::selection  {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.layout.ro  {
+  --accent-color: var(--ro-accent-color);
+  --accent-color-rgb: var(--ro-accent-color-rgb);
+  --game-accent-color: var(--ro-game-accent-color);
+  --game-accent-color-rgb: var(--ro-game-accent-color-rgb);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible  {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.fade-enter-active,
+.fade-leave-active  {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to  {
+  opacity: 0;
+}
