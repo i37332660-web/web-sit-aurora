@@ -20,6 +20,8 @@ const debug = ref(false);
 const skipBranchCheck = ref(false);
 const skipServerResourcesCheck = ref(false);
 const modalsPanel = ref(false);
+const serverAddress = ref("");
+const serverAddressSaving = ref(false);
 function applyFlags(flags) {
   branch.value = flags.branch;
   cdnToken.value = flags.cdnToken;
@@ -49,6 +51,18 @@ function onToken(value) {
     void developer.setFlag("cdnToken", cdnToken.value);
   }, 500);
 }
+async function saveServerAddress() {
+  serverAddressSaving.value = true;
+  try {
+    const result = await api.fivem.setServerAddress(serverAddress.value);
+    if (result?.ok) notify.success(result.message || "Адрес сервера сохранён.");
+    else notify.error(result?.message || "Не удалось сохранить адрес сервера.");
+  } catch {
+    notify.error("Не удалось сохранить адрес сервера.");
+  } finally {
+    serverAddressSaving.value = false;
+  }
+}
 async function copyToken() {
   if (!cdnToken.value) return;
   try {
@@ -61,6 +75,10 @@ async function copyToken() {
 onMounted(async () => {
   await developer.load();
   if (developer.flags !== null) applyFlags(developer.flags);
+  try {
+    const status = await api.fivem.getStatus();
+    serverAddress.value = status.serverAddress || "";
+  } catch {}
 });
 onBeforeUnmount(() => {
   if (tokenTimer !== null) {
@@ -73,6 +91,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="settings-tab">
+    <UiSettingRow block="" label="IP:порт сервера FiveM">
+      <div class="dev-server-address">
+        <UiInput :model-value="serverAddress" :input-props="{ placeholder: 'например, 123.45.67.89:30120' }" @update:model-value="serverAddress = $event" />
+        <button type="button" class="dev-save" :disabled="serverAddressSaving" @click="saveServerAddress">
+          {{ serverAddressSaving ? "Сохранение..." : "Сохранить" }}
+        </button>
+      </div>
+    </UiSettingRow>
     <UiSettingRow block="" :label="t('settings.developer.branch.label')">
       <BranchPicker :model-value="branch" @update:model-value="onBranch" />
     </UiSettingRow>
@@ -101,6 +127,9 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.dev-server-address { display: flex; align-items: center; gap: 8px; width: 100%; }
+.dev-save { flex: 0 0 auto; padding: 8px 12px; border: 0; border-radius: 6px; background: var(--accent-color); color: #fff; cursor: pointer; }
+.dev-save:disabled { opacity: .6; cursor: default; }
 .dev-copy  {
   display: flex;
   align-items: center;
