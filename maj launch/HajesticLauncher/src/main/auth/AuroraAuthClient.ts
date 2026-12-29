@@ -4,7 +4,7 @@ export class AuroraAuthClient {
   baseUrl: string;
   logger: any;
   csrf: string | null;
-  constructor({ baseUrl, logger }) { this.baseUrl=String(baseUrl||"http://127.0.0.1:3000").replace(/\/+$/,""); this.logger=logger; this.csrf=null; }
+  constructor({ baseUrl, logger }: { baseUrl?: string; logger?: any }) { this.baseUrl=String(baseUrl||"http://127.0.0.1:3000").replace(/\/+$/,""); this.logger=logger; this.csrf=null; }
   async syncCookies(response) {
     const list=typeof response.headers.getSetCookie==="function"?response.headers.getSetCookie():[];
     for(const raw of list){
