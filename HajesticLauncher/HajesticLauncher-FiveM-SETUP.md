@@ -4,9 +4,9 @@ This branch adds a separate FiveM launch path to HajesticLauncher. It does not r
 
 ## Server address required
 
-Before building a public launcher, configure the Aurora FiveM endpoint as the environment variable `AURORA_FIVEM_SERVER`, using `host:port` (normally port `30120`). Do not use `0.0.0.0`: that is a server bind address, not a client destination. Do not ship `127.0.0.1` to remote players; it points to each player's own PC.
+Use the Aurora FiveM endpoint in `host:port` format (normally port `30120`). The launcher currently allows the endpoint to be entered once in the Aurora RP block and saves it in that player's local preferences. `AURORA_FIVEM_SERVER` is an optional runtime environment override for development/testing; it is not embedded into the packaged executable by the build. For a frictionless public release, set the known public endpoint as the app's default before distributing the installer.
 
-The user can also enter the public endpoint in the Aurora RP block in the launcher; it is saved in local preferences.
+Do not use `0.0.0.0`: that is a server bind address, not a client destination. Do not ship `127.0.0.1` to remote players; it points to each player's own PC.
 
 ## Client behavior
 
