@@ -32,7 +32,8 @@ export class FiveMService {
       authenticated: this.auth.getSnapshot().state === "signed-in",
       gtaInstalled: install !== null,
       fivemInstalled: this.resolveFiveMPath() !== null,
-      serverConfigured: isValidServerAddress(this.serverAddress)
+      serverConfigured: isValidServerAddress(this.serverAddress),
+      serverAddress: this.serverAddress
     };
   }
 
