@@ -81,7 +81,7 @@ export class AuthService {
   async login(payload) {
     const r=await this.deps.aurora.send("POST","/api/login",{login:payload.email,password:payload.password});if(isErr(r))return r;
     if(r.value.pending?.challenge){this.pendingRegistration={challenge:String(r.value.pending.challenge),email:r.value.pending.email??payload.email};this.pendingLogin=null;this.setSnapshot({state:"requires-email-confirm",pendingEmail:{email:r.value.pending.email??payload.email,resendAvailableAt:Number(r.value.pending.resendAt)||Date.now()+60000}});return ok(this.snapshot);}
-    if(r.value.twoFactor?.challenge){this.pendingLogin=payload;this.pendingTwoFactorChallenge=String(r.value.twoFactor.challenge);this.setSnapshot({state:"requires-2fa",twoFa:{challengeId:this.pendingTwoFactorChallenge,via:"totp",expiresAt:Number(r.value.twoFactor.expiresAt)||Date.now()+300000}});return ok(this.snapshot);}
+    if(r.value.twoFactor?.challenge){this.pendingLogin=null;this.pendingTwoFactorChallenge=String(r.value.twoFactor.challenge);this.setSnapshot({state:"requires-2fa",twoFa:{challengeId:this.pendingTwoFactorChallenge,via:"totp",expiresAt:Number(r.value.twoFactor.expiresAt)||Date.now()+300000}});return ok(this.snapshot);}
     const current=await this.deps.aurora.getSession();if(isErr(current)||!current.value.user)return isErr(current)?current:failed("Вход выполнен, но профиль Aurora не получен.",502);
     this.pendingLogin=null;this.setSnapshot({state:"signed-in",user:mapAuroraUser(current.value.user)});return ok(this.snapshot);
   }
