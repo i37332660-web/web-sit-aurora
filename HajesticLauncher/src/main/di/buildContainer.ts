@@ -17,6 +17,7 @@ import { DownloadService } from "../downloads/DownloadService";
 import { parseEnv } from "../env/parseEnv";
 import { resolveGtaPlatformFromFolder } from "../game/drm";
 import { GameService } from "../game/GameService";
+import { FiveMService } from "../fivem/FiveMService";
 import { GtaPathSanitizer } from "../game/GtaPathSanitizer";
 import { toPatcherPlatform } from "../game/launchConfig";
 import { isGameProcessAlive } from "../game/processes";
@@ -326,6 +327,14 @@ export function buildContainer() {
     }
   });
   container.bind("gameService", gameService);
+  const fiveMService = new FiveMService({
+    auth: authService,
+    install: gameInstallService,
+    prefs: prefsStorage,
+    logger: loggerFactory.createLogger("fivem"),
+    serverAddress: process.env.AURORA_FIVEM_SERVER ?? ""
+  });
+  container.bind("fiveMService", fiveMService);
   modsService.attachGameBusyCheck(() => gameService.isBusy());
   const crashService = new CrashService({
     logger: loggerFactory.createLogger("crash"),
