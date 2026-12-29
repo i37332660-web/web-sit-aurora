@@ -1,7 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { spawn } from "node:child_process";
 import { shell } from "electron";
 import { isIP } from "node:net";
 
@@ -75,24 +74,18 @@ export class FiveMService {
         return { status: "server-not-configured" };
       }
 
-      const executable = this.resolveFiveMPath();
-      if (executable === null) {
+      if (this.resolveFiveMPath() === null) {
         await shell.openExternal(OFFICIAL_FIVEM_URL);
         return { status: "install-required" };
       }
 
-      const child = spawn(executable, ["+connect", this.serverAddress], {
-        detached: true,
-        stdio: "ignore",
-        windowsHide: false
+      // FiveM rejects being spawned as a child of a custom launcher.
+      // Delegate the fivem:// URI to the Windows shell, like a browser does.
+      const uri = `fivem://connect/${this.serverAddress}`;
+      await shell.openExternal(uri);
+      this.logger.info("FiveM connection URI handed to Windows shell", {
+        server: this.serverAddress
       });
-      child.once("error", (error) => {
-        this.logger.error("FiveM process failed to start", {
-          error: error instanceof Error ? error.message : String(error)
-        });
-      });
-      child.unref();
-      this.logger.info("FiveM launch requested", { server: this.serverAddress });
       return { status: "launched" };
     } catch (error) {
       this.logger.error("FiveM launch failed", {
@@ -124,8 +117,8 @@ export class FiveMService {
 
 function isValidServerAddress(value: string) {
   if (typeof value !== "string" || value.length < 3 || value.length > 255) return false;
-  const ipv6 = value.match(/^\[([0-9a-f:]+)\]:(\d{1,5})$/i);
-  const hostPort = value.match(/^([a-z0-9.-]+):(\d{1,5})$/i);
+  const ipv6 = value.match(/^\\[([0-9a-f:]+)\\]:(\\d{1,5})$/i);
+  const hostPort = value.match(/^([a-z0-9.-]+):(\\d{1,5})$/i);
   const match = ipv6 || hostPort;
   if (!match) return false;
   const host = match[1];
