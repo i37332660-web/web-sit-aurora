@@ -1,6 +1,9 @@
 import { session } from "electron";
 import { err, ok } from "../../shared/core/result";
 export class AuroraAuthClient {
+  baseUrl: string;
+  logger: any;
+  csrf: string | null;
   constructor({ baseUrl, logger }) { this.baseUrl=String(baseUrl||"http://127.0.0.1:3000").replace(/\/+$/,""); this.logger=logger; this.csrf=null; }
   async syncCookies(response) {
     const list=typeof response.headers.getSetCookie==="function"?response.headers.getSetCookie():[];
@@ -9,7 +12,7 @@ export class AuroraAuthClient {
       const name=first.slice(0,eq).trim(),value=first.slice(eq+1).trim(),attrs={};
       for(const part of parts){const at=part.indexOf("="),key=(at<0?part:part.slice(0,at)).trim().toLowerCase();attrs[key]=at<0?true:part.slice(at+1).trim();}
       if(attrs["max-age"]==="0"){await session.defaultSession.cookies.remove(this.baseUrl,name).catch(()=>{});continue;}
-      const cookie={url:this.baseUrl,name,value,path:typeof attrs.path==="string"?attrs.path:"/",secure:attrs.secure===true,httpOnly:attrs.httponly===true,sameSite:String(attrs.samesite||"strict").toLowerCase()==="strict"?"strict":"lax"};
+      const cookie: Parameters<typeof session.defaultSession.cookies.set>[0]={url:this.baseUrl,name,value,path:typeof attrs.path==="string"?attrs.path:"/",secure:attrs.secure===true,httpOnly:attrs.httponly===true,sameSite:String(attrs.samesite||"strict").toLowerCase()==="strict"?"strict":"lax"};
       if(typeof attrs["max-age"]==="string")cookie.expirationDate=Date.now()/1000+Number(attrs["max-age"]);
       else if(typeof attrs.expires==="string"&&Number.isFinite(Date.parse(attrs.expires)))cookie.expirationDate=Date.parse(attrs.expires)/1000;
       try{await session.defaultSession.cookies.set(cookie);}catch(cause){this.logger?.warn("Aurora cookie storage failed",{name,error:String(cause)});}
@@ -24,7 +27,7 @@ export class AuroraAuthClient {
       if(method!=="GET"&&method!=="HEAD"&&this.csrf)headers["x-maj-csrf"]=this.csrf;
       const response=await fetch(url,{method,headers,body:body===undefined?undefined:JSON.stringify(body),redirect:"follow"});
       await this.syncCookies(response);
-      const text=await response.text();let data={};if(text){try{data=JSON.parse(text);}catch{data={message:text.slice(0,500)};}}
+      const text=await response.text();let data: any = {};if(text){try{data=JSON.parse(text);}catch{data={message:text.slice(0,500)};}}
       if(!response.ok)return err({code:typeof data.code==="string"?data.code:"HTTP_ERROR",message:typeof data.message==="string"?data.message:"Aurora API error ("+response.status+")",status:response.status,body:data});
       if(typeof data.csrf==="string")this.csrf=data.csrf;return ok(data);
     }catch(cause){return err({code:"NETWORK_ERROR",message:cause instanceof Error?cause.message:String(cause),status:0});}
