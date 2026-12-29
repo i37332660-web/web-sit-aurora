@@ -302,7 +302,7 @@ async function onPlay(server) {
 
 .aurora-welcome .welcome-wordmark { font-family: ProximaNova, sans-serif; font-weight: 900; font-style: italic; font-size: 32px; line-height: 1.05; letter-spacing: -1.5px; color: #f4f8fc; text-shadow: 0 2px 12px rgba(104,213,255,.22); }
 .aurora-welcome .welcome-wordmark i { font-style: inherit; color: #68d5ff; }
-.aurora-welcome span { color: var(--white-600); font-size: 13px; }
+.aurora-welcome__copy span { color: var(--white-600); font-size: 13px; }
 
 .home-root  {
   width: 100%;
