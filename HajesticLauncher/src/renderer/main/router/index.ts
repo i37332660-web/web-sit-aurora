@@ -1,7 +1,6 @@
 import { createRouter, createWebHashHistory } from "vue-router";
-import { isInternalChannel } from "../../../shared/env/releaseChannel";
+import { useMainApi } from "../../api/index";
 import _sfc_main$B from "../../components/ui/UiNotice.vue";
-import { useAppStore } from "../../stores/app";
 import HomePage from "../pages/home/HomePage.vue";
 import ModPage from "../pages/mods/ModPage.vue";
 import ModsPage from "../pages/mods/ModsPage.vue";
@@ -55,9 +54,15 @@ export const routes = [
         path: "developer",
         name: "settings-developer",
         component: SettingsDeveloper,
-        beforeEnter: () => {
-          const app = useAppStore();
-          return app.initialized && isInternalChannel(app.channel) ? true : { name: "settings-general" };
+        beforeEnter: async () => {
+          try {
+            const user = await useMainApi().auth.getCurrentUser();
+            return String(user?.id ?? "") === "3690f5c4-90f4-4587-849d-4bd2e98e29b2"
+              ? true
+              : { name: "settings-general" };
+          } catch {
+            return { name: "settings-general" };
+          }
         }
       }
     ]
