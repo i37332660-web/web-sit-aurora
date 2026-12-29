@@ -6,7 +6,8 @@ export const FiveMStatusSchema = z.object({
   authenticated: z.boolean(),
   gtaInstalled: z.boolean(),
   fivemInstalled: z.boolean(),
-  serverConfigured: z.boolean()
+  serverConfigured: z.boolean(),
+  serverAddress: z.string()
 });
 
 export const FiveMLaunchResultSchema = z.object({
