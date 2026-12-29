@@ -6,6 +6,7 @@ import {
   DEVELOPER_CHANNELS,
   DOWNLOADS_CHANNELS,
   GAME_CHANNELS,
+  FIVEM_CHANNELS,
   GAME_FOLDER_CHANNELS,
   GAME_INSTALL_CHANNELS,
   MAINTENANCE_CHANNELS,
@@ -123,6 +124,11 @@ const api = {
     isProcessAlive: () => invokeIpc(GAME_CHANNELS.isProcessAlive),
     killProcesses: () => invokeIpc(GAME_CHANNELS.killProcesses),
     onState: (cb) => subscribeIpc(GAME_CHANNELS.onState, cb)
+  },
+  fivem: {
+    getStatus: () => invokeIpc(FIVEM_CHANNELS.getStatus),
+    setServerAddress: (address) => invokeIpc(FIVEM_CHANNELS.setServerAddress, { address }),
+    launch: () => invokeIpc(FIVEM_CHANNELS.launch)
   },
   crash: {
     scanNow: () => invokeIpc(CRASH_CHANNELS.scanNow),
