@@ -9,7 +9,7 @@ const OFFICIAL_FIVEM_URL = "https://fivem.net/";
 const PREFS_SERVER_KEY = "aurora.fivemServerAddress";
 
 export class FiveMService {
-  constructor({ auth, install, prefs, logger, serverAddress }) {
+  constructor({ auth, install, prefs, logger, serverAddress }: { auth: any; install: any; prefs: any; logger: any; serverAddress?: string }) {
     this.auth = auth;
     this.install = install;
     this.prefs = prefs;
@@ -19,11 +19,11 @@ export class FiveMService {
     ).trim();
   }
 
-  auth;
-  install;
-  prefs;
-  logger;
-  serverAddress;
+  auth: any;
+  install: any;
+  prefs: any;
+  logger: any;
+  serverAddress: string;
   launching = false;
 
   getStatus() {
@@ -37,7 +37,7 @@ export class FiveMService {
     };
   }
 
-  async setServerAddress(address) {
+  async setServerAddress(address: string) {
     const normalized = String(address || "").trim();
     if (!isValidServerAddress(normalized)) {
       return { ok: false, message: "Укажи адрес сервера в формате host:port." };
@@ -104,7 +104,7 @@ export class FiveMService {
     }
   }
 
-  resolveFiveMPath() {
+  resolveFiveMPath(): string | null {
     const localAppData = process.env.LOCALAPPDATA || join(homedir(), "AppData", "Local");
     const candidates = [
       join(localAppData, "FiveM", "FiveM.exe"),
@@ -122,7 +122,7 @@ export class FiveMService {
   }
 }
 
-function isValidServerAddress(value) {
+function isValidServerAddress(value: string) {
   if (typeof value !== "string" || value.length < 3 || value.length > 255) return false;
   const ipv6 = value.match(/^\[([0-9a-f:]+)\]:(\d{1,5})$/i);
   const hostPort = value.match(/^([a-z0-9.-]+):(\d{1,5})$/i);
