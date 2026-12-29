@@ -2,7 +2,7 @@
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
-import { object } from "zod";
+import { object, string } from "zod";
 import SVGComponent from "../../components/media/SVGComponent.vue";
 import UiButton from "../../components/ui/UiButton.vue";
 import UiCheckbox from "../../components/ui/UiCheckbox.vue";
@@ -11,7 +11,7 @@ import UiInput from "../../components/ui/UiInput.vue";
 import UiPasswordInput from "../../components/ui/UiPasswordInput.vue";
 import UiTextButton from "../../components/ui/UiTextButton.vue";
 import UiValidationPopup from "../../components/ui/UiValidationPopup.vue";
-import { emailRules, passwordRules, useInputError } from "../../validation/fieldRules";
+import { emailRules, useInputError } from "../../validation/fieldRules";
 import { schemaFromRules, useAuthForm, useAuthStore, useCaptchaGate } from "../../validation/schemaFromRules";
 
 const { t } = useI18n();
@@ -22,7 +22,7 @@ const rememberMe = ref(false);
 const foreignComputer = ref(false);
 const schema = object({
   email: schemaFromRules(emailRules, { trim: true }),
-  password: schemaFromRules(passwordRules)
+  password: string().min(1)
 });
 const onSubmit = async (data) => {
   store.lastError = null;
@@ -56,11 +56,6 @@ const emailError = useInputError({
   focused: () => emailFocused.value,
   rules: emailRules
 });
-const passwordError = useInputError({
-  value: () => form.values.password,
-  focused: () => passwordFocused.value,
-  rules: passwordRules
-});
 const canSubmit = computed(() => !store.busy && form.isValid.value);
 const goRegister = () => router.push({ name: "register" });
 const goReset = () => router.push({ name: "reset" });
@@ -88,8 +83,7 @@ watch(
             </template>
           </UiInput>
           <UiValidationPopup :anchor="emailInput?.containerEl ?? null" :visible="emailFocused && form.values.email.length > 0" :value="form.values.email" :rules="emailRules" />
-          <UiPasswordInput ref="passwordInput" v-model="form.values.password" @update:model-value="form.onInput('password')" :title="t('auth.login.passwordLabel')" :disabled="store.busy" :error="passwordError" :placeholder="t('auth.forms.placeholders.password')" autocomplete="current-password" @focus="passwordFocused = true" @blur="onPasswordBlur" @keydown.enter="form.submit()" />
-          <UiValidationPopup :anchor="passwordInput?.containerEl ?? null" :visible="passwordFocused && form.values.password.length > 0" :value="form.values.password" :rules="passwordRules" />
+          <UiPasswordInput ref="passwordInput" v-model="form.values.password" @update:model-value="form.onInput('password')" :title="t('auth.login.passwordLabel')" :disabled="store.busy" :placeholder="t('auth.forms.placeholders.password')" autocomplete="current-password" @focus="passwordFocused = true" @blur="onPasswordBlur" @keydown.enter="form.submit()" />
         </div>
         <div class="checks">
           <UiCheckbox v-model="rememberMe" :disabled="foreignComputer" text-weight="medium">
