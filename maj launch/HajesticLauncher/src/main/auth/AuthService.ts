@@ -117,6 +117,7 @@ export class AuthService {
   cancelTwoFa() {
     if (this.snapshot.state !== "requires-2fa") return;
     this.pendingLogin = null;
+    this.pendingTwoFactorChallenge = null;
     this.setSnapshot(SIGNED_OUT);
   }
   async requestPasswordReset(payload) {
