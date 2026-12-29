@@ -1,12 +1,10 @@
 # Aurora RP FiveM integration
 
-This branch adds a separate FiveM launch path to HajesticLauncher. It does not reuse the Majestic patcher, manifest downloads, server-connect service, or process-kill routines.
+RU1 is launched from its existing server row in the launcher. The existing RU1 **Play** button is the only entry point; no extra Aurora RP button or separate server-address form is added to the home page.
 
-## Server address required
+## Server address
 
-Use the Aurora FiveM endpoint in `host:port` format (normally port `30120`). The launcher currently allows the endpoint to be entered once in the Aurora RP block and saves it in that player's local preferences. `AURORA_FIVEM_SERVER` is an optional runtime environment override for development/testing; it is not embedded into the packaged executable by the build. For a frictionless public release, set the known public endpoint as the app's default before distributing the installer.
-
-Do not use `0.0.0.0`: that is a server bind address, not a client destination. Do not ship `127.0.0.1` to remote players; it points to each player's own PC.
+The launcher takes the RU1 endpoint from the existing masterlist server record (`server.ip`). If the record contains only a host/IP, port `30120` is appended. Keep the masterlist endpoint set to the public FiveM address reachable by players. Do not use `0.0.0.0` (server bind address) or `127.0.0.1` for remote players.
 
 ## Client behavior
 
@@ -17,7 +15,8 @@ Do not use `0.0.0.0`: that is a server bind address, not a client destination. D
 - Starts the installed client with `+connect host:port`.
 - Does not download, modify, repackage, or silently update FiveM. The official FiveM client owns its updates.
 - Does not call `killGameProcesses()`; that routine terminates `GTA5.exe` and is unsafe for a running FiveM session.
+- Other server rows continue to use the launch flow they had before this integration.
 
 ## Build and verification
 
-Run `npm run build` and `npm run typecheck` from `HajesticLauncher`. This GitHub change cannot verify the local GTA/FiveM installation or public network reachability of the Aurora server.
+Run `npm run build` from `HajesticLauncher`. Verify on Windows with GTA V Legacy, the official FiveM client, a valid Aurora session, and the public RU1 endpoint.
