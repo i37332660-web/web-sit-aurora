@@ -1,0 +1,6 @@
+#!/bin/sh
+PHP_INI_SCAN_DIR='/var/www/wh27277/data/php-bin-isp-php73/forum.prime-rp.ru:'
+PHPRC='/var/www/wh27277/data/php-bin-isp-php73'
+export PHP_INI_SCAN_DIR
+export PHPRC
+exec /opt/php73/bin/php-cgi
